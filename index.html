@@ -1252,6 +1252,31 @@ body {
   color: var(--accent-gold);
 }
 
+.ending-stage-wrap {
+  background: #090b14;
+  border: 3px solid var(--border-dark);
+  padding: 6px;
+  margin-bottom: 12px;
+}
+
+#ending-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 2px solid #000;
+}
+
+.gallery-item.playable {
+  cursor: pointer;
+  border-color: var(--accent-gold);
+}
+
+.gallery-item.playable:hover {
+  filter: brightness(1.12);
+}
+
 .ending-desc {
   font-size: 15px;
   background: var(--bg-card);
@@ -1857,6 +1882,9 @@ body {
     <div class="modal-card pixel-card ending-card">
       <div id="ending-badge" class="title-badge">🌟 ฉากจบ</div>
       <h2 id="ending-title" class="ending-title">ซุปเปอร์สตาร์แห่งยุค</h2>
+      <div class="ending-stage-wrap">
+        <canvas id="ending-canvas" width="240" height="135"></canvas>
+      </div>
       <p id="ending-desc" class="ending-desc"></p>
       <div id="ending-summary" class="ending-summary"></div>
       <div class="ending-actions">
@@ -1875,11 +1903,11 @@ body {
         <button id="btn-close-gallery" class="pixel-btn small danger">✕ ปิด</button>
       </div>
       <div class="gallery-section">
-        <h3>🎬 ฉากจบที่ปลดล็อกแล้ว (<span id="unlocked-endings-count">0</span>/<span id="total-endings-count">14</span>)</h3>
+        <h3>🎬 ฉากจบที่ปลดล็อกแล้ว (<span id="unlocked-endings-count">0</span>/<span id="total-endings-count">15</span>)</h3>
         <div id="gallery-endings" class="gallery-grid"></div>
       </div>
       <div class="gallery-section">
-        <h3>🎖️ ความสำเร็จ (Achievements) (<span id="unlocked-ach-count">0</span>/<span id="total-ach-count">13</span>)</h3>
+        <h3>🎖️ ความสำเร็จ (Achievements) (<span id="unlocked-ach-count">0</span>/<span id="total-ach-count">14</span>)</h3>
         <div id="gallery-achievements" class="gallery-grid"></div>
       </div>
     </div>
@@ -3919,8 +3947,250 @@ body {
     }
   }
 
+  class EndingPixelPlayer {
+    constructor(canvas) {
+      this.stage = new PixelStage(canvas);
+      this.endingId = 'dreamer';
+      this.rafId = null;
+      this.lastFrame = 0;
+    }
+
+    play(ending, appearanceKey = 'rose', upgrades = {}, weight = 60) {
+      this.stop();
+      this.endingId = ending.id;
+      let scene = ending.scene || 'bedroom';
+      let pose = ending.pose || 'idle';
+      let timeOfDay = 'evening';
+
+      if (ending.id === 'dreamer' || ending.id === 'steady_barista') timeOfDay = 'morning';
+      else if (
+        ending.id.startsWith('death_') ||
+        ending.id === 'superstar' ||
+        ending.id === 'indie_legend' ||
+        ending.id === 'viral_creator' ||
+        ending.id === 'burnout'
+      ) {
+        timeOfDay = 'night';
+      }
+
+      if (ending.id === 'death_sleep_fat') scene = 'bedroom';
+      if (ending.id === 'death_overwork') scene = 'office';
+
+      this.stage.particles = [];
+      this.stage.setState({
+        scene,
+        pose: ending.id.startsWith('death_') ? 'idle' : pose,
+        timeOfDay,
+        appearanceKey,
+        upgrades,
+        fame: 80,
+        weight,
+      });
+
+      const loop = (ts) => {
+        if (ts - this.lastFrame >= 66) {
+          this.lastFrame = ts;
+          this.stage.tick += 1;
+          this._renderFrame();
+        }
+        this.rafId = requestAnimationFrame(loop);
+      };
+      this.rafId = requestAnimationFrame(loop);
+    }
+
+    stop() {
+      if (this.rafId) {
+        cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+      }
+    }
+
+    _renderFrame() {
+      const st = this.stage;
+      const ctx = st.ctx;
+      const t = st.tick;
+
+      // Render base scene & character unless death_overwork / death_sleep_fat draws custom ghost overlay
+      st.render();
+
+      switch (this.endingId) {
+        case 'superstar': {
+          // Animated pixel fireworks in sky
+          const fwCycle = t % 24;
+          const fx = (Math.floor(t / 24) * 53 + 45) % 160 + 40;
+          const fy = 18 + ((Math.floor(t / 24) * 19) % 24);
+          const radius = fwCycle < 14 ? fwCycle * 1.4 : 0;
+          if (radius > 1) {
+            const cols = ['#ff4d6d', '#ffd166', '#4cc9f0', '#9ef01a'];
+            for (let a = 0; a < 8; a++) {
+              const ang = (a * Math.PI) / 4;
+              px(
+                ctx,
+                fx + Math.cos(ang) * radius,
+                fy + Math.sin(ang) * radius,
+                2,
+                2,
+                cols[a % cols.length]
+              );
+            }
+          }
+          break;
+        }
+        case 'fitness_idol': {
+          // Golden sparkle aura around fit character
+          const sx = 104 + Math.floor(Math.sin(t * 0.4) * 14);
+          const sy = 56 + Math.floor(Math.cos(t * 0.5) * 10);
+          px(ctx, sx, sy, 3, 3, '#ffd166');
+          px(ctx, 224 - sx, sy + 6, 2, 2, '#72efdd');
+          break;
+        }
+        case 'indie_legend': {
+          // Blinking ON AIR neon sign
+          px(ctx, 20, 16, 36, 12, '#0f172a');
+          ctx.fillStyle = t % 12 < 8 ? '#ef4444' : '#7f1d1d';
+          ctx.font = 'bold 7px monospace';
+          ctx.fillText('ON AIR', 24, 24);
+          break;
+        }
+        case 'viral_creator': {
+          // Streaming pink pixel hearts & 1M+ badge
+          px(ctx, 18, 16, 36, 13, '#ff006e');
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 8px monospace';
+          ctx.fillText('1M+ ♥', 23, 25);
+          if (t % 4 === 0) {
+            st.particles.push({
+              type: 'heart',
+              x: 170 + Math.random() * 44,
+              y: 66,
+              vx: (Math.random() - 0.5) * 0.4,
+              vy: -0.7,
+              life: 36,
+              color: t % 8 === 0 ? '#ff4d6d' : '#ffd166',
+            });
+          }
+          break;
+        }
+        case 'corporate_ace': {
+          // Raining gold coins & money!
+          if (t % 3 === 0) {
+            st.particles.push({
+              type: 'coin',
+              x: 16 + Math.random() * 208,
+              y: 6,
+              vx: 0,
+              vy: 0.9,
+              life: 55,
+              color: t % 6 === 0 ? '#ffd166' : '#4ade80',
+            });
+          }
+          break;
+        }
+        case 'hustle_king': {
+          if (t % 5 === 0) {
+            st.particles.push({
+              type: 'coin',
+              x: 88,
+              y: 86,
+              vx: -0.8,
+              vy: -0.3,
+              life: 26,
+              color: '#ffd166',
+            });
+          }
+          break;
+        }
+        case 'happy_busker': {
+          if (t % 6 === 0) {
+            st.particles.push({
+              type: 'heart',
+              x: 112 + (Math.random() - 0.5) * 30,
+              y: 64,
+              vx: 0.1,
+              vy: -0.5,
+              life: 34,
+              color: '#ff8fab',
+            });
+          }
+          break;
+        }
+        case 'steady_barista': {
+          const steam = (t * 0.5) % 10;
+          px(ctx, 162, 42 - steam, 2, 3, '#ffffff');
+          px(ctx, 168, 39 - steam, 2, 3, '#fefae0');
+          break;
+        }
+        case 'burnout': {
+          // Dim blue night overlay + falling pixel rain streaks in window
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.35)';
+          ctx.fillRect(0, 0, WIDTH, HEIGHT);
+          for (let i = 0; i < 6; i++) {
+            const rx = 95 + ((i * 9 + t) % 44);
+            const ry = 20 + ((i * 7 + t * 2) % 32);
+            px(ctx, rx, ry, 1, 4, '#93c5fd');
+          }
+          break;
+        }
+        case 'death_overwork': {
+          // Dark midnight office + blinking red ERR screen + rising office ghost!
+          ctx.fillStyle = 'rgba(10, 15, 32, 0.52)';
+          ctx.fillRect(0, 0, WIDTH, HEIGHT);
+          px(ctx, 150, 56, 26, 14, t % 8 < 4 ? '#ef4444' : '#7f1d1d');
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 6px monospace';
+          ctx.fillText('03:00', 153, 65);
+          const ghostY = 44 - ((t % 36) * 0.7);
+          drawSprite(ctx, CHAR_GHOST, { W: '#e2e8f0', G: '#0f172a', '0': '#38bdf8' }, 104, ghostY, 2, false);
+          px(ctx, 88, 108, 64, 14, '#0f172a');
+          ctx.fillStyle = '#f87171';
+          ctx.font = 'bold 8px monospace';
+          ctx.fillText('R.I.P WORK', 94, 118);
+          break;
+        }
+        case 'death_sleep_fat': {
+          // Dark midnight bedroom + pulsing red monitor line + wide chubby ghost rising from bed!
+          ctx.fillStyle = 'rgba(10, 12, 28, 0.52)';
+          ctx.fillRect(0, 0, WIDTH, HEIGHT);
+          px(ctx, 18, 66, 46, 18, '#3b82f6');
+          const ghostY = 42 - ((t % 36) * 0.65);
+          drawSprite(ctx, CHAR_GHOST_FAT, { W: '#f1f5f9', G: '#0f172a', '0': '#fb7185' }, 24, ghostY, 2, false);
+          // Flatline ECG top-right
+          px(ctx, 182, 16, 44, 18, '#090d16');
+          px(ctx, 185, 25, 38, 1, t % 10 < 6 ? '#ef4444' : '#7f1d1d');
+          break;
+        }
+        case 'death_accident': {
+          // Flashing red/blue ambulance lights across graveyard
+          ctx.fillStyle = t % 10 < 5 ? 'rgba(239, 68, 68, 0.22)' : 'rgba(59, 130, 246, 0.22)';
+          ctx.fillRect(0, 0, WIDTH, HEIGHT);
+          const gy = 26 + Math.floor(Math.sin(t * 0.22) * 4);
+          drawSprite(ctx, CHAR_GHOST, { W: '#e2e8f0', G: '#0f172a', '0': '#64748b' }, 108, gy, 2, false);
+          break;
+        }
+        case 'death_starve':
+        case 'death_malnutrition': {
+          // Flickering candle + fireflies
+          px(ctx, 146, 86, 4, 8, '#fef3c7');
+          px(ctx, 147, 83, 2, 3, t % 4 < 2 ? '#fb923c' : '#fde047');
+          const gy = 26 + Math.floor(Math.sin(t * 0.2) * 4);
+          drawSprite(ctx, CHAR_GHOST, { W: '#e2e8f0', G: '#0f172a', '0': '#64748b' }, 108, gy, 2, false);
+          break;
+        }
+        case 'dreamer':
+        default: {
+          // Shooting star in morning sky window
+          const sx = 95 + ((t * 2) % 44);
+          const sy = 22 + ((t) % 24);
+          px(ctx, sx, sy, 3, 2, '#fff9c4');
+          break;
+        }
+      }
+    }
+  }
+
   global.PixelArt = {
     PixelStage,
+    EndingPixelPlayer,
     APPEARANCES,
   };
 })(window);
@@ -5057,6 +5327,7 @@ body {
     { id: 'hospital_visit', title: 'ผู้รอดชีวิตจากห้องฉุกเฉิน', desc: 'เข้ารักษาที่โรงพยาบาลตอน HP ≤ 55' },
     { id: 'death_lesson', title: 'บทเรียนชีวิต', desc: 'เคยพบฉากจบการเสียชีวิต (อดอาหาร/อุบัติเหตุ)' },
     { id: 'sleep_fat_death', title: 'หลับไม่ตื่นสายกิน', desc: 'พบฉากจบเสียชีวิตขณะนอนหลับเพราะน้ำหนักเกิน 82 กก.' },
+    { id: 'overwork_death', title: 'ทุ่มเทจนวินาทีสุดท้าย', desc: 'พบฉากจบเสียชีวิตจากการทำงานหนักติดกันไม่ยอมพัก' },
     { id: 'rich_2500', title: 'กระเป๋าตุง', desc: 'มีเงินเก็บถึง 2,500 บาท' },
     { id: 'skill_50', title: 'นักร้องเสียงทอง', desc: 'พัฒนาทักษะร้องเพลงถึง 50' },
     { id: 'shop_all', title: 'จัดเต็มสายโปร', desc: 'ซื้ออุปกรณ์ถาวรครบทั้ง 3 ชิ้น' },
@@ -5166,6 +5437,14 @@ body {
       scene: 'graveyard',
       pose: 'dead',
       desc: 'คุณกินอาหารแคลอรีสูงจนน้ำหนักทะลุ 82 กก. แล้วเข้านอนโดยไม่ยอมออกกำลังกาย จนเกิดภาวะหยุดหายใจขณะหลับและหัวใจล้มเหลวบนเตียง... คราวหน้าอย่าลืมวิ่งลดน้ำหนักและกินสลัดก่อนนอนนะ!',
+    },
+    death_overwork: {
+      id: 'death_overwork',
+      badge: '💀 ฉากจบความตาย (ทำงานหนักจนตาย)',
+      title: 'เสียชีวิตจากการทำงานหนักเกินกำลัง',
+      scene: 'office',
+      pose: 'dead',
+      desc: 'คุณโหมทำงานติดกันไม่ยอมหลับยอมนอนและอัดงานต่อเนื่องจนร่างกายรับไม่ไหว เกิดภาวะหัวใจวายเฉียบพลันคาที่ทำงาน... เงินสำคัญ แต่สุขภาพและการพักผ่อนสำคัญกว่านะ!',
     },
     dreamer: {
       id: 'dreamer',
@@ -6545,6 +6824,7 @@ body {
       this.endingModal = document.getElementById('ending-modal');
       this.endingBadge = document.getElementById('ending-badge');
       this.endingTitle = document.getElementById('ending-title');
+      this.endingCanvas = document.getElementById('ending-canvas');
       this.endingDesc = document.getElementById('ending-desc');
       this.endingSummary = document.getElementById('ending-summary');
       this.btnEndingLoad = document.getElementById('btn-ending-load');
@@ -6564,6 +6844,7 @@ body {
     _initEngines() {
       const stageCanvas = document.getElementById('pixel-stage-canvas');
       this.pixelStage = new global.PixelArt.PixelStage(stageCanvas);
+      this.endingPlayer = new global.PixelArt.EndingPixelPlayer(this.endingCanvas);
 
       const rhythmCanvas = document.getElementById('rhythm-canvas');
       this.minigame = new global.RhythmMinigame(
@@ -6916,17 +7197,20 @@ body {
 
       this.btnEndingLoad.addEventListener('click', () => {
         global.RetroAudio.click();
+        this.endingPlayer.stop();
         this.endingModal.classList.add('hidden');
         this._openSavesModal();
       });
 
       this.btnEndingGallery.addEventListener('click', () => {
         global.RetroAudio.click();
+        this.endingPlayer.stop();
         this._openGallery();
       });
 
       this.btnEndingRestart.addEventListener('click', () => {
         global.RetroAudio.confirm();
+        this.endingPlayer.stop();
         this.endingModal.classList.add('hidden');
         this.pixelStage.stop();
         global.RetroAudio.stopBgm(false);
@@ -7175,6 +7459,7 @@ body {
         inventory: {},
         workoutCount: 0,
         sleepFatStrikes: 0,
+        consecutiveJobs: 0,
         wasHeavy: false,
         stats: {
           hp: 100,
@@ -7216,6 +7501,7 @@ body {
       if (!cloned.currentRole) cloned.currentRole = 'ชีวิตอิสระ';
       if (typeof cloned.workoutCount !== 'number') cloned.workoutCount = 0;
       if (typeof cloned.sleepFatStrikes !== 'number') cloned.sleepFatStrikes = 0;
+      if (typeof cloned.consecutiveJobs !== 'number') cloned.consecutiveJobs = 0;
       if (typeof cloned.stats.hp !== 'number') cloned.stats.hp = 100;
       if (typeof cloned.stats.food !== 'number') cloned.stats.food = 65;
       if (typeof cloned.stats.water !== 'number') cloned.stats.water = 65;
@@ -7711,6 +7997,22 @@ body {
       if (!this.state.jobCounts) this.state.jobCounts = {};
       if (act.category === 'job') {
         this.state.jobCounts[act.id] = (this.state.jobCounts[act.id] || 0) + 1;
+        this.state.consecutiveJobs = (this.state.consecutiveJobs || 0) + 1;
+        if (this.state.consecutiveJobs >= 5) {
+          this.state.stats.hp = 0;
+          this._unlockAchievement('overwork_death');
+          this._triggerDeath('death_overwork');
+          return;
+        }
+        if (this.state.consecutiveJobs === 4) {
+          outcome.delta.hp = (outcome.delta.hp || 0) - 25;
+          outcome.isAccident = true;
+          outcome.message +=
+            ' 🚨 ทำงานหนักติดกัน 4 กะโดยไม่ยอมพัก! (-25 HP) รีบกด 🛌 นอน ด่วน ไม่งั้นกะหน้าอาจช็อกตายคาที่ทำงาน!';
+          this._showToast('🚨 ทำงานหนักติดกัน 4 กะ (-25 HP) กด 🛌 นอน พักด่วน!');
+        }
+      } else if (act.id === 'rest_chill' || act.id === 'ex_yoga' || act.category === 'hospital') {
+        this.state.consecutiveJobs = 0;
       }
       if (act.category === 'fitness') {
         this.state.workoutCount = (this.state.workoutCount || 0) + 1;
@@ -7723,6 +8025,11 @@ body {
       if (this.state.stats.hp <= 0 && act.id === 'rest_chill' && this.state.stats.weight >= 76.0) {
         this._unlockAchievement('sleep_fat_death');
         this._triggerDeath('death_sleep_fat');
+        return;
+      }
+      if (this.state.stats.hp <= 0 && act.category === 'job') {
+        this._unlockAchievement('overwork_death');
+        this._triggerDeath('death_overwork');
         return;
       }
       this._checkJobAchievements();
@@ -8065,6 +8372,17 @@ body {
         <div class="summary-pill">💰 เงินคงเหลือ: <strong>${s.stats.money.toLocaleString()} ฿</strong></div>
       `;
       this.endingModal.classList.remove('hidden');
+      this.endingPlayer.play(ending, s.appearanceKey, s.upgrades, s.stats.weight);
+    }
+
+    _previewEndingFromGallery(ending) {
+      this.galleryModal.classList.add('hidden');
+      this.endingBadge.textContent = ending.badge;
+      this.endingTitle.textContent = ending.title;
+      this.endingDesc.textContent = ending.desc;
+      this.endingSummary.innerHTML = `<div class="summary-pill" style="grid-column: span 2;">🎬 กำลังเล่นตัวอย่างแอนิเมชันฉากจบที่ปลดล็อกแล้ว</div>`;
+      this.endingModal.classList.remove('hidden');
+      this.endingPlayer.play(ending, this.selectedLook, {}, 60);
     }
 
     _openGallery() {
@@ -8076,10 +8394,16 @@ body {
       allEndings.forEach((end) => {
         const unlocked = this.meta.endings.includes(end.id);
         const div = document.createElement('div');
-        div.className = `gallery-item ${unlocked ? '' : 'locked'}`;
+        div.className = `gallery-item ${unlocked ? 'playable' : 'locked'}`;
         div.innerHTML = unlocked
-          ? `<h4>${end.title}</h4><p>${end.badge}</p>`
+          ? `<h4>${end.title}</h4><p>${end.badge} • ▶ กดดูแอนิเมชัน</p>`
           : `<h4>🔒 ??? (ยังไม่ปลดล็อก)</h4><p>ลองเล่นเส้นทางใหม่เพื่อค้นหาฉากจบนี้</p>`;
+        if (unlocked) {
+          div.addEventListener('click', () => {
+            global.RetroAudio.click();
+            this._previewEndingFromGallery(end);
+          });
+        }
         this.galleryEndings.appendChild(div);
       });
 
