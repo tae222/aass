@@ -545,6 +545,92 @@ body {
   color: #ffd166;
 }
 
+/* WORK / SHIFT MINIGAME STYLES */
+.work-card {
+  max-width: 480px;
+}
+
+.mg-box {
+  background: var(--bg-card);
+  border: 2px solid var(--border-dark);
+  padding: 14px;
+  text-align: center;
+}
+
+.mg-prompt {
+  font-size: 13px;
+  color: var(--text-main);
+  margin: 0 0 10px;
+}
+
+.typing-target {
+  background: var(--bg-dark);
+  border: 2px solid var(--accent-gold);
+  color: var(--accent-gold);
+  font-size: 22px;
+  font-weight: 800;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.typing-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.typing-input {
+  flex: 1;
+  padding: 10px 12px;
+  background: var(--bg-dark);
+  border: 2px solid var(--accent-blue);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.quick-picks-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.mg-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mg-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.mini-work-canvas {
+  display: block;
+  margin: 0 auto 10px;
+  border: 3px solid var(--border-dark);
+  background: #0f172a;
+  max-width: 100%;
+}
+
+.recipe-need {
+  font-size: 13px;
+  color: var(--accent-gold);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.barista-cup {
+  background: var(--bg-dark);
+  border: 2px dashed var(--border-light);
+  padding: 8px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
 .tab-btn {
   padding: 8px;
   background: var(--bg-dark);
@@ -977,20 +1063,20 @@ body {
         <div class="title-badge">8-BIT LIFE SIMULATION • ชีวิตสมจริง</div>
         <h1 class="game-title">PIXEL LIFE<br /><span>ชีวิต 20 วัน • อาชีพ อาหาร & ดนตรี</span></h1>
         <p class="title-desc">
-          ใช้ชีวิตเหมือนคนปกติ! เลือกทำงานได้หลากหลายอาชีพ กินอาหาร ดื่มน้ำ รักษารูปร่าง
-          กินของมันบ่อยก็อ้วนได้ ต้องไปวิ่ง ฟิตเนส โยคะ หรือต่อยมวยลดน้ำหนัก
-          พร้อมปั้นฝันสู่นักร้องมืออาชีพ!
+          ใช้ชีวิตเหมือนคนปกติ! เลือกทำงานได้หลากหลายอาชีพพร้อมมินิเกมทำงานจริง
+          ทั้งพิมพ์งานออฟฟิศ โบกรถ ไรเดอร์ คิดเงิน ชงกาแฟ ออกกำลังกายลดน้ำหนัก
+          และแวะร้านอาหาร/ตู้กดน้ำจริงเมื่อหิว!
         </p>
 
         <div class="setup-box">
           <div class="field-group">
-            <label for="player-name-input">ชื่อตัวละครของคุณ</label>
+            <label for="player-name-input">ตั้งชื่อตัวละครของคุณตามใจชอบ</label>
             <input
               id="player-name-input"
               type="text"
-              maxlength="18"
-              value="น้องเมโลดี้"
-              placeholder="ใส่ชื่อที่ต้องการ..."
+              maxlength="20"
+              value=""
+              placeholder="พิมพ์ชื่อที่ต้องการ (เช่น ต้นกล้า, มินนี่, บอส)..."
             />
           </div>
 
@@ -1013,7 +1099,8 @@ body {
       <!-- TOP BAR -->
       <header class="top-bar pixel-box">
         <div class="player-meta">
-          <span id="hud-player-name" class="player-name-tag">น้องเมโลดี้</span>
+          <span id="hud-player-name" class="player-name-tag">เมโลดี้</span>
+          <button id="btn-rename-player" type="button" class="pixel-btn small secondary" title="เปลี่ยนชื่อตัวละคร">✏️ เปลี่ยนชื่อ</button>
           <span id="hud-day-time" class="day-badge">วันที่ 1/20 • 🌅 ช่วงเช้า</span>
           <span id="hud-current-role" class="role-badge">🎭 บทบาท: เริ่มต้นชีวิตอิสระ</span>
           <div id="hud-gear-badges" class="gear-badges"></div>
@@ -1033,11 +1120,11 @@ body {
           <div class="pixel-progress"><div id="bar-energy" class="fill energy"></div></div>
         </div>
         <div class="stat-item">
-          <div class="stat-label"><span>🍚 อาหาร</span><span id="val-food">80/100</span></div>
+          <div class="stat-label"><span>🍚 อาหาร</span><span id="val-food">65/100</span></div>
           <div class="pixel-progress"><div id="bar-food" class="fill food"></div></div>
         </div>
         <div class="stat-item">
-          <div class="stat-label"><span>💧 น้ำดื่ม</span><span id="val-water">80/100</span></div>
+          <div class="stat-label"><span>💧 น้ำดื่ม</span><span id="val-water">65/100</span></div>
           <div class="pixel-progress"><div id="bar-water" class="fill water"></div></div>
         </div>
         <div class="stat-item">
@@ -1113,11 +1200,10 @@ body {
           <!-- FOOD & WATER PANEL -->
           <div id="tab-food" class="panel">
             <div class="body-guide-box">
-              <div class="guide-title">📊 คู่มือร่างกาย: กิน-ดื่ม-ลดน้ำหนัก (กดกินได้ทันทีไม่เสียช่วงเวลา)</div>
+              <div class="guide-title">🍽️ เลือกร้านอาหาร & น้ำดื่ม (ตัวละครจะเดินทางไปกินจริงตามร้าน!)</div>
               <ul class="guide-list">
-                <li><strong>เกณฑ์น้ำหนัก:</strong> &lt;53 กก. = ผอม • <strong>53–66.9 กก. = สมส่วน ✨</strong> • <strong>67+ กก. = เริ่มท้วม 🍩</strong> • <strong>76+ กก. = อ้วน 🍔</strong> (หุ่นตัวละครจะเปลี่ยนตามจริง และถ้าอ้วนงานใช้แรงจะเสียพลัง +5!)</li>
-                <li><strong>กินอะไรอ้วน / ผอม:</strong> ของอ้วนไว = หมูกระทะ (+3.6 กก.), เบอร์เกอร์ (+2.3 กก.), ชานม (+1.5 กก.) | ของกินลดน้ำหนัก = <strong>สลัดอกไก่ (-0.9 กก.)</strong>, <strong>ผลไม้โยเกิร์ต (-0.6 กก.)</strong>, <strong>น้ำเปล่า (-0.1~0.2 กก.)</strong></li>
-                <li><strong>ออกกำลังกายแบบไหนได้อะไร:</strong> ไปที่แท็บ <em>อาชีพ/กิจกรรม → 💪 ออกกำลังกาย</em> (โยคะ = คุมเสียงร้อง +5/-0.7 กก., วิ่ง = ฟรี/-1.8 กก., เวท = ชื่อเสียง +4/-1.4 กก., ต่อยมวย = เผาผลาญโหดสุด -2.6 กก.)</li>
+                <li><strong>เกณฑ์น้ำหนัก:</strong> &lt;53 กก. = ผอม • <strong>53–66.9 กก. = สมส่วน ✨</strong> • <strong>67+ กก. = เริ่มท้วม 🍩</strong> • <strong>76+ กก. = อ้วน 🍔</strong></li>
+                <li><strong>กินแล้วอ้วน / ผอม:</strong> หมูกระทะ (+3.6 กก.), เบอร์เกอร์ (+2.3 กก.), ชานม (+1.5 กก.) | กินผอม = สลัดอกไก่ (-0.9 กก.), ผลไม้ (-0.6 กก.), น้ำเปล่า (-0.1~0.2 กก.)</li>
               </ul>
             </div>
             <div id="food-list" class="shop-grid"></div>
@@ -1138,7 +1224,30 @@ body {
     </section>
   </div>
 
-  <!-- RHYTHM MINIGAME MODAL -->
+  <!-- INTERACTIVE WORK / WORKOUT SHIFT MINIGAME MODAL -->
+  <div id="work-modal" class="modal hidden">
+    <div class="modal-card pixel-card work-card">
+      <div class="minigame-header">
+        <div>
+          <span class="event-tag">💼 มินิเกมลงมือทำจริง</span>
+          <h2 id="work-mg-title">ทำงาน</h2>
+        </div>
+        <div class="minigame-scores">
+          <span id="work-mg-progress">งานที่ 1/5</span>
+          <span id="work-mg-score">ทำสำเร็จ: 0</span>
+        </div>
+      </div>
+
+      <div id="work-mg-body"></div>
+
+      <div class="minigame-footer" style="margin-top: 12px;">
+        <span style="font-size: 12px; color: var(--text-muted);">ทำได้แม่นยำยิ่งได้โบนัสเพิ่ม!</span>
+        <button id="btn-work-skip" class="pixel-btn small secondary">⏩ ส่งงาน & จบกะเลย</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RHYTHM SINGING MINIGAME MODAL -->
   <div id="minigame-modal" class="modal hidden">
     <div class="modal-card pixel-card minigame-card">
       <div class="minigame-header">
@@ -1152,22 +1261,40 @@ body {
         </div>
       </div>
 
-      <p class="minigame-hint">กดปุ่ม <strong>D / F / J / K</strong> บนคีย์บอร์ด หรือคลิก/แตะปุ่มด้านล่างให้ตรงจังหวะเส้นสีเหลือง!</p>
-
-      <div class="minigame-canvas-wrap">
-        <canvas id="rhythm-canvas" width="320" height="270"></canvas>
+      <!-- SONG CHOICE STEP BEFORE PLAYING -->
+      <div id="rhythm-song-picker" class="mg-box">
+        <div class="mg-prompt">🎶 เลือกสไตล์เพลงที่อยากร้องขึ้นโชว์รอบนี้:</div>
+        <div class="choices-list">
+          <button type="button" id="btn-song-normal" class="choice-btn">
+            <strong>🎵 เพลงอะคูสติกชิลล์ๆ (จังหวะปกติ)</strong>
+            <span>กดง่าย เน้นชัวร์และเก็บคอมโบสวยๆ</span>
+          </button>
+          <button type="button" id="btn-song-fast" class="choice-btn">
+            <strong>🔥 เพลงฮิตจังหวะเร็ว (ความท้าทายสูง!)</strong>
+            <span>โน้ตมาไวขึ้น แต่รับเงินทิป & ชื่อเสียงเพิ่ม +25%!</span>
+          </button>
+        </div>
       </div>
 
-      <div class="lane-buttons">
-        <button class="lane-pad lane-0" data-lane="0">D <span>♪</span></button>
-        <button class="lane-pad lane-1" data-lane="1">F <span>♫</span></button>
-        <button class="lane-pad lane-2" data-lane="2">J <span>♪</span></button>
-        <button class="lane-pad lane-3" data-lane="3">K <span>★</span></button>
-      </div>
+      <!-- LIVE RHYTHM TRACK -->
+      <div id="rhythm-play-area" class="hidden">
+        <p class="minigame-hint">กดปุ่ม <strong>D / F / J / K</strong> บนคีย์บอร์ด หรือคลิก/แตะปุ่มด้านล่างให้ตรงจังหวะเส้นสีเหลือง!</p>
 
-      <div class="minigame-footer">
-        <button id="btn-mg-auto" class="pixel-btn secondary small">🤖 โหมดร้องอัตโนมัติ: ปิด</button>
-        <button id="btn-mg-finish" class="pixel-btn small">⏩ จบโชว์ & สรุปผล</button>
+        <div class="minigame-canvas-wrap">
+          <canvas id="rhythm-canvas" width="320" height="270"></canvas>
+        </div>
+
+        <div class="lane-buttons">
+          <button class="lane-pad lane-0" data-lane="0">D <span>♪</span></button>
+          <button class="lane-pad lane-1" data-lane="1">F <span>♫</span></button>
+          <button class="lane-pad lane-2" data-lane="2">J <span>♪</span></button>
+          <button class="lane-pad lane-3" data-lane="3">K <span>★</span></button>
+        </div>
+
+        <div class="minigame-footer">
+          <button id="btn-mg-auto" class="pixel-btn secondary small">🤖 โหมดร้องอัตโนมัติ: ปิด</button>
+          <button id="btn-mg-finish" class="pixel-btn small">⏩ จบโชว์ & สรุปผล</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1182,6 +1309,23 @@ body {
       <div class="ending-actions">
         <button id="btn-ending-gallery" class="pixel-btn secondary">🏆 ดูสมุดสะสมฉากจบ</button>
         <button id="btn-ending-restart" class="pixel-btn primary">🔄 เล่นรอบใหม่</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RENAME MODAL -->
+  <div id="rename-modal" class="modal hidden">
+    <div class="modal-card pixel-card work-card">
+      <div class="modal-top">
+        <h2>✏️ เปลี่ยนชื่อตัวละคร</h2>
+        <button id="btn-close-rename" type="button" class="pixel-btn small danger">✕ ปิด</button>
+      </div>
+      <div class="field-group" style="margin-bottom: 14px;">
+        <label for="rename-input">ชื่อใหม่ของคุณ</label>
+        <input id="rename-input" type="text" maxlength="20" placeholder="พิมพ์ชื่อที่ต้องการ..." />
+      </div>
+      <div class="ending-actions">
+        <button id="btn-save-rename" type="button" class="pixel-btn primary">✔ บันทึกชื่อใหม่</button>
       </div>
     </div>
   </div>
@@ -1557,7 +1701,7 @@ body {
 /**
  * Pixel Art Scene & Character Renderer
  * Draws crisp 240x135 retro pixel art scaled cleanly with imageSmoothingEnabled = false.
- * Supports 11 distinct scenes, job/workout outfits, and dynamic body weight sprites (slim/fit/chubby/fat)!
+ * Supports 15 distinct scenes (jobs, fitness, music, and realistic dining places!) + body weight sprites.
  */
 (function (global) {
   'use strict';
@@ -1567,7 +1711,7 @@ body {
 
   const APPEARANCES = {
     rose: {
-      label: 'เมโลดี้ (ผมชมพู-เสื้อฮู้ดฟ้า)',
+      label: 'ลุคสดใสหวาน (ผมชมพู-ฮู้ดฟ้า)',
       hair: '#ff6b9d',
       hairDark: '#c94173',
       shirt: '#4ea8de',
@@ -1577,7 +1721,7 @@ body {
       pants: '#2d3748',
     },
     sunny: {
-      label: 'ซันนี่ (ผมทอง-แจ็คเก็ตส้ม)',
+      label: 'ลุคพลังบวก (ผมทอง-แจ็คเก็ตส้ม)',
       hair: '#ffd166',
       hairDark: '#d49a2a',
       shirt: '#f77f00',
@@ -1587,7 +1731,7 @@ body {
       pants: '#264653',
     },
     mint: {
-      label: 'มินท์ (ผมน้ำตาล-เสื้อเขียวมินท์)',
+      label: 'ลุคอบอุ่น (ผมน้ำตาล-เขียวมินท์)',
       hair: '#6d4c41',
       hairDark: '#432c24',
       shirt: '#2ec4b6',
@@ -1597,7 +1741,7 @@ body {
       pants: '#1d2d44',
     },
     star: {
-      label: 'สตาร์ (ผมม่วง-สตรีทดำ)',
+      label: 'ลุคเท่สายสตรีท (ผมม่วง-สตรีทดำ)',
       hair: '#a663cc',
       hairDark: '#6f3896',
       shirt: '#3d348b',
@@ -1779,6 +1923,44 @@ body {
     '............',
   ];
 
+  const CHAR_EAT = [
+    '....HHHH....',
+    '...HHHHHH...',
+    '..HHHhHHHH..',
+    '..HHSSSSHH..',
+    '..HSSESSES..',
+    '..HSSS0SSS..',
+    '...SSssSS...',
+    '..BBBBBBBB..',
+    '.BBbBBBBbBYY',
+    '.SBbBBBBbBS.',
+    '...BBBBBB...',
+    '...PPPPPP...',
+    '...PP..PP...',
+    '...PP..PP...',
+    '..FFF..FFF..',
+    '............',
+  ];
+
+  const CHAR_DRINK = [
+    '....HHHH....',
+    '...HHHHHH...',
+    '..HHHhHHHH..',
+    '..HHSSSSHH..',
+    '..HSSESSES..',
+    '..HSSSSSSWW.',
+    '...SSssSSWW.',
+    '..BBBBBBBB..',
+    '.BBbBBBBbBS.',
+    '.SBbBBBBbBS.',
+    '...BBBBBB...',
+    '...PPPPPP...',
+    '...PP..PP...',
+    '...PP..PP...',
+    '..FFF..FFF..',
+    '............',
+  ];
+
   const CHAR_SLEEP = [
     '............',
     '............',
@@ -1946,6 +2128,7 @@ body {
         heart: ['#ff4d6d', '#ff758f'],
         star: ['#ffe66d', '#a0c4ff'],
         sweat: ['#4cc9f0', '#90e0ef'],
+        water: ['#38bdf8', '#bae6fd'],
       };
       const cols = colors[type] || colors.note;
       for (let i = 0; i < 6; i++) {
@@ -2016,6 +2199,18 @@ body {
         case 'gym':
           this._drawGym(ctx);
           break;
+        case 'mookata':
+          this._drawMookata(ctx);
+          break;
+        case 'fastfood':
+          this._drawFastfood(ctx);
+          break;
+        case 'streetfood':
+          this._drawStreetfood(ctx);
+          break;
+        case 'dining':
+          this._drawDining(ctx);
+          break;
         case 'bedroom':
         default:
           this._drawBedroom(ctx);
@@ -2024,6 +2219,134 @@ body {
 
       this._drawCharacter(ctx);
       this._drawParticles(ctx);
+    }
+
+    _drawMookata(ctx) {
+      drawSky(ctx, 0, 0, WIDTH, 68, this.timeOfDay === 'morning' ? 'evening' : this.timeOfDay, this.tick);
+      // Red/orange street-food tent awning
+      for (let x = 0; x < WIDTH; x += 24) {
+        px(ctx, x, 0, 12, 20, '#dc2626');
+        px(ctx, x + 12, 0, 12, 20, '#f59e0b');
+      }
+      // String lights under tent
+      for (let x = 8; x < WIDTH - 8; x += 16) {
+        const col = (Math.floor(this.tick / 6) + x) % 2 === 0 ? '#fde047' : '#fb923c';
+        px(ctx, x, 22, 3, 3, col);
+      }
+      // Restaurant backdrop wall & signage
+      px(ctx, 18, 32, 68, 22, '#7f1d1d');
+      px(ctx, 20, 34, 64, 18, '#fef3c7');
+      ctx.fillStyle = '#b91c1c';
+      ctx.font = 'bold 8px sans-serif';
+      ctx.fillText('หมูกระทะ 249', 26, 46);
+
+      // Floor
+      px(ctx, 0, 86, WIDTH, 49, '#334155');
+      // Red plastic table & sizzling charcoal mookata grill!
+      px(ctx, 134, 86, 62, 16, '#dc2626');
+      px(ctx, 138, 102, 5, 18, '#991b1b');
+      px(ctx, 186, 102, 5, 18, '#991b1b');
+      // Brass mookata dome pan + glowing charcoal
+      px(ctx, 152, 80, 22, 6, '#f59e0b');
+      px(ctx, 156, 76, 14, 5, '#fbbf24');
+      px(ctx, 158, 84, 10, 2, this.tick % 4 < 2 ? '#ef4444' : '#fb923c');
+      // Pork & veggie plates
+      px(ctx, 138, 82, 10, 4, '#f8fafc');
+      px(ctx, 140, 80, 6, 2, '#f43f5e');
+      px(ctx, 178, 82, 12, 4, '#f8fafc');
+      px(ctx, 180, 80, 8, 2, '#4ade80');
+      // Rising grill smoke
+      const sy = 64 - (Math.floor(this.tick / 3) % 14);
+      px(ctx, 161, sy, 3, 4, 'rgba(248, 250, 252, 0.7)');
+      px(ctx, 165, sy - 4, 2, 4, 'rgba(248, 250, 252, 0.5)');
+    }
+
+    _drawFastfood(ctx) {
+      // Bright fast-food interior
+      px(ctx, 0, 0, WIDTH, 88, '#fef2f2');
+      px(ctx, 0, 0, WIDTH, 14, '#dc2626');
+      px(ctx, 0, 14, WIDTH, 4, '#facc15');
+      // Glowing Menu Board
+      px(ctx, 54, 22, 132, 32, '#1e293b');
+      px(ctx, 60, 26, 24, 10, '#f97316');
+      px(ctx, 90, 26, 28, 10, '#facc15');
+      px(ctx, 124, 26, 24, 10, '#ef4444');
+      px(ctx, 60, 40, 114, 4, '#94a3b8');
+      px(ctx, 60, 47, 90, 3, '#cbd5e1');
+
+      // Checkered floor
+      px(ctx, 0, 88, WIDTH, 47, '#f8fafc');
+      for (let y = 88; y < HEIGHT; y += 12) {
+        for (let x = (y % 24 === 0 ? 0 : 12); x < WIDTH; x += 24) {
+          px(ctx, x, y, 12, 12, '#cbd5e1');
+        }
+      }
+
+      // Dining table with Burger & Fries tray
+      px(ctx, 140, 84, 54, 14, '#ef4444');
+      px(ctx, 146, 78, 28, 6, '#1e293b');
+      // Burger
+      px(ctx, 150, 72, 10, 6, '#d97706');
+      px(ctx, 150, 74, 10, 2, '#78350f');
+      // Fries cup
+      px(ctx, 164, 70, 6, 8, '#dc2626');
+      px(ctx, 165, 68, 4, 3, '#fde047');
+    }
+
+    _drawStreetfood(ctx) {
+      drawSky(ctx, 0, 0, WIDTH, 76, this.timeOfDay, this.tick);
+      drawSkyline(ctx, this.timeOfDay);
+      px(ctx, 0, 76, WIDTH, 26, '#64748b');
+      px(ctx, 0, 102, WIDTH, 33, '#1e293b');
+
+      // Roadside Thai Food Cart
+      px(ctx, 20, 40, 62, 46, '#e2e8f0');
+      px(ctx, 18, 34, 66, 8, '#0284c7');
+      // Glass showcase with ingredients
+      px(ctx, 24, 46, 36, 18, '#bae6fd');
+      px(ctx, 28, 56, 8, 6, '#ef4444');
+      px(ctx, 38, 56, 8, 6, '#22c55e');
+      px(ctx, 48, 56, 8, 6, '#fde047');
+      // Wok & Flame
+      px(ctx, 64, 56, 14, 6, '#334155');
+      if (this.tick % 4 < 2) {
+        px(ctx, 68, 62, 6, 4, '#f97316');
+      }
+      // Cart wheels
+      px(ctx, 24, 86, 10, 10, '#0f172a');
+      px(ctx, 66, 86, 10, 10, '#0f172a');
+
+      // Table & Plate of Pad Kaprao
+      px(ctx, 144, 82, 46, 16, '#0ea5e9');
+      px(ctx, 154, 77, 18, 5, '#f8fafc');
+      px(ctx, 157, 75, 12, 3, '#fde047');
+      px(ctx, 160, 74, 5, 2, '#92400e');
+    }
+
+    _drawDining(ctx) {
+      // Bright clean home dining / water cooler corner
+      px(ctx, 0, 0, WIDTH, 90, '#e0f2fe');
+      px(ctx, 0, 86, WIDTH, 4, '#bae6fd');
+      px(ctx, 0, 90, WIDTH, 45, '#d6b384');
+
+      // Window
+      px(ctx, 88, 16, 62, 40, '#64748b');
+      drawSky(ctx, 91, 19, 56, 34, this.timeOfDay, this.tick);
+
+      // Water Cooler Dispenser on left!
+      px(ctx, 30, 50, 22, 44, '#f8fafc');
+      px(ctx, 33, 28, 16, 22, '#38bdf8');
+      px(ctx, 35, 32, 4, 14, '#bae6fd');
+      px(ctx, 36, 58, 4, 4, '#0284c7'); // blue cold tap
+      px(ctx, 43, 58, 4, 4, '#ef4444'); // red hot tap
+
+      // Clean Dining Table with Salad Bowl / Fruit Cup
+      px(ctx, 146, 78, 58, 8, '#9c6644');
+      px(ctx, 150, 86, 5, 18, '#7f5539');
+      px(ctx, 195, 86, 5, 18, '#7f5539');
+      px(ctx, 162, 72, 18, 6, '#f8fafc');
+      px(ctx, 164, 69, 14, 4, '#22c55e');
+      px(ctx, 168, 68, 4, 3, '#ef4444');
     }
 
     _drawBedroom(ctx) {
@@ -2075,28 +2398,23 @@ body {
 
     _drawPark(ctx) {
       drawSky(ctx, 0, 0, WIDTH, 76, this.timeOfDay, this.tick);
-      // Distant hills & pond
       px(ctx, 0, 68, WIDTH, 14, '#2d6a4f');
       px(ctx, 0, 82, WIDTH, 18, '#40916c');
-      // Sparkling pond
       px(ctx, 164, 78, 64, 14, '#0077b6');
       const shimmer = Math.floor(this.tick / 6) % 8;
       px(ctx, 172 + shimmer * 3, 83, 6, 1, '#90e0ef');
       px(ctx, 190 - shimmer * 2, 87, 8, 1, '#caf0f8');
 
-      // Pixel Trees
       [24, 72, 148, 212].forEach((tx, idx) => {
         px(ctx, tx + 4, 58, 5, 22, '#6b4226');
         px(ctx, tx - 3, 42, 19, 18, idx % 2 === 0 ? '#1b4332' : '#2d6a4f');
         px(ctx, tx, 36, 13, 8, '#52b788');
       });
 
-      // Red jogging track path
       px(ctx, 0, 100, WIDTH, 35, '#b54434');
       px(ctx, 0, 100, WIDTH, 2, '#f4a261');
       px(ctx, 0, 117, WIDTH, 1, '#f4a261');
 
-      // Park bench
       px(ctx, 32, 86, 26, 4, '#a47148');
       px(ctx, 34, 90, 22, 4, '#7f4f24');
       px(ctx, 36, 94, 2, 6, '#343a40');
@@ -2104,34 +2422,28 @@ body {
     }
 
     _drawGym(ctx) {
-      // Gym wall & big mirror
       px(ctx, 0, 0, WIDTH, 92, '#1f2937');
       px(ctx, 20, 12, 120, 62, '#334155');
       px(ctx, 23, 15, 114, 56, '#475569');
-      // Diagonal mirror reflection lines
       px(ctx, 34, 20, 2, 40, '#64748b');
       px(ctx, 40, 20, 1, 40, '#94a3b8');
 
-      // Rubber gym mat floor
       px(ctx, 0, 92, WIDTH, 43, '#111827');
       for (let x = 0; x < WIDTH; x += 18) {
         px(ctx, x, 92, 1, 43, '#1e293b');
       }
 
-      // Barbell Squat Rack on left
       px(ctx, 28, 36, 3, 56, '#94a3b8');
       px(ctx, 58, 36, 3, 56, '#94a3b8');
       px(ctx, 22, 52, 44, 3, '#e2e8f0');
       px(ctx, 20, 47, 5, 13, '#ef4444');
       px(ctx, 63, 47, 5, 13, '#ef4444');
 
-      // Hanging Punching Bag on right
       px(ctx, 184, 0, 2, 26, '#94a3b8');
       const bagSway = this.pose === 'boxing' ? Math.floor(Math.sin(this.tick * 0.5) * 2) : 0;
       px(ctx, 177 + bagSway, 26, 16, 42, '#dc2626');
       px(ctx, 177 + bagSway, 34, 16, 4, '#111827');
 
-      // Treadmill
       px(ctx, 140, 74, 32, 16, '#334155');
       px(ctx, 164, 54, 4, 24, '#64748b');
       px(ctx, 158, 50, 12, 6, '#38bdf8');
@@ -2416,13 +2728,14 @@ body {
       let shirtDark = app.shirtDark;
       let pants = app.pants;
 
-      // Body shape reacts dynamically to character weight!
       let matrix = CHAR_IDLE;
       if (this.weight >= 76) matrix = CHAR_FAT;
       else if (this.weight >= 67) matrix = CHAR_CHUBBY;
       else if (this.weight < 53) matrix = CHAR_SLIM;
 
       if (isSinging) matrix = CHAR_SING;
+      else if (this.pose === 'eating') matrix = CHAR_EAT;
+      else if (this.pose === 'drinking') matrix = CHAR_DRINK;
 
       if (this.scene === 'parking' || this.pose === 'traffic') {
         shirt = '#f97316';
@@ -2468,6 +2781,8 @@ body {
         V: '#fde047',
         R: '#ef4444',
         T: '#1e3a8a',
+        Y: '#fde047',
+        W: '#38bdf8',
       };
 
       if (this.tick % 32 === 0) {
@@ -2489,6 +2804,9 @@ body {
       if (this.scene === 'bedroom') {
         baseX = 108;
         baseY = this.pose === 'yoga' ? 76 : 74;
+      } else if (this.scene === 'mookata' || this.scene === 'fastfood' || this.scene === 'streetfood' || this.scene === 'dining') {
+        baseX = 110;
+        baseY = 66;
       } else if (this.scene === 'cafe' || this.scene === 'mart') {
         baseX = 92;
         baseY = 54;
@@ -2512,7 +2830,7 @@ body {
         baseY = 68;
       }
 
-      const bob = Math.floor(this.tick / (isSinging || isWorkout ? 3 : 6)) % 2;
+      const bob = Math.floor(this.tick / (isSinging || isWorkout || this.pose === 'eating' ? 3 : 6)) % 2;
       drawSprite(ctx, matrix, palette, baseX, baseY + bob, 2, false);
 
       if (this.scene === 'parking') {
@@ -2564,7 +2882,7 @@ body {
           px(ctx, p.x, p.y, 2, 2, p.color);
           px(ctx, p.x + 3, p.y, 2, 2, p.color);
           px(ctx, p.x + 1, p.y + 2, 3, 2, p.color);
-        } else if (p.type === 'sweat') {
+        } else if (p.type === 'sweat' || p.type === 'water') {
           px(ctx, p.x, p.y, 2, 3, p.color);
         } else {
           px(ctx, p.x, p.y, 3, 3, p.color);
@@ -2628,9 +2946,11 @@ body {
     {
       id: 'water_free',
       type: 'drink',
+      scene: 'dining',
+      pose: 'drinking',
       tag: 'ฟรี • ช่วยเผาผลาญ',
       name: 'ดื่มน้ำเปล่าสะอาด (ตู้กดน้ำ)',
-      desc: 'เติมน้ำดื่มให้ร่างกายสดชื่น ลดความเสี่ยงขาดน้ำ',
+      desc: 'เดินไปกดน้ำดื่มเย็นๆ ที่ตู้กดน้ำ ลดความเสี่ยงขาดน้ำ',
       price: 0,
       icon: '💧',
       effectText: 'น้ำ +35 • น้ำหนัก -0.1 กก.',
@@ -2639,9 +2959,11 @@ body {
     {
       id: 'water_mineral',
       type: 'drink',
+      scene: 'dining',
+      pose: 'drinking',
       tag: 'เครื่องดื่มสุขภาพ',
       name: 'น้ำแร่เย็นแช่แข็ง',
-      desc: 'เติมน้ำเต็มที่ พร้อมฟื้นพลังและความสดชื่น',
+      desc: 'ดื่มน้ำแร่เย็นชื่นใจ เติมน้ำเต็มที่และฟื้นพลัง',
       price: 20,
       icon: '🧊',
       effectText: 'น้ำ +60 • พลัง +6 • ความสุข +4 • น้ำหนัก -0.2 กก.',
@@ -2650,9 +2972,11 @@ body {
     {
       id: 'fruit_yogurt',
       type: 'healthy',
+      scene: 'dining',
+      pose: 'eating',
       tag: 'กินแล้วผอม!',
       name: 'ผลไม้รวม & โยเกิร์ต 0%',
-      desc: 'ของว่างแคลอรีต่ำ ไฟเบอร์สูง กินแทนขนมหวานแล้วผอมลง',
+      desc: 'นั่งกินที่โต๊ะอาหารคลีน แคลอรีต่ำ กินแทนขนมหวานแล้วผอมลง',
       price: 50,
       icon: '🍎',
       effectText: 'อาหาร +22 • น้ำ +12 • ความสุข +5 • น้ำหนัก -0.6 กก.',
@@ -2661,6 +2985,8 @@ body {
     {
       id: 'salad_clean',
       type: 'healthy',
+      scene: 'dining',
+      pose: 'eating',
       tag: 'กินแล้วผอม!',
       name: 'สลัดอกไก่คลีน',
       desc: 'โปรตีนแน่น ไขมันต่ำ อิ่มสบายท้องและช่วยลดน้ำหนักได้จริง',
@@ -2672,9 +2998,11 @@ body {
     {
       id: 'rice_kaprao',
       type: 'normal',
-      tag: 'อาหารจานเดียว',
+      scene: 'streetfood',
+      pose: 'eating',
+      tag: 'ร้านตามสั่งริมทาง',
       name: 'ข้าวผัดกะเพราไข่ดาว',
-      desc: 'อิ่มคุ้มราคา เพิ่มพลังงานดี แต่น้ำหนักขยับขึ้นเล็กน้อย',
+      desc: 'แวะร้านอาหารตามสั่งริมทาง อิ่มคุ้มราคา เพิ่มพลังงานดี',
       price: 55,
       icon: '🍳',
       effectText: 'อาหาร +42 • พลัง +14 • ความสุข +5 • น้ำหนัก +0.6 กก.',
@@ -2683,9 +3011,11 @@ body {
     {
       id: 'boba_tea',
       type: 'fatty',
+      scene: 'cafe',
+      pose: 'drinking',
       tag: 'ระวังอ้วน!',
       name: 'ชานมไข่มุกหวาน 100%',
-      desc: 'หวานฉ่ำชื่นใจ แต่น้ำตาลสูงมาก กิน 4-5 แก้วน้ำหนักพุ่งไว!',
+      desc: 'แวะร้านชานมไข่มุก หวานฉ่ำชื่นใจ แต่น้ำตาลสูงมาก!',
       price: 55,
       icon: '🧋',
       effectText: 'อาหาร +16 • น้ำ +18 • ความสุข +12 • น้ำหนัก +1.5 กก.',
@@ -2694,9 +3024,11 @@ body {
     {
       id: 'burger_set',
       type: 'fatty',
-      tag: 'แคลอรีสูง อ้วนไว!',
+      scene: 'fastfood',
+      pose: 'eating',
+      tag: 'ร้านฟาสต์ฟู้ด อ้วนไว!',
       name: 'เบอร์เกอร์ชีส & เฟรนช์ฟรายส์',
-      desc: 'อร่อยฟินอิ่มจุก กินแค่ 3-4 มื้อติดกันก็เริ่มท้วมแล้ว!',
+      desc: 'นั่งกินในร้านฟาสต์ฟู้ด อร่อยฟินอิ่มจุก กินบ่อยเริ่มท้วมเร็ว!',
       price: 115,
       icon: '🍔',
       effectText: 'อาหาร +48 • พลัง +16 • ความสุข +14 • น้ำหนัก +2.3 กก.',
@@ -2705,9 +3037,11 @@ body {
     {
       id: 'mookata',
       type: 'fatty',
-      tag: 'ตัวตึงสายอ้วน!',
+      scene: 'mookata',
+      pose: 'eating',
+      tag: 'ร้านหมูกระทะ สายอ้วน!',
       name: 'หมูกระทะ & บุฟเฟต์จัดเต็ม',
-      desc: 'อิ่มแทบกลิ้ง! ฟื้นพลังและความสุขสูงมาก แต่น้ำหนักขึ้น +3.6 กก. ต่อมื้อ!',
+      desc: 'เปิดเตาหมูกระทะริมทาง! ฟื้นพลังและความสุขสูงมาก แต่น้ำหนัก +3.6 กก.!',
       price: 249,
       icon: '🥓',
       effectText: 'อาหาร +82 • พลัง +26 • ความสุข +24 • น้ำหนัก +3.6 กก.',
@@ -2719,6 +3053,7 @@ body {
     {
       id: 'job_parking',
       category: 'job',
+      hasWorkMinigame: true,
       roleTitle: 'คนโบกรถข้างถนน',
       title: 'เป็นคนโบกรถข้างถนน',
       subtitle: 'เป่านกหวีด โบกกระบองไฟ ดูแลรถจอดหน้าร้านและตลาด',
@@ -2749,6 +3084,7 @@ body {
     {
       id: 'job_office',
       category: 'job',
+      hasWorkMinigame: true,
       roleTitle: 'พนักงานบริษัท',
       title: 'ทำงานบริษัท (ออฟฟิศ)',
       subtitle: 'นั่งโต๊ะพิมพ์งาน ประชุมยาว (นั่งนานน้ำหนักขึ้นนิดหน่อย)',
@@ -2778,6 +3114,7 @@ body {
     {
       id: 'job_rider',
       category: 'job',
+      hasWorkMinigame: true,
       roleTitle: 'ไรเดอร์ส่งอาหาร',
       title: 'วิ่งไรเดอร์ส่งอาหาร',
       subtitle: 'ขี่มอเตอร์ไซค์ฝ่าเมืองส่งออเดอร์ด่วนถึงมือลูกค้า',
@@ -2807,6 +3144,7 @@ body {
     {
       id: 'job_mart',
       category: 'job',
+      hasWorkMinigame: true,
       roleTitle: 'พนักงานร้านสะดวกซื้อ',
       title: 'ทำงานร้านสะดวกซื้อ 24 ชม.',
       subtitle: 'คิดเงิน สแกนบาร์โค้ด จัดชั้นวางขนมและตู้แช่',
@@ -2832,6 +3170,7 @@ body {
     {
       id: 'work_cafe',
       category: 'job',
+      hasWorkMinigame: true,
       roleTitle: 'บาริสต้าคาเฟ่',
       title: 'เป็นบาริสต้าพาร์ทไทม์คาเฟ่',
       subtitle: 'ชงกาแฟเสิร์ฟลูกค้าในร้านบรรยากาศอบอุ่น',
@@ -2862,6 +3201,7 @@ body {
     {
       id: 'ex_yoga',
       category: 'fitness',
+      hasWorkMinigame: true,
       roleTitle: 'สายโยคะฝึกปอด',
       title: 'โยคะ & ฝึกคุมลมหายใจที่ห้อง',
       subtitle: 'ยืดเหยียดลดไขมันเบาๆ เพิ่มความสุขและคุมเสียงร้อง!',
@@ -2885,6 +3225,7 @@ body {
     {
       id: 'ex_jog',
       category: 'fitness',
+      hasWorkMinigame: true,
       roleTitle: 'นักวิ่งสวนสาธารณะ',
       title: 'วิ่งจ็อกกิ้งที่สวนสาธารณะ',
       subtitle: 'วิ่งลดน้ำหนักฟรีกลางสวนสวย ปอดแข็งแรงขึ้นมาก',
@@ -2908,6 +3249,7 @@ body {
     {
       id: 'ex_gym',
       category: 'fitness',
+      hasWorkMinigame: true,
       roleTitle: 'สายเวทเทรนนิ่ง',
       title: 'เล่นเวทเทรนนิ่งที่ฟิตเนส',
       subtitle: 'สร้างกล้ามเนื้อ หุ่นเฟิร์มขึ้นกล้อง เพิ่มเสน่ห์และพลังเสียง',
@@ -2932,6 +3274,7 @@ body {
     {
       id: 'ex_boxing',
       category: 'fitness',
+      hasWorkMinigame: true,
       roleTitle: 'นักชกคาร์ดิโอ',
       title: 'ต่อยมวยคาร์ดิโอ (เบิร์นไขมันขั้นสุด)',
       subtitle: 'ระบายความเครียดกับกระสอบทราย ลดน้ำหนักเร็วที่สุด!',
@@ -3058,6 +3401,7 @@ body {
     {
       id: 'practice_home',
       category: 'life',
+      hasWorkMinigame: true,
       roleTitle: 'นักร้องฝึกหัด',
       title: 'ฝึกร้องเพลงที่ห้องนอน',
       subtitle: 'วอร์มเสียง ฝึกไล่สเกล และคุมจังหวะฟรีๆ',
@@ -3085,6 +3429,7 @@ body {
     {
       id: 'vocal_class',
       category: 'life',
+      hasWorkMinigame: true,
       roleTitle: 'นักเรียนสายขับร้อง',
       title: 'ลงคอร์สเรียนร้องเพลงกับครู',
       subtitle: 'ปูพื้นฐานเทคนิคการร้องแบบมืออาชีพ',
@@ -3573,7 +3918,7 @@ body {
 
 // === minigame.js ===
 /**
- * Pixel Rhythm Singing Minigame
+ * Pixel Rhythm Singing Minigame with Song/Difficulty Choices
  * 4-lane retro rhythm challenge (Keys: D, F, J, K or click/tap buttons).
  */
 (function (global) {
@@ -3607,18 +3952,21 @@ body {
       this.feedbackColor = '#ffffff';
       this.feedbackTimer = 0;
       this.laneFlash = [0, 0, 0, 0];
+      this.songMode = 'normal';
 
       this.startTime = 0;
       this.durationMs = 15500;
-      this.travelTimeMs = 1450; // time from top to hit line
+      this.travelTimeMs = 1450;
       this.hitY = 232;
 
       this._onKeyDown = this._handleKeyDown.bind(this);
     }
 
-    start(venue = 'street', autoPlay = false) {
+    start(venue = 'street', autoPlay = false, songMode = 'normal') {
       this.venue = venue;
       this.autoPlay = autoPlay;
+      this.songMode = songMode;
+      this.travelTimeMs = songMode === 'fast' ? 1150 : 1450;
       this.running = true;
       this.score = 0;
       this.combo = 0;
@@ -3631,7 +3979,7 @@ body {
       this.feedbackTimer = 45;
       this.laneFlash = [0, 0, 0, 0];
 
-      this.notes = this._generateChart();
+      this.notes = this._generateChart(songMode);
       this.startTime = performance.now();
 
       global.addEventListener('keydown', this._onKeyDown);
@@ -3664,6 +4012,7 @@ body {
         misses: this.misses,
         grade,
         venue: this.venue,
+        songMode: this.songMode,
       });
     }
 
@@ -3675,9 +4024,8 @@ body {
       return this.autoPlay;
     }
 
-    _generateChart() {
-      // 18 catchy rhythmic notes over ~14 seconds
-      const pattern = [
+    _generateChart(songMode) {
+      const normalPattern = [
         [1200, 0], [1800, 1], [2400, 2], [3000, 3],
         [3700, 2], [4300, 1], [4900, 0], [5500, 2],
         [6200, 1], [6700, 1], [7200, 3], [7800, 2],
@@ -3685,7 +4033,17 @@ body {
         [10700, 2], [11300, 3], [11900, 1], [12500, 0],
         [13100, 2], [13700, 3],
       ];
-      return pattern.map(([hitTime, lane], idx) => ({
+      const fastPattern = [
+        [1000, 0], [1400, 1], [1800, 2], [2200, 3],
+        [2700, 1], [3100, 2], [3500, 0], [3900, 3],
+        [4400, 2], [4800, 1], [5200, 0], [5600, 1],
+        [6100, 3], [6500, 2], [6900, 1], [7300, 0],
+        [7800, 2], [8200, 3], [8600, 1], [9000, 2],
+        [9500, 0], [9900, 3], [10400, 1], [10900, 2],
+        [11400, 3], [11900, 0], [12400, 2], [13000, 3],
+      ];
+      const chosen = songMode === 'fast' ? fastPattern : normalPattern;
+      return chosen.map(([hitTime, lane], idx) => ({
         id: idx,
         hitTime,
         lane,
@@ -3708,7 +4066,6 @@ body {
       this.laneFlash[laneIdx] = 8;
       const elapsed = performance.now() - this.startTime;
 
-      // Find closest unjudged note in this lane
       let bestNote = null;
       let bestDiff = Infinity;
       for (const note of this.notes) {
@@ -3755,7 +4112,6 @@ body {
       const now = performance.now();
       const elapsed = now - this.startTime;
 
-      // Auto-sing support + miss detection
       for (const note of this.notes) {
         if (note.judged) continue;
         if (this.autoPlay && elapsed >= note.hitTime - 15) {
@@ -3798,11 +4154,9 @@ body {
       const H = this.canvas.height;
       const laneW = W / 4;
 
-      // Background
       ctx.fillStyle = this.venue === 'stage' ? '#120b24' : '#161b2e';
       ctx.fillRect(0, 0, W, H);
 
-      // Lane dividers & hit flash
       for (let i = 0; i < 4; i++) {
         const lx = i * laneW;
         if (this.laneFlash[i] > 0) {
@@ -3816,13 +4170,11 @@ body {
         }
       }
 
-      // Target Hit Zone Bar
       ctx.fillStyle = '#252d4a';
       ctx.fillRect(0, this.hitY - 12, W, 24);
       ctx.fillStyle = '#ffd166';
       ctx.fillRect(0, this.hitY - 2, W, 4);
 
-      // Receptor boxes
       for (let i = 0; i < 4; i++) {
         const cx = i * laneW + laneW / 2;
         ctx.strokeStyle = LANES[i].color;
@@ -3834,7 +4186,6 @@ body {
         ctx.fillText(LANES[i].label, cx, this.hitY + 5);
       }
 
-      // Falling Pixel Notes
       for (const note of this.notes) {
         if (note.judged) continue;
         const timeLeft = note.hitTime - elapsed;
@@ -3845,7 +4196,6 @@ body {
         const nx = note.lane * laneW + laneW / 2 - 20;
         const color = LANES[note.lane].color;
 
-        // Crisp pixel block note
         ctx.fillStyle = '#0b0f19';
         ctx.fillRect(nx - 2, ny - 11, 44, 22);
         ctx.fillStyle = color;
@@ -3858,7 +4208,6 @@ body {
         ctx.fillText(LANES[note.lane].noteLabel, nx + 20, ny + 5);
       }
 
-      // Judgment feedback popup
       if (this.feedbackTimer > 0) {
         this.feedbackTimer -= 1;
         ctx.fillStyle = this.feedbackColor;
@@ -3867,7 +4216,6 @@ body {
         ctx.fillText(this.feedbackText, W / 2, 118);
       }
 
-      // Progress bar at very top
       const pct = Math.min(1, elapsed / this.durationMs);
       ctx.fillStyle = '#1e293b';
       ctx.fillRect(0, 0, W, 6);
@@ -3881,9 +4229,799 @@ body {
 })(window);
 
 
+// === workMinigame.js ===
+/**
+ * Interactive Multi-Job & Fitness Minigames
+ * Covers: Office Typing, Parking Attendant, Delivery Rider, Convenience Store Cashier,
+ * Cafe Barista, Workout Timing Reps, and Vocal Practice Choices.
+ */
+(function (global) {
+  'use strict';
+
+  const OFFICE_WORDS_TH = ['ส่งเมล', 'สรุปงบ', 'จัดไฟล์', 'ประชุม', 'รายงาน', 'อนุมัติ', 'ทำสไลด์', 'ตอบบิล'];
+  const OFFICE_WORDS_EN = ['email', 'budget', 'report', 'slide', 'meeting', 'approve', 'folder', 'invoice'];
+
+  class WorkShiftMinigame {
+    constructor(els, onComplete) {
+      this.els = els;
+      this.onComplete = onComplete;
+      this.active = false;
+      this.rafId = null;
+      this.mode = null;
+      this.activity = null;
+      this.englishTyping = false;
+
+      // Shared shift metrics
+      this.step = 0;
+      this.totalSteps = 6;
+      this.perfects = 0;
+      this.bonusMoney = 0;
+      this.bonusSkill = 0;
+      this.bonusFame = 0;
+      this.bonusHappy = 0;
+      this.extraFatBurn = 0;
+      this.extraEnergyCost = 0;
+
+      // Specific mode state
+      this.currentTargetWord = '';
+      this.pendingChoice = null;
+      this.baristaOrder = [];
+      this.baristaPicked = [];
+      this.riderLane = 1;
+      this.riderObjects = [];
+      this.riderEndTime = 0;
+      this.riderChoiceDone = false;
+      this.workoutNeedle = 0;
+      this.workoutDir = 1;
+      this.workoutZoneStart = 38;
+      this.workoutZoneEnd = 62;
+
+      this._onKeyDown = this._handleKeyDown.bind(this);
+    }
+
+    start(activity) {
+      this.activity = activity;
+      this.active = true;
+      this.step = 0;
+      this.perfects = 0;
+      this.bonusMoney = 0;
+      this.bonusSkill = 0;
+      this.bonusFame = 0;
+      this.bonusHappy = 0;
+      this.extraFatBurn = 0;
+      this.extraEnergyCost = 0;
+      this.pendingChoice = null;
+
+      this.els.title.textContent = `${activity.icon} ${activity.title}`;
+      this.els.modal.classList.remove('hidden');
+      global.addEventListener('keydown', this._onKeyDown);
+
+      if (activity.id === 'job_office') {
+        this.mode = 'office_typing';
+        this.totalSteps = 5;
+        this._renderOfficeStep();
+      } else if (activity.id === 'job_parking') {
+        this.mode = 'parking_control';
+        this.totalSteps = 5;
+        this._renderParkingStep();
+      } else if (activity.id === 'job_rider') {
+        this.mode = 'rider_route';
+        this._startRiderGame();
+      } else if (activity.id === 'job_mart') {
+        this.mode = 'mart_cashier';
+        this.totalSteps = 4;
+        this._renderMartStep();
+      } else if (activity.id === 'work_cafe') {
+        this.mode = 'cafe_barista';
+        this.totalSteps = 4;
+        this._renderCafeStep();
+      } else if (activity.category === 'fitness') {
+        this.mode = 'workout_reps';
+        this.totalSteps = 6;
+        this._startWorkoutReps();
+      } else {
+        this.mode = 'vocal_practice';
+        this.totalSteps = 4;
+        this._renderVocalChoiceIntro();
+      }
+    }
+
+    finish(isQuickSkip = false) {
+      if (!this.active) return;
+      this.active = false;
+      if (this.rafId) {
+        cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+      }
+      global.removeEventListener('keydown', this._onKeyDown);
+      this.els.modal.classList.add('hidden');
+
+      if (isQuickSkip && this.perfects === 0) {
+        this.perfects = 2; // Baseline fair completion if skipped
+      }
+
+      this.onComplete(this.activity, {
+        perfects: this.perfects,
+        totalSteps: this.totalSteps,
+        bonusMoney: this.bonusMoney,
+        bonusSkill: this.bonusSkill,
+        bonusFame: this.bonusFame,
+        bonusHappy: this.bonusHappy,
+        extraFatBurn: this.extraFatBurn,
+        extraEnergyCost: this.extraEnergyCost,
+      });
+    }
+
+    _updateProgress(label) {
+      this.els.progress.textContent = label;
+      this.els.scoreInfo.textContent = `ทำสำเร็จ: ${this.perfects} • โบนัสเงิน: +${this.bonusMoney}฿`;
+    }
+
+    // 1. OFFICE TYPING + CHOICES
+    _renderOfficeStep() {
+      if (this.step >= this.totalSteps) {
+        this.finish(false);
+        return;
+      }
+      this._updateProgress(`งานที่ ${this.step + 1}/${this.totalSteps}`);
+
+      // Step 2 is a mid-shift real-life office choice!
+      if (this.step === 2) {
+        this._renderShiftChoice(
+          '⚡ เหตุการณ์ระหว่างทำงานออฟฟิศ!',
+          'หัวหน้าแผนกทักมาขอให้ช่วยสรุปรายงานด่วนแทนเพื่อนที่ลาป่วย จะรับทำเพิ่มไหม?',
+          [
+            {
+              label: 'รับช่วยพิมพ์สรุปให้ทันที! (+โบนัส 200฿, ชื่อเสียง +2)',
+              hint: 'ขยันเข้าตาหัวหน้า (ใช้พลังงานเพิ่ม -4)',
+              onPick: () => {
+                this.bonusMoney += 200;
+                this.bonusFame += 2;
+                this.extraEnergyCost += 4;
+                this.perfects += 1;
+                global.RetroAudio.coin();
+                this.step += 1;
+                this._renderOfficeStep();
+              },
+            },
+            {
+              label: 'โฟกัสงานหลักของตัวเองให้เป๊ะไร้ที่ติ (+ความสุข +4)',
+              hint: 'รักษาสมดุล ไม่เครียดเกินไป',
+              onPick: () => {
+                this.bonusHappy += 4;
+                this.perfects += 1;
+                global.RetroAudio.confirm();
+                this.step += 1;
+                this._renderOfficeStep();
+              },
+            },
+          ]
+        );
+        return;
+      }
+
+      const pool = this.englishTyping ? OFFICE_WORDS_EN : OFFICE_WORDS_TH;
+      const word = pool[Math.floor(Math.random() * pool.length)];
+      this.currentTargetWord = word;
+
+      // Also show 2 distractors so user can either TYPE on keyboard OR click matching button
+      const distractors = pool.filter((w) => w !== word).slice(0, 2);
+      const options = [word, ...distractors].sort(() => Math.random() - 0.5);
+
+      this.els.body.innerHTML = `
+        <div class="mg-box">
+          <div class="mg-prompt">⌨️ พิมพ์คำสั่งงานลงในช่องให้ตรงเป๊ะ (หรือคลิกปุ่มคำสั่งที่ตรงกัน):</div>
+          <div class="typing-target">${word}</div>
+          <div class="typing-row">
+            <input id="office-type-input" type="text" class="typing-input" placeholder="พิมพ์ '${word}' ที่นี่..." autocomplete="off" />
+            <button id="btn-toggle-lang" type="button" class="pixel-btn small secondary">${this.englishTyping ? '🇹🇭 คำไทย' : '🇬🇧 คำอังกฤษ'}</button>
+          </div>
+          <div class="quick-picks-label">หรือเลือกกดส่งคำสั่งงานเร็ว:</div>
+          <div class="mg-choice-row">
+            ${options.map((o) => `<button type="button" class="pixel-btn small pick-word" data-word="${o}">${o}</button>`).join('')}
+          </div>
+        </div>
+      `;
+
+      const input = this.els.body.querySelector('#office-type-input');
+      input.focus();
+      input.addEventListener('input', () => {
+        global.RetroAudio.click();
+        if (input.value.trim().toLowerCase() === word.toLowerCase()) {
+          this.perfects += 1;
+          this.bonusMoney += 45;
+          global.RetroAudio.statUp();
+          this.step += 1;
+          this._renderOfficeStep();
+        }
+      });
+
+      this.els.body.querySelector('#btn-toggle-lang').addEventListener('click', () => {
+        global.RetroAudio.click();
+        this.englishTyping = !this.englishTyping;
+        this._renderOfficeStep();
+      });
+
+      this.els.body.querySelectorAll('.pick-word').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.word === word) {
+            this.perfects += 1;
+            this.bonusMoney += 35;
+            global.RetroAudio.statUp();
+          } else {
+            global.RetroAudio.statDown();
+          }
+          this.step += 1;
+          this._renderOfficeStep();
+        });
+      });
+    }
+
+    // 2. PARKING ATTENDANT CONTROL + CHOICES
+    _renderParkingStep() {
+      if (this.step >= this.totalSteps) {
+        this.finish(false);
+        return;
+      }
+      this._updateProgress(`รถคันที่ ${this.step + 1}/${this.totalSteps}`);
+
+      if (this.step === 2) {
+        this._renderShiftChoice(
+          '⚡ เหตุการณ์หน้าร้าน!',
+          'รถเก๋งของลูกค้า VIP ขอจอดหน้าประตูแป๊บเดียว แต่ตรงนั้นเป็นที่ห้ามจอด!',
+          [
+            {
+              label: 'แนะนำซองจอดใกล้ที่สุดแล้วช่วยถือของให้ (+ทิป 140฿, ชื่อเสียง +2)',
+              hint: 'บริการประทับใจ ได้ทิปพิเศษ',
+              onPick: () => {
+                this.bonusMoney += 140;
+                this.bonusFame += 2;
+                this.perfects += 1;
+                global.RetroAudio.coin();
+                this.step += 1;
+                this._renderParkingStep();
+              },
+            },
+            {
+              label: 'ยืนยันตามกฎจราจรอย่างสุภาพไม่ให้ขวางถนน (+ความสุข +4)',
+              hint: 'จราจรคล่องตัว คนชม',
+              onPick: () => {
+                this.bonusHappy += 4;
+                this.perfects += 1;
+                global.RetroAudio.confirm();
+                this.step += 1;
+                this._renderParkingStep();
+              },
+            },
+          ]
+        );
+        return;
+      }
+
+      const scenarios = [
+        { car: '🚙 รถเก๋งสีฟ้า ขอเข้าซอง A', answer: 'A' },
+        { car: '🚗 รถซีดานแดง ขอเข้าซอง B', answer: 'B' },
+        { car: '🚐 รถตู้ครอบครัว ขอเข้าซอง C', answer: 'C' },
+        { car: '🚑 รถพยาบาลวิ่งผ่านด่วน! ห้ามให้รถอื่นออก!', answer: 'STOP' },
+      ];
+      const sc = scenarios[Math.floor(Math.random() * scenarios.length)];
+
+      this.els.body.innerHTML = `
+        <div class="mg-box">
+          <div class="mg-prompt">📣 เป่านกหวีดและโบกกระบองไฟให้ถูกสัญญาณ:</div>
+          <div class="typing-target">${sc.car}</div>
+          <div class="mg-choice-grid">
+            <button type="button" class="pixel-btn accent park-btn" data-ans="A">🅿️ โบกเข้าซอง A</button>
+            <button type="button" class="pixel-btn accent park-btn" data-ans="B">🅿️ โบกเข้าซอง B</button>
+            <button type="button" class="pixel-btn accent park-btn" data-ans="C">🅿️ โบกเข้าซอง C</button>
+            <button type="button" class="pixel-btn danger park-btn" data-ans="STOP">🚨 เป่านกหวีดหยุดรถ!</button>
+          </div>
+        </div>
+      `;
+
+      this.els.body.querySelectorAll('.park-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.ans === sc.answer) {
+            this.perfects += 1;
+            this.bonusMoney += 40;
+            global.RetroAudio.playJobSfx('job_parking');
+          } else {
+            global.RetroAudio.statDown();
+          }
+          this.step += 1;
+          this._renderParkingStep();
+        });
+      });
+    }
+
+    // 3. RIDER 3-LANE DODGE & PICKUP
+    _startRiderGame() {
+      this.riderLane = 1;
+      this.riderObjects = [];
+      this.riderChoiceDone = false;
+      this.totalSteps = 10;
+      const duration = 12000;
+      this.riderEndTime = performance.now() + duration;
+
+      this.els.body.innerHTML = `
+        <div class="mg-box">
+          <div class="mg-prompt">🛵 กดปุ่ม <strong>← / →</strong> หรือปุ่มด้านล่าง หลบกรวย 🚧 แล้วเก็บกล่องอาหาร 🥡!</div>
+          <canvas id="work-rider-canvas" width="300" height="210" class="mini-work-canvas"></canvas>
+          <div class="mg-choice-row">
+            <button type="button" class="pixel-btn small" id="rider-left">⬅️ เลนซ้าย</button>
+            <button type="button" class="pixel-btn small" id="rider-mid">⬆️ เลนกลาง</button>
+            <button type="button" class="pixel-btn small" id="rider-right">➡️ เลนขวา</button>
+          </div>
+        </div>
+      `;
+
+      this.els.body.querySelector('#rider-left').addEventListener('click', () => { this.riderLane = 0; global.RetroAudio.click(); });
+      this.els.body.querySelector('#rider-mid').addEventListener('click', () => { this.riderLane = 1; global.RetroAudio.click(); });
+      this.els.body.querySelector('#rider-right').addEventListener('click', () => { this.riderLane = 2; global.RetroAudio.click(); });
+
+      const canvas = this.els.body.querySelector('#work-rider-canvas');
+      const ctx = canvas.getContext('2d');
+      let lastSpawn = 0;
+
+      const loop = (now) => {
+        if (!this.active || this.mode !== 'rider_route') return;
+        const left = Math.max(0, this.riderEndTime - now);
+        this._updateProgress(`เวลาวิ่งงาน ${(left / 1000).toFixed(1)} วิ`);
+
+        // Mid-ride order choice at halfway
+        if (!this.riderChoiceDone && left < 6000) {
+          this.riderChoiceDone = true;
+          this.bonusMoney += 60;
+        }
+
+        if (now - lastSpawn > 650) {
+          lastSpawn = now;
+          const lane = Math.floor(Math.random() * 3);
+          const kind = Math.random() < 0.45 ? 'cone' : 'food';
+          this.riderObjects.push({ lane, y: -15, kind, hit: false });
+        }
+
+        // Draw road
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(0, 0, 300, 210);
+        ctx.fillStyle = '#ffd166';
+        ctx.fillRect(99, 0, 2, 210);
+        ctx.fillRect(199, 0, 2, 210);
+
+        // Update & draw objects
+        for (let i = this.riderObjects.length - 1; i >= 0; i--) {
+          const obj = this.riderObjects[i];
+          obj.y += 3.2;
+          const cx = obj.lane * 100 + 50;
+          ctx.font = '20px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(obj.kind === 'food' ? '🥡' : '🚧', cx, obj.y);
+
+          if (!obj.hit && obj.y >= 158 && obj.y <= 188 && obj.lane === this.riderLane) {
+            obj.hit = true;
+            if (obj.kind === 'food') {
+              this.perfects += 1;
+              this.bonusMoney += 45;
+              this.extraFatBurn += 0.1;
+              global.RetroAudio.coin();
+            } else {
+              this.extraEnergyCost += 2;
+              global.RetroAudio.statDown();
+            }
+          }
+          if (obj.y > 230) this.riderObjects.splice(i, 1);
+        }
+
+        // Draw player scooter
+        const pxX = this.riderLane * 100 + 50;
+        ctx.fillStyle = '#10b981';
+        ctx.fillRect(pxX - 14, 162, 28, 28);
+        ctx.font = '22px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('🛵', pxX, 184);
+
+        if (left <= 0) {
+          this.finish(false);
+          return;
+        }
+        this.rafId = requestAnimationFrame(loop);
+      };
+      this.rafId = requestAnimationFrame(loop);
+    }
+
+    // 4. CONVENIENCE STORE CASHIER
+    _renderMartStep() {
+      if (this.step >= this.totalSteps) {
+        this.finish(false);
+        return;
+      }
+      this._updateProgress(`ลูกค้าคนที่ ${this.step + 1}/${this.totalSteps}`);
+
+      if (this.step === 2) {
+        this._renderShiftChoice(
+          '⚡ ลูกค้าหยิบข้าวกล่องมาที่เคาน์เตอร์!',
+          'ลูกค้าถามว่า "อุ่นไมโครเวฟให้ร้อนๆ และขอช้อนส้อมหน่อยได้ไหมครับ?"',
+          [
+            {
+              label: 'ยิ้มแย้มอุ่นให้ร้อนพร้อมจัดช้อนให้อย่างดี (+ทิป 60฿, ความสุข +5)',
+              hint: 'บริการดีมีลูกค้าประจำ',
+              onPick: () => {
+                this.bonusMoney += 60;
+                this.bonusHappy += 5;
+                this.bonusFame += 2;
+                this.perfects += 1;
+                global.RetroAudio.coin();
+                this.step += 1;
+                this._renderMartStep();
+              },
+            },
+            {
+              label: 'รีบสแกนคิดเงินให้ไวที่สุดเพราะคิวยาว (+เงิน 40฿)',
+              hint: 'เคลียร์คิวเร็ว',
+              onPick: () => {
+                this.bonusMoney += 40;
+                this.perfects += 1;
+                global.RetroAudio.playJobSfx('job_mart');
+                this.step += 1;
+                this._renderMartStep();
+              },
+            },
+          ]
+        );
+        return;
+      }
+
+      const items = [
+        { name: 'ข้าวกล่อง + น้ำเปล่า', a: 45, b: 15 },
+        { name: 'ขนมปัง + นมสด', a: 25, b: 20 },
+        { name: 'บะหมี่ถ้วย + ไข่ต้ม + ชาเขียว', a: 32, b: 28 },
+      ];
+      const item = items[Math.floor(Math.random() * items.length)];
+      const sum = item.a + item.b;
+      const choices = [sum, sum + 5, sum - 10].sort(() => Math.random() - 0.5);
+
+      this.els.body.innerHTML = `
+        <div class="mg-box">
+          <div class="mg-prompt">🧾 สแกนบาร์โค้ดและกดคิดยอดเงินรวมให้ถูกต้อง:</div>
+          <div class="typing-target">${item.name}<br><small>${item.a}฿ + ${item.b}฿ = ?฿</small></div>
+          <div class="mg-choice-row">
+            ${choices.map((c) => `<button type="button" class="pixel-btn accent sum-btn" data-val="${c}">คิดเงิน ${c} ฿</button>`).join('')}
+          </div>
+        </div>
+      `;
+
+      this.els.body.querySelectorAll('.sum-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (Number(btn.dataset.val) === sum) {
+            this.perfects += 1;
+            this.bonusMoney += 35;
+            global.RetroAudio.playJobSfx('job_mart');
+          } else {
+            global.RetroAudio.statDown();
+          }
+          this.step += 1;
+          this._renderMartStep();
+        });
+      });
+    }
+
+    // 5. CAFE BARISTA RECIPE ORDER
+    _renderCafeStep() {
+      if (this.step >= this.totalSteps) {
+        this.finish(false);
+        return;
+      }
+      this._updateProgress(`แก้วที่ ${this.step + 1}/${this.totalSteps}`);
+
+      if (this.step === 2) {
+        this._renderShiftChoice(
+          '⚡ ลูกค้าประจำขอเมนูพิเศษ!',
+          'ลูกค้าประจำบอกว่า "วันนี้ขอลายฟองนมรูปหัวใจสวยๆ ได้ไหมคะ เดี๋ยวลงสตอรี่ให้!"',
+          [
+            {
+              label: 'ตั้งใจเทฟองนมรูปหัวใจสุดฝีมือ (+ชื่อเสียง +3, ทิป 80฿)',
+              hint: 'ได้โปรโมตร้านฟรี!',
+              onPick: () => {
+                this.bonusMoney += 80;
+                this.bonusFame += 3;
+                this.perfects += 1;
+                global.RetroAudio.coin();
+                this.step += 1;
+                this._renderCafeStep();
+              },
+            },
+            {
+              label: 'เสิร์ฟรสชาติเข้มข้นกลมกล่อมเร็วทันใจ (+ความสุข +4)',
+              hint: 'เน้นความเร็วและคุณภาพ',
+              onPick: () => {
+                this.bonusHappy += 4;
+                this.perfects += 1;
+                global.RetroAudio.playJobSfx('work_cafe');
+                this.step += 1;
+                this._renderCafeStep();
+              },
+            },
+          ]
+        );
+        return;
+      }
+
+      const recipes = [
+        { name: 'ลาเต้เย็น', need: ['☕ เอสเปรสโซ', '🥛 นมสด', '🧊 น้ำแข็ง'] },
+        { name: 'อเมริกาโน่เย็น', need: ['☕ เอสเปรสโซ', '💧 น้ำเย็น', '🧊 น้ำแข็ง'] },
+        { name: 'คาราเมลมัคคิอาโต้', need: ['☕ เอสเปรสโซ', '🥛 นมสด', '🍯 ไซรัป'] },
+      ];
+      const rec = recipes[Math.floor(Math.random() * recipes.length)];
+      this.baristaOrder = rec.need;
+      this.baristaPicked = [];
+
+      const ingredients = ['☕ เอสเปรสโซ', '🥛 นมสด', '🧊 น้ำแข็ง', '💧 น้ำเย็น', '🍯 ไซรัป'];
+
+      this.els.body.innerHTML = `
+        <div class="mg-box">
+          <div class="mg-prompt">☕ ชงเครื่องดื่มให้ครบตามสูตร: <strong>${rec.name}</strong></div>
+          <div class="recipe-need">ส่วนผสมที่ต้องใส่: ${rec.need.join(' + ')}</div>
+          <div id="barista-cup" class="barista-cup">ในแก้วตอนนี้: (ว่าง)</div>
+          <div class="mg-choice-row">
+            ${ingredients.map((ing) => `<button type="button" class="pixel-btn small ing-btn" data-ing="${ing}">${ing}</button>`).join('')}
+          </div>
+        </div>
+      `;
+
+      const cupEl = this.els.body.querySelector('#barista-cup');
+      this.els.body.querySelectorAll('.ing-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const ing = btn.dataset.ing;
+          if (this.baristaPicked.includes(ing)) return;
+          this.baristaPicked.push(ing);
+          btn.disabled = true;
+          cupEl.textContent = `ในแก้วตอนนี้: ${this.baristaPicked.join(' + ')}`;
+          global.RetroAudio.click();
+
+          if (this.baristaPicked.length >= this.baristaOrder.length) {
+            const match = this.baristaOrder.every((x) => this.baristaPicked.includes(x));
+            if (match) {
+              this.perfects += 1;
+              this.bonusMoney += 45;
+              global.RetroAudio.playJobSfx('work_cafe');
+            } else {
+              global.RetroAudio.statDown();
+            }
+            this.step += 1;
+            setTimeout(() => this._renderCafeStep(), 250);
+          }
+        });
+      });
+    }
+
+    // 6. WORKOUT TIMING REPS
+    _startWorkoutReps() {
+      this.workoutNeedle = 10;
+      this.workoutDir = 1;
+      this._renderWorkoutUI();
+    }
+
+    _renderWorkoutUI() {
+      if (this.step >= this.totalSteps) {
+        this.finish(false);
+        return;
+      }
+      this._updateProgress(`เซ็ตที่ ${this.step + 1}/${this.totalSteps}`);
+
+      if (this.step === 3) {
+        this._renderShiftChoice(
+          '💦 พักครึ่งเซ็ต!',
+          'เหงื่อเริ่มท่วมตัวแล้ว! จะเร่งจังหวะเซ็ตหลังเผาผลาญเพิ่ม หรือเน้นคุมท่าสวยๆ?',
+          [
+            {
+              label: 'เร่งสปีดเบิร์นไขมัน! (-0.5 กก. เพิ่ม, พลัง -4)',
+              hint: 'ลดน้ำหนักไวขึ้นอีก!',
+              onPick: () => {
+                this.extraFatBurn += 0.5;
+                this.extraEnergyCost += 4;
+                this.perfects += 1;
+                global.RetroAudio.statUp();
+                this.step += 1;
+                this._renderWorkoutUI();
+              },
+            },
+            {
+              label: 'เน้นคุมลมหายใจและฟอร์มให้เป๊ะ (+ทักษะร้อง +2, ความสุข +4)',
+              hint: 'ดีต่อปอดและการร้องเพลง',
+              onPick: () => {
+                this.bonusSkill += 2;
+                this.bonusHappy += 4;
+                this.perfects += 1;
+                global.RetroAudio.confirm();
+                this.step += 1;
+                this._renderWorkoutUI();
+              },
+            },
+          ]
+        );
+        return;
+      }
+
+      this.els.body.innerHTML = `
+        <div class="mg-box">
+          <div class="mg-prompt">💪 กดปุ่ม <strong>Space</strong> หรือปุ่มด้านล่าง ให้ตรงแถบสีเขียวเพื่อออกแรงให้สุด!</div>
+          <canvas id="workout-bar-canvas" width="300" height="80" class="mini-work-canvas"></canvas>
+          <button type="button" id="btn-workout-rep" class="pixel-btn primary" style="margin-top: 10px; width: 100%;">🔥 ออกแรงตอนนี้!</button>
+        </div>
+      `;
+
+      const canvas = this.els.body.querySelector('#workout-bar-canvas');
+      const ctx = canvas.getContext('2d');
+      const triggerRep = () => {
+        if (!this.active || this.mode !== 'workout_reps') return;
+        if (this.rafId) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+        const hit = this.workoutNeedle >= this.workoutZoneStart && this.workoutNeedle <= this.workoutZoneEnd;
+        if (hit) {
+          this.perfects += 1;
+          this.extraFatBurn += 0.2;
+          this.bonusHappy += 1;
+          global.RetroAudio.playJobSfx(this.activity.id);
+        } else {
+          global.RetroAudio.statDown();
+        }
+        this.step += 1;
+        this._renderWorkoutUI();
+      };
+
+      this.els.body.querySelector('#btn-workout-rep').addEventListener('click', triggerRep);
+      this._workoutTriggerFn = triggerRep;
+
+      const loop = () => {
+        if (!this.active || this.mode !== 'workout_reps') return;
+        this.workoutNeedle += this.workoutDir * 2.2;
+        if (this.workoutNeedle >= 96) { this.workoutNeedle = 96; this.workoutDir = -1; }
+        if (this.workoutNeedle <= 4) { this.workoutNeedle = 4; this.workoutDir = 1; }
+
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, 300, 80);
+        // Track
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(20, 26, 260, 28);
+        // Green sweet spot
+        const gx = 20 + (this.workoutZoneStart / 100) * 260;
+        const gw = ((this.workoutZoneEnd - this.workoutZoneStart) / 100) * 260;
+        ctx.fillStyle = '#2ec4b6';
+        ctx.fillRect(gx, 26, gw, 28);
+        // Needle
+        const nx = 20 + (this.workoutNeedle / 100) * 260;
+        ctx.fillStyle = '#ffd166';
+        ctx.fillRect(nx - 3, 18, 6, 44);
+
+        this.rafId = requestAnimationFrame(loop);
+      };
+      this.rafId = requestAnimationFrame(loop);
+    }
+
+    // 7. VOCAL PRACTICE WITH SONG CHOICE
+    _renderVocalChoiceIntro() {
+      this._updateProgress('เลือกแนวเพลงฝึกซ้อม');
+      this._renderShiftChoice(
+        '🎵 เลือกแนวเพลงที่อยากฝึกซ้อมวันนี้!',
+        'แต่ละแนวฝึกได้จุดเด่นต่างกัน:',
+        [
+          {
+            label: '🎶 เพลงช้าอคูสติก (เน้นคุมลมหายใจ & ความสุข +4)',
+            hint: 'ผ่อนคลาย เสียงนุ่มลึก',
+            onPick: () => {
+              this.bonusHappy += 4;
+              this.step = 1;
+              this._renderVocalNoteStep();
+            },
+          },
+          {
+            label: '🔥 เพลงพลังเสียงไฮโน้ต (เน้นทักษะร้อง +2 & ชื่อเสียง +1)',
+            hint: 'ฝึกพลังเสียงระดับมืออาชีพ',
+            onPick: () => {
+              this.bonusSkill += 2;
+              this.bonusFame += 1;
+              this.step = 1;
+              this._renderVocalNoteStep();
+            },
+          },
+        ]
+      );
+    }
+
+    _renderVocalNoteStep() {
+      if (this.step >= this.totalSteps) {
+        this.finish(false);
+        return;
+      }
+      this._updateProgress(`ท่อนฝึกที่ ${this.step}/${this.totalSteps - 1}`);
+      const notes = [
+        { label: '🎵 โด (Do)', lane: 0 },
+        { label: '🎶 เร (Re)', lane: 1 },
+        { label: '🎵 มี (Mi)', lane: 2 },
+        { label: '✨ ซอล (Sol)', lane: 3 },
+      ];
+      const target = notes[Math.floor(Math.random() * notes.length)];
+
+      this.els.body.innerHTML = `
+        <div class="mg-box">
+          <div class="mg-prompt">🎤 ไล่สเกลให้ตรงโน้ตที่กำหนด:</div>
+          <div class="typing-target">${target.label}</div>
+          <div class="mg-choice-grid">
+            ${notes.map((n) => `<button type="button" class="pixel-btn accent note-btn" data-lane="${n.lane}">${n.label}</button>`).join('')}
+          </div>
+        </div>
+      `;
+
+      this.els.body.querySelectorAll('.note-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lane = Number(btn.dataset.lane);
+          if (lane === target.lane) {
+            this.perfects += 1;
+            this.bonusSkill += 1;
+            global.RetroAudio.singNote(lane, 'perfect');
+          } else {
+            global.RetroAudio.missNote();
+          }
+          this.step += 1;
+          this._renderVocalNoteStep();
+        });
+      });
+    }
+
+    _renderShiftChoice(title, desc, options) {
+      this.els.body.innerHTML = `
+        <div class="mg-box">
+          <div class="event-tag">${title}</div>
+          <p class="mg-prompt" style="margin-top:8px;">${desc}</p>
+          <div class="choices-list">
+            ${options
+              .map(
+                (o, idx) => `
+              <button type="button" class="choice-btn shift-choice" data-idx="${idx}">
+                <strong>▶ ${o.label}</strong>
+                <span>${o.hint}</span>
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+      this.els.body.querySelectorAll('.shift-choice').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          options[Number(btn.dataset.idx)].onPick();
+        });
+      });
+    }
+
+    _handleKeyDown(e) {
+      if (!this.active) return;
+      if (this.mode === 'rider_route') {
+        if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') {
+          e.preventDefault();
+          this.riderLane = Math.max(0, this.riderLane - 1);
+        } else if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') {
+          e.preventDefault();
+          this.riderLane = Math.min(2, this.riderLane + 1);
+        }
+      } else if (this.mode === 'workout_reps' && e.code === 'Space') {
+        if (this._workoutTriggerFn) {
+          e.preventDefault();
+          this._workoutTriggerFn();
+        }
+      }
+    }
+  }
+
+  global.WorkShiftMinigame = WorkShiftMinigame;
+})(window);
+
+
 // === game.js ===
 /**
- * Main Game Controller: Multi-Career, Food & Water, Weight & Fitness, Save/Load, Events & Minigame
+ * Main Game Controller: Multi-Career, Interactive Shift Minigames, Dining Places, Weight & Save/Load
  */
 (function (global) {
   'use strict';
@@ -3898,11 +5036,15 @@ body {
     office: '📍 ออฟฟิศบริษัท',
     delivery: '📍 ถนนในเมือง (เส้นทางไรเดอร์)',
     mart: '📍 ร้านสะดวกซื้อ 24 ชม.',
-    cafe: '📍 ร้านคาเฟ่พาร์ทไทม์',
+    cafe: '📍 ร้านคาเฟ่ & ชานม',
     studio: '📍 ห้องอัดเสียง',
     stage: '📍 เวทีคอนเสิร์ตใหญ่',
     park: '📍 สวนสาธารณะ (ลู่วิ่งออกกำลังกาย)',
     gym: '📍 ฟิตเนสยิม & เวทีมวย',
+    mookata: '📍 ร้านหมูกระทะริมทาง',
+    fastfood: '📍 ร้านเบอร์เกอร์ฟาสต์ฟู้ด',
+    streetfood: '📍 ร้านอาหารตามสั่งริมทาง',
+    dining: '📍 โต๊ะอาหารคลีน & ตู้กดน้ำ',
   };
 
   function clamp(val, min, max) {
@@ -3940,6 +5082,7 @@ body {
       this.btnOpenGallery = document.getElementById('btn-open-gallery');
 
       this.hudName = document.getElementById('hud-player-name');
+      this.btnRenamePlayer = document.getElementById('btn-rename-player');
       this.hudDayTime = document.getElementById('hud-day-time');
       this.hudRole = document.getElementById('hud-current-role');
       this.hudGearBadges = document.getElementById('hud-gear-badges');
@@ -3990,10 +5133,23 @@ body {
       this.eventDesc = document.getElementById('event-desc');
       this.eventChoices = document.getElementById('event-choices');
 
+      // Work shift minigame modal
+      this.workModal = document.getElementById('work-modal');
+      this.workTitle = document.getElementById('work-mg-title');
+      this.workProgress = document.getElementById('work-mg-progress');
+      this.workScore = document.getElementById('work-mg-score');
+      this.workBody = document.getElementById('work-mg-body');
+      this.btnWorkSkip = document.getElementById('btn-work-skip');
+
+      // Rhythm singing modal
       this.mgModal = document.getElementById('minigame-modal');
       this.mgTitle = document.getElementById('minigame-title');
       this.mgScore = document.getElementById('mg-score');
       this.mgCombo = document.getElementById('mg-combo');
+      this.rhythmSongPicker = document.getElementById('rhythm-song-picker');
+      this.rhythmPlayArea = document.getElementById('rhythm-play-area');
+      this.btnSongNormal = document.getElementById('btn-song-normal');
+      this.btnSongFast = document.getElementById('btn-song-fast');
       this.btnMgAuto = document.getElementById('btn-mg-auto');
       this.btnMgFinish = document.getElementById('btn-mg-finish');
 
@@ -4007,6 +5163,10 @@ body {
 
       this.galleryModal = document.getElementById('gallery-modal');
       this.btnCloseGallery = document.getElementById('btn-close-gallery');
+      this.renameModal = document.getElementById('rename-modal');
+      this.renameInput = document.getElementById('rename-input');
+      this.btnSaveRename = document.getElementById('btn-save-rename');
+      this.btnCloseRename = document.getElementById('btn-close-rename');
       this.galleryEndings = document.getElementById('gallery-endings');
       this.galleryAchievements = document.getElementById('gallery-achievements');
       this.unlockedEndingsCount = document.getElementById('unlocked-endings-count');
@@ -4024,6 +5184,17 @@ body {
         rhythmCanvas,
         { score: this.mgScore, combo: this.mgCombo },
         (result) => this._onMinigameComplete(result)
+      );
+
+      this.workMinigame = new global.WorkShiftMinigame(
+        {
+          modal: this.workModal,
+          title: this.workTitle,
+          progress: this.workProgress,
+          scoreInfo: this.workScore,
+          body: this.workBody,
+        },
+        (act, shiftRes) => this._onWorkMinigameComplete(act, shiftRes)
       );
     }
 
@@ -4053,6 +5224,37 @@ body {
         this.galleryModal.classList.add('hidden');
       });
 
+      this.btnRenamePlayer.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this.renameInput.value = this.state ? this.state.playerName : '';
+        this.renameModal.classList.remove('hidden');
+        this.renameInput.focus();
+      });
+
+      this.btnCloseRename.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this.renameModal.classList.add('hidden');
+      });
+
+      const applyRename = () => {
+        const nextName = (this.renameInput.value || '').trim();
+        if (!nextName || !this.state) return;
+        global.RetroAudio.confirm();
+        this.state.playerName = nextName;
+        this.renameModal.classList.add('hidden');
+        this._showToast(`เปลี่ยนชื่อเป็น "${nextName}" เรียบร้อย!`);
+        this._renderAll();
+        this._saveGame();
+      };
+
+      this.btnSaveRename.addEventListener('click', applyRename);
+      this.renameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          applyRename();
+        }
+      });
+
       this.btnBackTitle.addEventListener('click', () => {
         global.RetroAudio.click();
         this._saveGame();
@@ -4080,6 +5282,14 @@ body {
           this._switchTab(btn.dataset.tab);
         });
       });
+
+      this.btnWorkSkip.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this.workMinigame.finish(true);
+      });
+
+      this.btnSongNormal.addEventListener('click', () => this._launchRhythmSong('normal'));
+      this.btnSongFast.addEventListener('click', () => this._launchRhythmSong('fast'));
 
       document.querySelectorAll('.lane-pad').forEach((pad) => {
         pad.addEventListener('pointerdown', (e) => {
@@ -4189,7 +5399,8 @@ body {
     }
 
     _startNewGame() {
-      const playerName = (this.nameInput.value || '').trim() || 'น้องเมโลดี้';
+      const typedName = (this.nameInput.value || '').trim();
+      const playerName = typedName || 'นักเดินทาง';
       this.state = {
         playerName,
         appearanceKey: this.selectedLook,
@@ -4221,10 +5432,10 @@ body {
         log: [
           {
             time: 'วันที่ 1 • ช่วงเช้า',
-            text: `${playerName} เริ่มต้นใช้ชีวิต! ดูแลทั้งอาหาร น้ำดื่ม น้ำหนักตัว ออกกำลังกาย ทำงานหลากหลายอาชีพ และตามฝันร้องเพลงได้เลย`,
+            text: `${playerName} เริ่มต้นใช้ชีวิต! วันนี้จะลองทำงานอะไร กินร้านไหน หรือออกกำลังกายยังไงดี?`,
           },
         ],
-        lastMessage: `เช้าวันแรกของ ${playerName}! อย่าลืมเช็กหลอดอาหาร น้ำดื่ม และน้ำหนักตัวด้วยนะ กินของมันบ่อยเกินระวังอ้วน ต้องไปวิ่งหรือเข้าฟิตเนสล่ะ!`,
+        lastMessage: `เช้าวันแรกของ ${playerName}! เลือกทำงานจริงผ่านมินิเกม (พิมพ์งานออฟฟิศ โบกรถ ไรเดอร์ คิดเงิน ชงกาแฟ) และแวะร้านอาหาร/ตู้กดน้ำจริงเมื่อหิวได้เลย!`,
         lastSpeaker: '💬 เรื่องราวชีวิต',
         scene: 'bedroom',
         pose: 'idle',
@@ -4242,8 +5453,8 @@ body {
         if (!this.state.jobCounts) this.state.jobCounts = {};
         if (!this.state.currentRole) this.state.currentRole = 'ชีวิตอิสระ';
         if (typeof this.state.workoutCount !== 'number') this.state.workoutCount = 0;
-        if (typeof this.state.stats.food !== 'number') this.state.stats.food = 80;
-        if (typeof this.state.stats.water !== 'number') this.state.stats.water = 80;
+        if (typeof this.state.stats.food !== 'number') this.state.stats.food = 65;
+        if (typeof this.state.stats.water !== 'number') this.state.stats.water = 65;
         if (typeof this.state.stats.weight !== 'number') this.state.stats.weight = 60.0;
         this.activeEvent = null;
         this._enterGameScreen();
@@ -4390,7 +5601,7 @@ body {
             </div>
           </div>
           <button class="pixel-btn small ${act.isMinigame ? 'primary' : 'accent'}" ${disabled ? 'disabled' : ''}>
-            ${disabled ? lockReason : act.isMinigame ? 'ร้องเลย!' : 'ทำเลย'}
+            ${disabled ? lockReason : act.isMinigame ? 'ร้องเลย!' : act.hasWorkMinigame ? 'เริ่มทำ!' : 'ทำเลย'}
           </button>
         `;
 
@@ -4409,7 +5620,8 @@ body {
         const isFull = isDrinkOnly ? s.stats.water >= 100 : s.stats.food >= 100;
         const disabled = !canAfford || isFull;
 
-        let btnText = item.price === 0 ? 'ดื่มฟรี' : 'ซื้อกินเลย';
+        let btnText = item.price === 0 ? 'ไปดื่มฟรี' : 'ไปกินที่ร้าน';
+        if (isDrinkOnly && item.price > 0) btnText = 'ซื้อดื่มเลย';
         if (!canAfford) btnText = 'เงินไม่พอ';
         else if (isFull) btnText = isDrinkOnly ? 'น้ำเต็มแล้ว' : 'อิ่มเต็มที่';
 
@@ -4518,6 +5730,12 @@ body {
         global.RetroAudio.playEatSfx(item.type === 'healthy');
       }
 
+      // Move character realistically to the restaurant / dining spot / water cooler!
+      s.scene = item.scene || 'dining';
+      s.pose = item.pose || 'eating';
+      s.currentRole = item.type === 'drink' ? 'กำลังพักดื่มน้ำ' : `กำลังทาน ${item.name}`;
+      this.pixelStage.spawnBurst(item.type === 'drink' ? 'water' : 'heart');
+
       this._applyDelta(delta);
       this._checkBodyAchievements();
 
@@ -4525,10 +5743,10 @@ body {
       s.lastSpeaker = `${item.icon} ${item.name}`;
       s.lastMessage =
         item.delta.weight > 1.0 && s.stats.weight >= 67
-          ? `คุณกิน ${item.name} เอร็ดอร่อย! ตอนนี้น้ำหนัก ${s.stats.weight.toFixed(1)} กก. (${body.label}) อย่าลืมไปวิ่งหรือเข้าฟิตเนสด้วยนะ!`
-          : `คุณรับประทาน ${item.name} เรียบร้อย! น้ำหนักปัจจุบัน ${s.stats.weight.toFixed(1)} กก. (${body.label})`;
+          ? `คุณแวะ${SCENE_NAMES[s.scene]?.replace('📍 ', '') || 'ร้านอาหาร'} กิน ${item.name} อร่อยสุดๆ! น้ำหนักตอนนี้ ${s.stats.weight.toFixed(1)} กก. (${body.label}) อย่าลืมไปออกกำลังกายนะ!`
+          : `คุณแวะ${SCENE_NAMES[s.scene]?.replace('📍 ', '') || 'มุมอาหาร'} ${item.type === 'drink' ? 'ดื่ม' : 'ทาน'} ${item.name} เรียบร้อย! น้ำหนัก ${s.stats.weight.toFixed(1)} กก. (${body.label})`;
 
-      this._showToast(`${item.name}: น้ำหนักตอนนี้ ${s.stats.weight.toFixed(1)} กก.`);
+      this._showToast(`${item.name}: น้ำหนัก ${s.stats.weight.toFixed(1)} กก.`);
       this._renderAll();
       this._saveGame();
     }
@@ -4546,16 +5764,61 @@ body {
         this._renderAll();
 
         this.mgTitle.textContent = act.minigameTitle;
-        this.btnMgAuto.textContent = '🤖 โหมดร้องอัตโนมัติ: ปิด';
+        this.rhythmSongPicker.classList.remove('hidden');
+        this.rhythmPlayArea.classList.add('hidden');
         this.mgModal.classList.remove('hidden');
-        this.minigame.start(act.minigameVenue, false);
+        return;
+      }
+
+      if (act.hasWorkMinigame) {
+        global.RetroAudio.confirm();
+        this.state.scene = act.scene;
+        this.state.pose = act.pose || 'working';
+        this.state.currentRole = act.roleTitle;
+        this._renderAll();
+        this.workMinigame.start(act);
         return;
       }
 
       global.RetroAudio.playJobSfx(act.id);
       const outcome = act.run(this.state);
+      this._finalizeActivity(act, outcome);
+    }
 
-      // Heavy body penalty on physical activities
+    _launchRhythmSong(songMode) {
+      const act = this.pendingMinigameActivity;
+      if (!act) return;
+      global.RetroAudio.confirm();
+      this.rhythmSongPicker.classList.add('hidden');
+      this.rhythmPlayArea.classList.remove('hidden');
+      this.btnMgAuto.textContent = '🤖 โหมดร้องอัตโนมัติ: ปิด';
+      this.minigame.start(act.minigameVenue, false, songMode);
+    }
+
+    _onWorkMinigameComplete(act, shiftRes) {
+      global.RetroAudio.playJobSfx(act.id);
+      const outcome = act.run(this.state);
+
+      // Add earned minigame bonuses
+      if (shiftRes.bonusMoney) outcome.delta.money = (outcome.delta.money || 0) + shiftRes.bonusMoney;
+      if (shiftRes.bonusSkill) outcome.delta.singing = (outcome.delta.singing || 0) + shiftRes.bonusSkill;
+      if (shiftRes.bonusFame) outcome.delta.fame = (outcome.delta.fame || 0) + shiftRes.bonusFame;
+      if (shiftRes.bonusHappy) outcome.delta.happiness = (outcome.delta.happiness || 0) + shiftRes.bonusHappy;
+      if (shiftRes.extraFatBurn) outcome.delta.weight = round1((outcome.delta.weight || 0) - shiftRes.extraFatBurn);
+      if (shiftRes.extraEnergyCost) outcome.delta.energy = (outcome.delta.energy || 0) - shiftRes.extraEnergyCost;
+
+      const summaryNote =
+        shiftRes.bonusMoney > 0
+          ? ` (ผลงานดีได้โบนัสเพิ่ม +${shiftRes.bonusMoney}฿!)`
+          : shiftRes.extraFatBurn > 0
+          ? ` (ออกแรงดีเบิร์นเพิ่ม -${shiftRes.extraFatBurn.toFixed(1)} กก.!)`
+          : '';
+      outcome.message = `${outcome.message}${summaryNote}`;
+
+      this._finalizeActivity(act, outcome);
+    }
+
+    _finalizeActivity(act, outcome) {
       if (
         this.state.stats.weight >= 76 &&
         (act.category === 'fitness' || act.id === 'job_parking' || act.id === 'job_rider')
@@ -4593,13 +5856,14 @@ body {
       const s = this.state;
       const guitarMult = s.upgrades.guitar ? 1.45 : 1;
       const outfitMult = s.upgrades.outfit ? 1.35 : 1;
+      const songMult = result.songMode === 'fast' ? 1.25 : 1;
       const gradeMult = { S: 1.5, A: 1.25, B: 1.0, C: 0.75 }[result.grade] || 1;
 
       global.RetroAudio.applause();
 
       if (act.id === 'busk_street') {
-        const money = Math.round((220 + s.stats.singing * 4.5 + s.stats.fame * 2) * gradeMult * guitarMult);
-        const fame = Math.round((6 + Math.floor(result.score / 380)) * gradeMult * outfitMult);
+        const money = Math.round((220 + s.stats.singing * 4.5 + s.stats.fame * 2) * gradeMult * guitarMult * songMult);
+        const fame = Math.round((6 + Math.floor(result.score / 380)) * gradeMult * outfitMult * songMult);
         const singing = result.grade === 'S' ? 6 : result.grade === 'A' ? 5 : 3;
         const happiness = result.grade === 'C' ? 4 : 9;
 
@@ -4612,13 +5876,13 @@ body {
             pose: result.grade === 'S' || result.grade === 'A' ? 'celebrate' : 'singing',
             burst: 'coin',
             delta: { energy: -24, food: -14, water: -18, weight: -0.3, money, fame, singing, happiness },
-            message: `โชว์นักร้องข้างถนนจบลงด้วยเกรด ${result.grade}! (คะแนน ${result.score}, คอมโบสูงสุด ${result.maxCombo}) คนดูปรบมือและให้ทิปรวม +${money} บาท!`,
+            message: `โชว์นักร้องข้างถนน (${result.songMode === 'fast' ? 'เพลงเร็ว +25%' : 'เพลงชิลล์'}) จบด้วยเกรด ${result.grade}! (คะแนน ${result.score}, คอมโบ ${result.maxCombo}) รับทิป +${money} บาท!`,
           },
           '🎸 ผลการร้องข้างถนน'
         );
       } else {
-        const money = Math.round((1100 + s.stats.fame * 7) * gradeMult);
-        const fame = Math.round(16 * gradeMult * outfitMult);
+        const money = Math.round((1100 + s.stats.fame * 7) * gradeMult * songMult);
+        const fame = Math.round(16 * gradeMult * outfitMult * songMult);
         const singing = 7;
         const happiness = 14;
         if (result.grade === 'S') this._unlockAchievement('grade_s');
@@ -4737,7 +6001,6 @@ body {
       const s = this.state;
       s.turnsTaken += 1;
 
-      // Hunger & thirst penalties if neglected
       if (s.stats.food <= 0) {
         s.stats.energy = clamp(s.stats.energy - 8, 0, 100);
         s.stats.happiness = clamp(s.stats.happiness - 6, 0, 100);
