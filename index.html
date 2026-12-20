@@ -1277,6 +1277,28 @@ body {
   filter: brightness(1.12);
 }
 
+.ending-card.is-death {
+  background: linear-gradient(180deg, #230912, #120914);
+  box-shadow:
+    inset 0 0 0 2px #dc2626,
+    0 8px 0 #090306;
+}
+
+.ending-card.is-death .title-badge {
+  background: #dc2626;
+  color: #fff;
+}
+
+.ending-card.is-death .ending-title {
+  color: #ff6b6b;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.ending-card.is-death .ending-stage-wrap {
+  border-color: #ef4444;
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.32);
+}
+
 .ending-desc {
   font-size: 15px;
   background: var(--bg-card);
@@ -2115,13 +2137,17 @@ body {
 
     playDeathSfx() {
       if (this.sfxMuted) return;
+      // Medical monitor flatline beep + dramatic retro Game Over chord sequence
+      this._playTone(1046.5, 0.08, 'sine', 0.07, 0);
+      this._playTone(1046.5, 0.08, 'sine', 0.07, 0.16);
+      this._playTone(880.0, 0.55, 'sine', 0.06, 0.34);
       const notes = [
-        [392.0, 0.18, 0],
-        [369.99, 0.18, 0.2],
-        [349.23, 0.18, 0.4],
-        [329.63, 0.45, 0.6],
+        [392.0, 0.2, 0.45],
+        [369.99, 0.2, 0.68],
+        [349.23, 0.2, 0.9],
+        [329.63, 0.52, 1.12],
       ];
-      notes.forEach(([f, d, t]) => this._playTone(f, d, 'sawtooth', 0.065, t));
+      notes.forEach(([f, d, t]) => this._playTone(f, d, 'sawtooth', 0.06, t));
     }
 
     playEatSfx(isHealthy = false) {
@@ -2912,6 +2938,44 @@ body {
     '............',
   ];
 
+  const CHAR_SLEEP_FAT = [
+    '............',
+    '............',
+    '............',
+    '............',
+    '............',
+    '............',
+    '............',
+    '.HHHH.......',
+    'HHHSSSSBBBBB',
+    'HHSSSSsBBBBB',
+    'HHSSSSBBBBBB',
+    '.SSSSSSSSPP.',
+    '............',
+    '............',
+    '............',
+    '............',
+  ];
+
+  const CHAR_SLUMP_DESK = [
+    '............',
+    '............',
+    '............',
+    '............',
+    '............',
+    '............',
+    '............',
+    '............',
+    '....BBBB....',
+    '..BBBBBBBB..',
+    '.SSHHHHHHSS.',
+    '.SSHHHHHHSS.',
+    '...PPPPPP...',
+    '............',
+    '............',
+    '............',
+  ];
+
   const CHAR_HOSPITAL = [
     '............',
     '............',
@@ -3095,6 +3159,7 @@ body {
       this.fame = 0;
       this.weight = 60;
       this.tick = 0;
+      this.hideCharacter = false;
       this.particles = [];
       this.rafId = null;
       this.lastFrame = 0;
@@ -3212,7 +3277,9 @@ body {
           break;
       }
 
-      this._drawCharacter(ctx);
+      if (!this.hideCharacter) {
+        this._drawCharacter(ctx);
+      }
       this._drawParticles(ctx);
     }
 
@@ -3947,10 +4014,58 @@ body {
     }
   }
 
+  function drawGhostWithHalo(ctx, x, y, isFat, tick) {
+    // Golden pixel halo bobbing above ghost
+    const haloY = y - 6 + (Math.floor(tick / 4) % 2);
+    px(ctx, x + (isFat ? 6 : 5), haloY, 12, 2, '#fde047');
+    px(ctx, x + (isFat ? 8 : 7), haloY + 1, 8, 1, '#fef9c4');
+
+    // Little pixel angel wings flapping
+    const wingDrop = Math.floor(tick / 3) % 2;
+    const gx = x;
+    px(ctx, gx - 5, y + 9 + wingDrop, 5, 4, '#bae6fd');
+    px(ctx, gx - 3, y + 13 + wingDrop, 3, 2, '#e0f2fe');
+    px(ctx, gx + 24, y + 9 + wingDrop, 5, 4, '#bae6fd');
+    px(ctx, gx + 24, y + 13 + wingDrop, 3, 2, '#e0f2fe');
+
+    const sprite = isFat ? CHAR_GHOST_FAT : CHAR_GHOST;
+    drawSprite(ctx, sprite, { W: '#f1f5f9', G: '#0f172a', '0': '#94a3b8' }, x, y, 2, false);
+  }
+
+  function drawEcgBox(ctx, x, y, tick) {
+    px(ctx, x, y, 48, 22, '#334155');
+    px(ctx, x + 2, y + 2, 44, 18, '#090d16');
+    const col = tick % 10 < 7 ? '#ef4444' : '#7f1d1d';
+    // Flatline across ECG monitor + small pulse marker
+    px(ctx, x + 5, y + 11, 38, 2, col);
+    ctx.fillStyle = col;
+    ctx.font = 'bold 6px monospace';
+    ctx.fillText('00 BPM', x + 10, y + 8);
+  }
+
+  function drawAmbulance(ctx, x, y, tick) {
+    // Beacon siren lights on roof
+    const redLeft = tick % 8 < 4;
+    px(ctx, x + 16, y - 4, 5, 4, redLeft ? '#ef4444' : '#3b82f6');
+    px(ctx, x + 23, y - 4, 5, 4, redLeft ? '#3b82f6' : '#ef4444');
+    // Van body
+    px(ctx, x, y, 44, 18, '#f8fafc');
+    px(ctx, x + 44, y + 6, 12, 12, '#f8fafc');
+    px(ctx, x + 46, y + 8, 8, 5, '#38bdf8'); // windshield
+    px(ctx, x, y + 12, 56, 3, '#dc2626'); // red stripe
+    // Red cross on side
+    px(ctx, x + 18, y + 3, 4, 8, '#ef4444');
+    px(ctx, x + 16, y + 5, 8, 4, '#ef4444');
+    // Wheels
+    px(ctx, x + 8, y + 16, 8, 6, '#09090b');
+    px(ctx, x + 40, y + 16, 8, 6, '#09090b');
+  }
+
   class EndingPixelPlayer {
     constructor(canvas) {
       this.stage = new PixelStage(canvas);
       this.endingId = 'dreamer';
+      this.appearanceKey = 'rose';
       this.rafId = null;
       this.lastFrame = 0;
     }
@@ -3958,6 +4073,7 @@ body {
     play(ending, appearanceKey = 'rose', upgrades = {}, weight = 60) {
       this.stop();
       this.endingId = ending.id;
+      this.appearanceKey = appearanceKey;
       let scene = ending.scene || 'bedroom';
       let pose = ending.pose || 'idle';
       let timeOfDay = 'evening';
@@ -3975,8 +4091,10 @@ body {
 
       if (ending.id === 'death_sleep_fat') scene = 'bedroom';
       if (ending.id === 'death_overwork') scene = 'office';
+      if (ending.id === 'death_accident') scene = 'street';
 
       this.stage.particles = [];
+      this.stage.hideCharacter = ending.id.startsWith('death_');
       this.stage.setState({
         scene,
         pose: ending.id.startsWith('death_') ? 'idle' : pose,
@@ -4009,35 +4127,26 @@ body {
       const st = this.stage;
       const ctx = st.ctx;
       const t = st.tick;
+      const app = APPEARANCES[this.appearanceKey] || APPEARANCES.rose;
 
-      // Render base scene & character unless death_overwork / death_sleep_fat draws custom ghost overlay
       st.render();
 
       switch (this.endingId) {
         case 'superstar': {
-          // Animated pixel fireworks in sky
           const fwCycle = t % 24;
-          const fx = (Math.floor(t / 24) * 53 + 45) % 160 + 40;
+          const fx = ((Math.floor(t / 24) * 53 + 45) % 160) + 40;
           const fy = 18 + ((Math.floor(t / 24) * 19) % 24);
           const radius = fwCycle < 14 ? fwCycle * 1.4 : 0;
           if (radius > 1) {
             const cols = ['#ff4d6d', '#ffd166', '#4cc9f0', '#9ef01a'];
             for (let a = 0; a < 8; a++) {
               const ang = (a * Math.PI) / 4;
-              px(
-                ctx,
-                fx + Math.cos(ang) * radius,
-                fy + Math.sin(ang) * radius,
-                2,
-                2,
-                cols[a % cols.length]
-              );
+              px(ctx, fx + Math.cos(ang) * radius, fy + Math.sin(ang) * radius, 2, 2, cols[a % cols.length]);
             }
           }
           break;
         }
         case 'fitness_idol': {
-          // Golden sparkle aura around fit character
           const sx = 104 + Math.floor(Math.sin(t * 0.4) * 14);
           const sy = 56 + Math.floor(Math.cos(t * 0.5) * 10);
           px(ctx, sx, sy, 3, 3, '#ffd166');
@@ -4045,7 +4154,6 @@ body {
           break;
         }
         case 'indie_legend': {
-          // Blinking ON AIR neon sign
           px(ctx, 20, 16, 36, 12, '#0f172a');
           ctx.fillStyle = t % 12 < 8 ? '#ef4444' : '#7f1d1d';
           ctx.font = 'bold 7px monospace';
@@ -4053,7 +4161,6 @@ body {
           break;
         }
         case 'viral_creator': {
-          // Streaming pink pixel hearts & 1M+ badge
           px(ctx, 18, 16, 36, 13, '#ff006e');
           ctx.fillStyle = '#ffffff';
           ctx.font = 'bold 8px monospace';
@@ -4072,7 +4179,6 @@ body {
           break;
         }
         case 'corporate_ace': {
-          // Raining gold coins & money!
           if (t % 3 === 0) {
             st.particles.push({
               type: 'coin',
@@ -4121,7 +4227,6 @@ body {
           break;
         }
         case 'burnout': {
-          // Dim blue night overlay + falling pixel rain streaks in window
           ctx.fillStyle = 'rgba(15, 23, 42, 0.35)';
           ctx.fillRect(0, 0, WIDTH, HEIGHT);
           for (let i = 0; i < 6; i++) {
@@ -4132,55 +4237,118 @@ body {
           break;
         }
         case 'death_overwork': {
-          // Dark midnight office + blinking red ERR screen + rising office ghost!
-          ctx.fillStyle = 'rgba(10, 15, 32, 0.52)';
+          // Midnight dark tint + scattered papers + spilled coffee + collapsed slumped worker!
+          ctx.fillStyle = 'rgba(8, 12, 26, 0.52)';
           ctx.fillRect(0, 0, WIDTH, HEIGHT);
-          px(ctx, 150, 56, 26, 14, t % 8 < 4 ? '#ef4444' : '#7f1d1d');
+          // Flashing red ERROR 03:00 monitor
+          px(ctx, 150, 56, 26, 14, t % 8 < 4 ? '#dc2626' : '#7f1d1d');
           ctx.fillStyle = '#ffffff';
           ctx.font = 'bold 6px monospace';
           ctx.fillText('03:00', 153, 65);
-          const ghostY = 44 - ((t % 36) * 0.7);
-          drawSprite(ctx, CHAR_GHOST, { W: '#e2e8f0', G: '#0f172a', '0': '#38bdf8' }, 104, ghostY, 2, false);
-          px(ctx, 88, 108, 64, 14, '#0f172a');
-          ctx.fillStyle = '#f87171';
-          ctx.font = 'bold 8px monospace';
-          ctx.fillText('R.I.P WORK', 94, 118);
+          // Spilled coffee puddle on desk + scattered papers on floor
+          px(ctx, 68, 76, 12, 3, '#78350f');
+          px(ctx, 42, 108, 9, 5, '#f8fafc');
+          px(ctx, 168, 114, 10, 5, '#e2e8f0');
+          px(ctx, 134, 106, 8, 4, '#f8fafc');
+          // Slumped worker collapsed onto desk
+          drawSprite(
+            ctx,
+            CHAR_SLUMP_DESK,
+            { H: app.hair, B: '#f8fafc', S: app.skin, P: '#1e293b' },
+            100,
+            60,
+            2,
+            false
+          );
+          // ECG flatline box
+          drawEcgBox(ctx, 12, 12, t);
+          // Soul rising up from slumped body with golden halo & wings!
+          const rise = (t % 38) * 0.75;
+          drawGhostWithHalo(ctx, 100, 44 - rise, false, t);
+          if (t % 5 === 0) {
+            st.particles.push({
+              type: 'water',
+              x: 106 + Math.random() * 14,
+              y: 64 - rise,
+              vx: (Math.random() - 0.5) * 0.3,
+              vy: -0.5,
+              life: 24,
+              color: '#bae6fd',
+            });
+          }
           break;
         }
         case 'death_sleep_fat': {
-          // Dark midnight bedroom + pulsing red monitor line + wide chubby ghost rising from bed!
-          ctx.fillStyle = 'rgba(10, 12, 28, 0.52)';
+          // Dark midnight bedroom + chubby body on bed + flatline ECG + chubby angel ghost rising!
+          ctx.fillStyle = 'rgba(8, 10, 24, 0.55)';
           ctx.fillRect(0, 0, WIDTH, HEIGHT);
-          px(ctx, 18, 66, 46, 18, '#3b82f6');
-          const ghostY = 42 - ((t % 36) * 0.65);
-          drawSprite(ctx, CHAR_GHOST_FAT, { W: '#f1f5f9', G: '#0f172a', '0': '#fb7185' }, 24, ghostY, 2, false);
-          // Flatline ECG top-right
-          px(ctx, 182, 16, 44, 18, '#090d16');
-          px(ctx, 185, 25, 38, 1, t % 10 < 6 ? '#ef4444' : '#7f1d1d');
+          drawSprite(
+            ctx,
+            CHAR_SLEEP_FAT,
+            { H: app.hair, S: app.skin, s: app.skinShade, B: '#e07a5f', P: app.pants },
+            20,
+            52,
+            2,
+            false
+          );
+          // Pulsing red chest warning dot
+          if (t % 8 < 4) {
+            px(ctx, 36, 70, 4, 4, '#ef4444');
+          }
+          drawEcgBox(ctx, 180, 12, t);
+          const rise = (t % 38) * 0.7;
+          drawGhostWithHalo(ctx, 22, 42 - rise, true, t);
           break;
         }
         case 'death_accident': {
-          // Flashing red/blue ambulance lights across graveyard
-          ctx.fillStyle = t % 10 < 5 ? 'rgba(239, 68, 68, 0.22)' : 'rgba(59, 130, 246, 0.22)';
+          // Dark midnight asphalt crash scene + Pixel Ambulance with flashing red/blue sirens!
+          ctx.fillStyle = 'rgba(8, 10, 22, 0.55)';
           ctx.fillRect(0, 0, WIDTH, HEIGHT);
-          const gy = 26 + Math.floor(Math.sin(t * 0.22) * 4);
-          drawSprite(ctx, CHAR_GHOST, { W: '#e2e8f0', G: '#0f172a', '0': '#64748b' }, 108, gy, 2, false);
+          // Flashing red/blue siren wash
+          ctx.fillStyle = t % 10 < 5 ? 'rgba(239, 68, 68, 0.24)' : 'rgba(59, 130, 246, 0.24)';
+          ctx.fillRect(0, 0, WIDTH, HEIGHT);
+          // Skid marks & cones on road
+          px(ctx, 26, 118, 42, 3, '#09090b');
+          px(ctx, 84, 104, 5, 7, '#f97316');
+          px(ctx, 85, 106, 3, 2, '#ffffff');
+          // Pixel Ambulance Van
+          drawAmbulance(ctx, 140, 88, t);
+          // Rising ghost with halo
+          const rise = (t % 36) * 0.65;
+          drawGhostWithHalo(ctx, 98, 52 - rise, false, t);
           break;
         }
         case 'death_starve':
         case 'death_malnutrition': {
-          // Flickering candle + fireflies
-          px(ctx, 146, 86, 4, 8, '#fef3c7');
-          px(ctx, 147, 83, 2, 3, t % 4 < 2 ? '#fb923c' : '#fde047');
-          const gy = 26 + Math.floor(Math.sin(t * 0.2) * 4);
-          drawSprite(ctx, CHAR_GHOST, { W: '#e2e8f0', G: '#0f172a', '0': '#64748b' }, 108, gy, 2, false);
+          // Graveyard with flickering candle, empty cracked bowl, overturned water bottle & ghost!
+          // Empty rice bowl & spilled blue bottle beside tombstone
+          px(ctx, 74, 92, 14, 5, '#f8fafc');
+          px(ctx, 76, 90, 10, 2, '#94a3b8');
+          px(ctx, 154, 93, 10, 5, '#38bdf8');
+          px(ctx, 165, 95, 6, 2, '#7dd3fc');
+          // Flickering candle
+          px(ctx, 144, 86, 4, 8, '#fef3c7');
+          px(ctx, 145, 82, 2, 4, t % 4 < 2 ? '#fb923c' : '#fde047');
+          // Drifting fireflies
+          if (t % 6 === 0) {
+            st.particles.push({
+              type: 'star',
+              x: 60 + Math.random() * 120,
+              y: 88,
+              vx: (Math.random() - 0.5) * 0.4,
+              vy: -0.45,
+              life: 32,
+              color: '#fde047',
+            });
+          }
+          const gy = 26 + Math.floor(Math.sin(t * 0.2) * 3);
+          drawGhostWithHalo(ctx, 108, gy, false, t);
           break;
         }
         case 'dreamer':
         default: {
-          // Shooting star in morning sky window
           const sx = 95 + ((t * 2) % 44);
-          const sy = 22 + ((t) % 24);
+          const sy = 22 + (t % 24);
           px(ctx, sx, sy, 3, 2, '#fff9c4');
           break;
         }
@@ -6822,6 +6990,7 @@ body {
 
       // Ending & Gallery modals
       this.endingModal = document.getElementById('ending-modal');
+      this.endingCard = this.endingModal.querySelector('.ending-card');
       this.endingBadge = document.getElementById('ending-badge');
       this.endingTitle = document.getElementById('ending-title');
       this.endingCanvas = document.getElementById('ending-canvas');
@@ -8362,6 +8531,7 @@ body {
       this._renderAll();
 
       const body = global.GameStory.getBodyStatus(s.stats.weight);
+      this.endingCard.classList.toggle('is-death', String(ending.id).startsWith('death_'));
       this.endingBadge.textContent = ending.badge;
       this.endingTitle.textContent = ending.title;
       this.endingDesc.textContent = ending.desc;
@@ -8377,6 +8547,7 @@ body {
 
     _previewEndingFromGallery(ending) {
       this.galleryModal.classList.add('hidden');
+      this.endingCard.classList.toggle('is-death', String(ending.id).startsWith('death_'));
       this.endingBadge.textContent = ending.badge;
       this.endingTitle.textContent = ending.title;
       this.endingDesc.textContent = ending.desc;
