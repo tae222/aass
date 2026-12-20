@@ -301,11 +301,27 @@ body {
 
 .stats-bar {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 10px 12px;
   align-items: center;
   padding: 10px 14px;
   margin-bottom: 12px;
+}
+
+.mini-hosp-btn {
+  background: #9b2226;
+  color: #fff;
+  border: 1px solid #ffb3c1;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 0 5px;
+  cursor: pointer;
+  margin-left: 3px;
+}
+
+.mini-hosp-btn:hover {
+  background: #dc2626;
 }
 
 .stat-label {
@@ -328,6 +344,7 @@ body {
   transition: width 0.25s ease;
 }
 
+.fill.hp { background: #ef4444; }
 .fill.energy { background: #2ec4b6; }
 .fill.food { background: #f77f00; }
 .fill.water { background: #38bdf8; }
@@ -356,6 +373,7 @@ body {
 }
 
 .stat-money {
+  grid-column: span 2;
   background: var(--bg-dark);
   border: 2px solid var(--accent-gold);
   padding: 6px 14px;
@@ -545,6 +563,51 @@ body {
   color: #ffd166;
 }
 
+.bag-box {
+  background: #14192d;
+  border: 2px solid var(--accent-gold);
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+
+.bag-header {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-gold);
+  margin-bottom: 6px;
+}
+
+.bag-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.bag-empty {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.bag-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.restaurant-header {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-blue);
+  margin-bottom: 6px;
+}
+
 /* WORK / SHIFT MINIGAME STYLES */
 .work-card {
   max-width: 480px;
@@ -629,6 +692,232 @@ body {
   padding: 8px;
   font-size: 13px;
   margin-bottom: 10px;
+}
+
+/* AUTH, POST-LOGIN HUB, SAVES & SETTINGS */
+.auth-card,
+.hub-card {
+  max-width: 560px;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.auth-error {
+  background: #590d22;
+  border: 2px solid var(--accent-pink);
+  color: #ffccd5;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.auth-error.success {
+  background: #1b4332;
+  border-color: var(--accent-mint);
+  color: #d8f3dc;
+}
+
+.password-row {
+  display: flex;
+  gap: 6px;
+}
+
+.password-row input {
+  flex: 1;
+}
+
+.full-btn {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.auth-footer {
+  margin-top: 14px;
+}
+
+.auth-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.hub-user-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-dark);
+  border: 2px solid var(--border-light);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.hub-user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hub-avatar {
+  font-size: 24px;
+}
+
+.hub-username {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--accent-gold);
+}
+
+.hub-email {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.hub-menu-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.hub-big-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 13px 16px;
+  font-size: 16px;
+}
+
+.hub-big-btn small {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.hub-sub-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.saves-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.save-slot-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 2px solid var(--border-light);
+  padding: 12px;
+}
+
+.save-slot-info h4 {
+  margin: 0 0 3px;
+  font-size: 14px;
+  color: var(--accent-gold);
+}
+
+.save-slot-info p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.save-slot-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.backup-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 2px dashed var(--border-light);
+}
+
+.settings-section {
+  background: var(--bg-card);
+  border: 2px solid var(--border-dark);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.settings-subtitle {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--accent-gold);
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.setting-row:last-child {
+  border-bottom: none;
+}
+
+.setting-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.setting-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.setting-slider-row input[type='range'] {
+  flex: 1;
+}
+
+.pw-change-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+}
+
+.pw-change-grid input {
+  padding: 8px 10px;
+  background: var(--bg-dark);
+  border: 2px solid var(--border-light);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+@media (max-width: 560px) {
+  .hub-sub-row,
+  .pw-change-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .tab-btn {
@@ -1040,6 +1329,7 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
   .stat-money {
+    grid-column: span 2;
     text-align: left;
   }
   .tab-bar.four-tabs {
@@ -1057,64 +1347,173 @@ body {
 </head>
 <body>
   <div class="app-shell">
-    <!-- TITLE / NEW GAME SCREEN -->
-    <section id="title-screen" class="screen active">
-      <div class="pixel-card title-card">
-        <div class="title-badge">8-BIT LIFE SIMULATION • ชีวิตสมจริง</div>
+    <!-- 1. AUTH SCREEN (LOGIN / REGISTER) -->
+    <section id="auth-screen" class="screen active">
+      <div class="pixel-card title-card auth-card">
+        <div class="title-badge">8-BIT LIFE SIMULATION • ระบบบัญชี & เซฟเกม</div>
         <h1 class="game-title">PIXEL LIFE<br /><span>ชีวิต 20 วัน • อาชีพ อาหาร & ดนตรี</span></h1>
         <p class="title-desc">
-          ใช้ชีวิตเหมือนคนปกติ! เลือกทำงานได้หลากหลายอาชีพพร้อมมินิเกมทำงานจริง
-          ทั้งพิมพ์งานออฟฟิศ โบกรถ ไรเดอร์ คิดเงิน ชงกาแฟ ออกกำลังกายลดน้ำหนัก
-          และแวะร้านอาหาร/ตู้กดน้ำจริงเมื่อหิว!
+          เข้าสู่ระบบด้วย <strong>ไอดี (ID)</strong> หรือ <strong>อีเมล (Email)</strong> เพื่อบันทึกความคืบหน้าและโหลดเซฟเดิมกลับมาเล่นต่อได้ตลอดเวลา!
         </p>
 
-        <div class="setup-box">
-          <div class="field-group">
-            <label for="player-name-input">ตั้งชื่อตัวละครของคุณตามใจชอบ</label>
-            <input
-              id="player-name-input"
-              type="text"
-              maxlength="20"
-              value=""
-              placeholder="พิมพ์ชื่อที่ต้องการ (เช่น ต้นกล้า, มินนี่, บอส)..."
-            />
-          </div>
-
-          <div class="field-group">
-            <label>เลือกสไตล์ตัวละครพิกเซล</label>
-            <div id="appearance-picker" class="appearance-grid"></div>
-          </div>
+        <div class="auth-tabs">
+          <button id="auth-tab-login" type="button" class="tab-btn active">🔑 เข้าสู่ระบบ</button>
+          <button id="auth-tab-register" type="button" class="tab-btn">📝 สมัครสมาชิก</button>
         </div>
 
-        <div class="title-actions">
-          <button id="btn-new-game" class="pixel-btn primary">▶ เริ่มต้นชีวิตใหม่</button>
-          <button id="btn-continue-game" class="pixel-btn accent hidden">⏯ เล่นต่อจากเซฟล่าสุด</button>
-          <button id="btn-open-gallery" class="pixel-btn secondary">🏆 สมุดฉากจบ & ความสำเร็จ</button>
+        <div id="auth-error" class="auth-error hidden"></div>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form" class="setup-box auth-form">
+          <div class="field-group">
+            <label for="login-identifier">ไอดี (Username) หรือ อีเมล (Email)</label>
+            <input
+              id="login-identifier"
+              type="text"
+              placeholder="กรอกไอดี หรือ อีเมลของคุณ..."
+              autocomplete="username"
+              required
+            />
+          </div>
+          <div class="field-group">
+            <label for="login-password">รหัสผ่าน (Password)</label>
+            <div class="password-row">
+              <input
+                id="login-password"
+                type="password"
+                placeholder="กรอกรหัสผ่าน..."
+                autocomplete="current-password"
+                required
+              />
+              <button id="btn-toggle-login-pw" type="button" class="pixel-btn small secondary" title="แสดง/ซ่อนรหัสผ่าน">👁️</button>
+            </div>
+          </div>
+          <button type="submit" class="pixel-btn primary full-btn">▶ เข้าสู่ระบบ</button>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="register-form" class="setup-box auth-form hidden">
+          <div class="field-group">
+            <label for="reg-username">ตั้งชื่อไอดี (Username)</label>
+            <input
+              id="reg-username"
+              type="text"
+              maxlength="24"
+              placeholder="เช่น tae222 หรือ player01..."
+              autocomplete="username"
+              required
+            />
+          </div>
+          <div class="field-group">
+            <label for="reg-email">อีเมล (Email)</label>
+            <input
+              id="reg-email"
+              type="email"
+              placeholder="เช่น name@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <div class="field-group">
+            <label for="reg-password">ตั้งรหัสผ่าน (อย่างน้อย 4 ตัวอักษร)</label>
+            <input
+              id="reg-password"
+              type="password"
+              minlength="4"
+              placeholder="ตั้งรหัสผ่าน..."
+              autocomplete="new-password"
+              required
+            />
+          </div>
+          <div class="field-group">
+            <label for="reg-confirm">ยืนยันรหัสผ่านอีกครั้ง</label>
+            <input
+              id="reg-confirm"
+              type="password"
+              minlength="4"
+              placeholder="พิมพ์รหัสผ่านซ้ำ..."
+              autocomplete="new-password"
+              required
+            />
+          </div>
+          <button type="submit" class="pixel-btn accent full-btn">✨ สมัครสมาชิก & เข้าสู่เมนูหลัก</button>
+        </form>
+
+        <div class="auth-footer">
+          <button id="btn-guest-login" type="button" class="pixel-btn small secondary">👤 ทดลองเล่นทันที (Guest Mode)</button>
+          <p class="auth-note">💾 บัญชีและเซฟเกมเก็บแยกตามผู้ใช้ในเบราว์เซอร์นี้ และส่งออกเป็นไฟล์ .json ในหน้าตั้งค่าได้</p>
         </div>
       </div>
     </section>
 
-    <!-- MAIN GAME SCREEN -->
+    <!-- 2. POST-LOGIN HUB SCREEN (CONTINUE / LOAD / SETTINGS / NEW GAME) -->
+    <section id="hub-screen" class="screen">
+      <div class="pixel-card title-card hub-card">
+        <div class="hub-user-bar">
+          <div class="hub-user-info">
+            <span class="hub-avatar">🎮</span>
+            <div>
+              <div id="hub-username" class="hub-username">ผู้เล่น</div>
+              <div id="hub-email" class="hub-email">player@email.com</div>
+            </div>
+          </div>
+          <button id="btn-logout" type="button" class="pixel-btn small danger">🚪 ออกจากระบบ</button>
+        </div>
+
+        <h1 class="game-title" style="margin-top: 10px;">PIXEL LIFE<br /><span>เมนูหลักหลังเข้าสู่ระบบ</span></h1>
+
+        <div class="hub-menu-stack">
+          <button id="btn-hub-continue" type="button" class="pixel-btn accent hub-big-btn hidden">
+            <span>⏯ เล่นต่อจากเซฟล่าสุด</span>
+            <small id="hub-continue-meta">โหลดความคืบหน้าล่าสุด</small>
+          </button>
+
+          <button id="btn-hub-newgame" type="button" class="pixel-btn primary hub-big-btn">
+            <span>▶ เริ่มต้นชีวิตใหม่</span>
+            <small>ตั้งชื่อตัวละครตามใจชอบและเลือกสไตล์พิกเซล</small>
+          </button>
+
+          <button id="btn-hub-load" type="button" class="pixel-btn secondary hub-big-btn">
+            <span>💾 โหลดเกม (จัดการช่องเซฟ)</span>
+            <small>เลือกโหลดจาก Auto-Save หรือ 3 ช่องเซฟของบัญชีนี้</small>
+          </button>
+
+          <div class="hub-sub-row">
+            <button id="btn-hub-settings" type="button" class="pixel-btn secondary">⚙️ ตั้งค่า (Settings)</button>
+            <button id="btn-hub-gallery" type="button" class="pixel-btn secondary">🏆 สมุดฉากจบ & ความสำเร็จ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MAIN GAME SCREEN -->
     <section id="game-screen" class="screen">
       <!-- TOP BAR -->
       <header class="top-bar pixel-box">
         <div class="player-meta">
-          <span id="hud-player-name" class="player-name-tag">เมโลดี้</span>
+          <span id="hud-player-name" class="player-name-tag">นักเดินทาง</span>
           <button id="btn-rename-player" type="button" class="pixel-btn small secondary" title="เปลี่ยนชื่อตัวละคร">✏️ เปลี่ยนชื่อ</button>
           <span id="hud-day-time" class="day-badge">วันที่ 1/20 • 🌅 ช่วงเช้า</span>
           <span id="hud-current-role" class="role-badge">🎭 บทบาท: เริ่มต้นชีวิตอิสระ</span>
           <div id="hud-gear-badges" class="gear-badges"></div>
         </div>
         <div class="top-controls">
-          <button id="btn-toggle-sfx" class="pixel-btn small" title="เปิด/ปิดเสียงเอฟเฟกต์">🔊 SFX: เปิด</button>
-          <button id="btn-toggle-bgm" class="pixel-btn small" title="เปิด/ปิดเพลงประกอบ 8-bit">🎵 BGM: เปิด</button>
-          <button id="btn-game-gallery" class="pixel-btn small">🏆 คอลเลกชัน</button>
-          <button id="btn-back-title" class="pixel-btn small danger">🏠 หน้าหลัก</button>
+          <button id="btn-game-saves" type="button" class="pixel-btn small accent">💾 เซฟ/โหลด</button>
+          <button id="btn-game-settings" type="button" class="pixel-btn small">⚙️ ตั้งค่า</button>
+          <button id="btn-game-gallery" type="button" class="pixel-btn small">🏆 คอลเลกชัน</button>
+          <button id="btn-back-hub" type="button" class="pixel-btn small danger">🏠 เมนูหลัก</button>
         </div>
       </header>
 
       <!-- STATS HUD -->
       <section class="stats-bar pixel-box">
+        <div class="stat-item">
+          <div class="stat-label">
+            <span>❤️ สุขภาพ <button id="btn-quick-hospital" type="button" class="mini-hosp-btn" title="ไปโรงพยาบาล">🏥 รพ.</button></span>
+            <span id="val-hp">100/100</span>
+          </div>
+          <div class="pixel-progress"><div id="bar-hp" class="fill hp"></div></div>
+        </div>
         <div class="stat-item">
           <div class="stat-label"><span>⚡ พลังงาน</span><span id="val-energy">100/100</span></div>
           <div class="pixel-progress"><div id="bar-energy" class="fill energy"></div></div>
@@ -1200,12 +1599,21 @@ body {
           <!-- FOOD & WATER PANEL -->
           <div id="tab-food" class="panel">
             <div class="body-guide-box">
-              <div class="guide-title">🍽️ เลือกร้านอาหาร & น้ำดื่ม (ตัวละครจะเดินทางไปกินจริงตามร้าน!)</div>
+              <div class="guide-title">🍽️ เลือกร้าน → ซื้อเก็บไว้ → กดกิน/ดื่มเมื่อต้องการ!</div>
               <ul class="guide-list">
                 <li><strong>เกณฑ์น้ำหนัก:</strong> &lt;53 กก. = ผอม • <strong>53–66.9 กก. = สมส่วน ✨</strong> • <strong>67+ กก. = เริ่มท้วม 🍩</strong> • <strong>76+ กก. = อ้วน 🍔</strong></li>
-                <li><strong>กินแล้วอ้วน / ผอม:</strong> หมูกระทะ (+3.6 กก.), เบอร์เกอร์ (+2.3 กก.), ชานม (+1.5 กก.) | กินผอม = สลัดอกไก่ (-0.9 กก.), ผลไม้ (-0.6 กก.), น้ำเปล่า (-0.1~0.2 กก.)</li>
+                <li><strong>กินอ้วน/ผอม:</strong> หมูกระทะ (+3.6 กก.), เบอร์เกอร์ (+2.3 กก.), ชานม (+1.5 กก.) | กินผอม = สลัด (-0.9 กก.), ผลไม้ (-0.6 กก.), น้ำเปล่า (-0.1~0.2 กก.)</li>
               </ul>
             </div>
+
+            <div class="bag-box">
+              <div class="bag-header">🎒 กระเป๋าเสบียง / ถาดอาหารของฉัน</div>
+              <div id="food-bag-list" class="bag-list"></div>
+            </div>
+
+            <div class="restaurant-header">🏪 เลือกเดินทางไปร้านอาหาร / ตู้กดน้ำ:</div>
+            <div id="restaurant-picker" class="filter-bar"></div>
+            <div id="restaurant-menu-title" class="shop-note">กำลังดูเมนู: 🥗 มุมอาหารคลีน & ตู้กดน้ำ</div>
             <div id="food-list" class="shop-grid"></div>
           </div>
 
@@ -1222,6 +1630,117 @@ body {
         </div>
       </main>
     </section>
+  </div>
+
+  <!-- NEW GAME CHARACTER SETUP MODAL -->
+  <div id="newgame-modal" class="modal hidden">
+    <div class="modal-card pixel-card gallery-card">
+      <div class="modal-top">
+        <h2>✨ สร้างตัวละครชีวิตใหม่</h2>
+        <button id="btn-close-newgame" type="button" class="pixel-btn small danger">✕ ปิด</button>
+      </div>
+      <div class="setup-box">
+        <div class="field-group">
+          <label for="player-name-input">ตั้งชื่อตัวละครของคุณตามใจชอบ</label>
+          <input
+            id="player-name-input"
+            type="text"
+            maxlength="20"
+            value=""
+            placeholder="พิมพ์ชื่อที่ต้องการ (เช่น ต้นกล้า, มินนี่, บอส)..."
+          />
+        </div>
+        <div class="field-group">
+          <label>เลือกสไตล์ตัวละครพิกเซล</label>
+          <div id="appearance-picker" class="appearance-grid"></div>
+        </div>
+      </div>
+      <div class="ending-actions">
+        <button id="btn-confirm-newgame" type="button" class="pixel-btn primary">▶ เริ่มต้นชีวิตเลย!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVE / LOAD SLOTS MODAL -->
+  <div id="saves-modal" class="modal hidden">
+    <div class="modal-card pixel-card gallery-card">
+      <div class="modal-top">
+        <h2>💾 โหลดเกม & จัดการช่องเซฟ</h2>
+        <button id="btn-close-saves" type="button" class="pixel-btn small danger">✕ ปิด</button>
+      </div>
+      <div id="saves-list" class="saves-list"></div>
+      <div class="backup-bar">
+        <button id="btn-export-save" type="button" class="pixel-btn small secondary">📤 ส่งออกไฟล์เซฟ (.json)</button>
+        <label class="pixel-btn small secondary" style="cursor: pointer;">
+          📥 นำเข้าไฟล์เซฟ (.json)
+          <input id="input-import-save" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-card pixel-card">
+      <div class="modal-top">
+        <h2>⚙️ ตั้งค่าเกม & บัญชี</h2>
+        <button id="btn-close-settings" type="button" class="pixel-btn small danger">✕ ปิด</button>
+      </div>
+
+      <div class="settings-section">
+        <div class="setting-row">
+          <div>
+            <strong>🔊 เสียงเอฟเฟกต์ (SFX)</strong>
+            <div class="setting-sub">เสียงพิมพ์งาน เหรียญ ดื่มน้ำ ออกกำลังกาย</div>
+          </div>
+          <button id="set-toggle-sfx" type="button" class="pixel-btn small accent">เปิด</button>
+        </div>
+        <div class="setting-slider-row">
+          <span>ระดับเสียง SFX</span>
+          <input id="set-sfx-vol" type="range" min="0" max="100" value="85" />
+          <span id="set-sfx-vol-val">85%</span>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>🎵 เพลงประกอบ 8-bit (BGM)</strong>
+            <div class="setting-sub">เพลงชิลล์ๆ ระหว่างใช้ชีวิต</div>
+          </div>
+          <button id="set-toggle-bgm" type="button" class="pixel-btn small accent">เปิด</button>
+        </div>
+        <div class="setting-slider-row">
+          <span>ระดับเสียง BGM</span>
+          <input id="set-bgm-vol" type="range" min="0" max="100" value="65" />
+          <span id="set-bgm-vol-val">65%</span>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>💾 บันทึกอัตโนมัติ (Auto-Save)</strong>
+            <div class="setting-sub">เซฟความคืบหน้าให้อัตโนมัติทุกช่วงเวลา</div>
+          </div>
+          <button id="set-toggle-autosave" type="button" class="pixel-btn small accent">เปิด</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>🤖 ค่าเริ่มต้นร้องเพลงอัตโนมัติ</strong>
+            <div class="setting-sub">เปิด Auto-Sing ให้อัตโนมัติเมื่อขึ้นร้องเพลง</div>
+          </div>
+          <button id="set-toggle-autosing" type="button" class="pixel-btn small secondary">ปิด</button>
+        </div>
+      </div>
+
+      <div id="set-password-box" class="settings-section">
+        <h3 class="settings-subtitle">🔑 เปลี่ยนรหัสผ่านบัญชี</h3>
+        <div id="set-pw-msg" class="auth-error hidden"></div>
+        <div class="pw-change-grid">
+          <input id="set-old-pw" type="password" placeholder="รหัสผ่านเดิม..." />
+          <input id="set-new-pw" type="password" placeholder="รหัสผ่านใหม่ (4+ ตัว)..." />
+          <button id="btn-change-pw" type="button" class="pixel-btn small primary">เปลี่ยนรหัส</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- INTERACTIVE WORK / WORKOUT SHIFT MINIGAME MODAL -->
@@ -1261,7 +1780,6 @@ body {
         </div>
       </div>
 
-      <!-- SONG CHOICE STEP BEFORE PLAYING -->
       <div id="rhythm-song-picker" class="mg-box">
         <div class="mg-prompt">🎶 เลือกสไตล์เพลงที่อยากร้องขึ้นโชว์รอบนี้:</div>
         <div class="choices-list">
@@ -1276,7 +1794,6 @@ body {
         </div>
       </div>
 
-      <!-- LIVE RHYTHM TRACK -->
       <div id="rhythm-play-area" class="hidden">
         <p class="minigame-hint">กดปุ่ม <strong>D / F / J / K</strong> บนคีย์บอร์ด หรือคลิก/แตะปุ่มด้านล่างให้ตรงจังหวะเส้นสีเหลือง!</p>
 
@@ -1299,20 +1816,6 @@ body {
     </div>
   </div>
 
-  <!-- ENDING MODAL -->
-  <div id="ending-modal" class="modal hidden">
-    <div class="modal-card pixel-card ending-card">
-      <div id="ending-badge" class="title-badge">🌟 ฉากจบ</div>
-      <h2 id="ending-title" class="ending-title">ซุปเปอร์สตาร์แห่งยุค</h2>
-      <p id="ending-desc" class="ending-desc"></p>
-      <div id="ending-summary" class="ending-summary"></div>
-      <div class="ending-actions">
-        <button id="btn-ending-gallery" class="pixel-btn secondary">🏆 ดูสมุดสะสมฉากจบ</button>
-        <button id="btn-ending-restart" class="pixel-btn primary">🔄 เล่นรอบใหม่</button>
-      </div>
-    </div>
-  </div>
-
   <!-- RENAME MODAL -->
   <div id="rename-modal" class="modal hidden">
     <div class="modal-card pixel-card work-card">
@@ -1330,6 +1833,21 @@ body {
     </div>
   </div>
 
+  <!-- ENDING MODAL -->
+  <div id="ending-modal" class="modal hidden">
+    <div class="modal-card pixel-card ending-card">
+      <div id="ending-badge" class="title-badge">🌟 ฉากจบ</div>
+      <h2 id="ending-title" class="ending-title">ซุปเปอร์สตาร์แห่งยุค</h2>
+      <p id="ending-desc" class="ending-desc"></p>
+      <div id="ending-summary" class="ending-summary"></div>
+      <div class="ending-actions">
+        <button id="btn-ending-load" class="pixel-btn accent">💾 โหลดเซฟเดิม</button>
+        <button id="btn-ending-gallery" class="pixel-btn secondary">🏆 ดูสมุดสะสมฉากจบ</button>
+        <button id="btn-ending-restart" class="pixel-btn primary">🔄 กลับหน้าเมนูหลัก</button>
+      </div>
+    </div>
+  </div>
+
   <!-- GALLERY / ACHIEVEMENTS MODAL -->
   <div id="gallery-modal" class="modal hidden">
     <div class="modal-card pixel-card gallery-card">
@@ -1338,11 +1856,11 @@ body {
         <button id="btn-close-gallery" class="pixel-btn small danger">✕ ปิด</button>
       </div>
       <div class="gallery-section">
-        <h3>🎬 ฉากจบที่ปลดล็อกแล้ว (<span id="unlocked-endings-count">0</span>/<span id="total-endings-count">10</span>)</h3>
+        <h3>🎬 ฉากจบที่ปลดล็อกแล้ว (<span id="unlocked-endings-count">0</span>/<span id="total-endings-count">13</span>)</h3>
         <div id="gallery-endings" class="gallery-grid"></div>
       </div>
       <div class="gallery-section">
-        <h3>🎖️ ความสำเร็จ (Achievements) (<span id="unlocked-ach-count">0</span>/<span id="total-ach-count">10</span>)</h3>
+        <h3>🎖️ ความสำเร็จ (Achievements) (<span id="unlocked-ach-count">0</span>/<span id="total-ach-count">12</span>)</h3>
         <div id="gallery-achievements" class="gallery-grid"></div>
       </div>
     </div>
@@ -1364,6 +1882,8 @@ body {
       this.ctx = null;
       this.sfxMuted = false;
       this.bgmEnabled = true;
+      this.sfxVolume = 0.85;
+      this.bgmVolume = 0.65;
       this.bgmTimer = null;
       this.bgmStep = 0;
       this.noteStep = 0;
@@ -1377,6 +1897,8 @@ body {
           const parsed = JSON.parse(raw);
           if (typeof parsed.sfxMuted === 'boolean') this.sfxMuted = parsed.sfxMuted;
           if (typeof parsed.bgmEnabled === 'boolean') this.bgmEnabled = parsed.bgmEnabled;
+          if (typeof parsed.sfxVolume === 'number') this.sfxVolume = parsed.sfxVolume;
+          if (typeof parsed.bgmVolume === 'number') this.bgmVolume = parsed.bgmVolume;
         }
       } catch (_) {
         // Ignore storage errors
@@ -1390,11 +1912,23 @@ body {
           JSON.stringify({
             sfxMuted: this.sfxMuted,
             bgmEnabled: this.bgmEnabled,
+            sfxVolume: this.sfxVolume,
+            bgmVolume: this.bgmVolume,
           })
         );
       } catch (_) {
         // Ignore storage errors
       }
+    }
+
+    setSfxVolume(val) {
+      this.sfxVolume = Math.max(0, Math.min(1, Number(val)));
+      this._savePrefs();
+    }
+
+    setBgmVolume(val) {
+      this.bgmVolume = Math.max(0, Math.min(1, Number(val)));
+      this._savePrefs();
     }
 
     ensureContext() {
@@ -1409,10 +1943,14 @@ body {
       return this.ctx;
     }
 
-    _playTone(freq, duration, type = 'square', gainVal = 0.08, delay = 0, slideTo = null) {
+    _playTone(freq, duration, type = 'square', gainVal = 0.08, delay = 0, slideTo = null, isBgm = false) {
       if (this.sfxMuted) return;
       const ctx = this.ensureContext();
       if (!ctx) return;
+
+      const volMult = isBgm ? this.bgmVolume : this.sfxVolume;
+      const finalGain = Math.max(0.0001, gainVal * volMult);
+      if (volMult <= 0.001) return;
 
       const now = ctx.currentTime + delay;
       const osc = ctx.createOscillator();
@@ -1425,7 +1963,7 @@ body {
       }
 
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(gainVal, now + 0.01);
+      gain.gain.linearRampToValueAtTime(finalGain, now + 0.01);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
       osc.connect(gain);
@@ -1455,7 +1993,7 @@ body {
       filter.frequency.value = 1400;
 
       const gain = ctx.createGain();
-      gain.gain.value = gainVal;
+      gain.gain.value = gainVal * this.sfxVolume;
 
       src.connect(filter);
       filter.connect(gain);
@@ -1509,6 +2047,34 @@ body {
       this._playNoise(0.45, 0.04, 0.18);
       this._playTone(783.99, 0.08, 'triangle', 0.07, 0.05);
       this._playTone(1046.5, 0.2, 'triangle', 0.08, 0.14);
+    }
+
+    playAccidentSfx() {
+      if (this.sfxMuted) return;
+      this._playNoise(0.28, 0.09, 0);
+      // 8-bit ambulance siren wee-woo
+      this._playTone(780, 0.16, 'square', 0.06, 0.18, 620);
+      this._playTone(620, 0.16, 'square', 0.06, 0.35, 780);
+    }
+
+    playHospitalSfx() {
+      if (this.sfxMuted) return;
+      // Heart monitor beep + healing chime
+      this._playTone(1046.5, 0.06, 'sine', 0.07, 0);
+      this._playTone(523.25, 0.1, 'triangle', 0.07, 0.15);
+      this._playTone(659.25, 0.1, 'triangle', 0.07, 0.25);
+      this._playTone(783.99, 0.18, 'triangle', 0.08, 0.35);
+    }
+
+    playDeathSfx() {
+      if (this.sfxMuted) return;
+      const notes = [
+        [392.0, 0.18, 0],
+        [369.99, 0.18, 0.2],
+        [349.23, 0.18, 0.4],
+        [329.63, 0.45, 0.6],
+      ];
+      notes.forEach(([f, d, t]) => this._playTone(f, d, 'sawtooth', 0.065, t));
     }
 
     playEatSfx(isHealthy = false) {
@@ -1678,8 +2244,8 @@ body {
         const idx = this.bgmStep % melody.length;
         const m = melody[idx];
         const b = bass[idx];
-        if (m > 0) this._playTone(m, 0.16, 'triangle', 0.022, 0);
-        if (b > 0) this._playTone(b, 0.2, 'sine', 0.026, 0);
+        if (m > 0) this._playTone(m, 0.16, 'triangle', 0.022, 0, null, true);
+        if (b > 0) this._playTone(b, 0.2, 'sine', 0.026, 0, null, true);
         this.bgmStep += 1;
       }, 270);
     }
@@ -1694,6 +2260,325 @@ body {
   }
 
   global.RetroAudio = new RetroAudio();
+})(window);
+
+
+// === auth.js ===
+/**
+ * Account Authentication & Per-User Save Manager (LocalStorage + SHA-256 + JSON Export/Import)
+ * Supports login via ID (Username) or Email + Password, plus per-account Auto-Save & 3 Save Slots.
+ */
+(function (global) {
+  'use strict';
+
+  const ACCOUNTS_KEY = 'pixel_life_accounts_v1';
+  const SESSION_KEY = 'pixel_life_session_v1';
+
+  async function hashPassword(password) {
+    const raw = `pxlife_salt_v1:${password}`;
+    if (global.crypto && global.crypto.subtle) {
+      try {
+        const buf = new TextEncoder().encode(raw);
+        const digest = await global.crypto.subtle.digest('SHA-256', buf);
+        return Array.from(new Uint8Array(digest))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+      } catch (_) {
+        // Fallback if subtle crypto fails (e.g. file:// origin)
+      }
+    }
+    let h = 2166136261;
+    for (let i = 0; i < raw.length; i++) {
+      h ^= raw.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return `fnv_${(h >>> 0).toString(16)}`;
+  }
+
+  class AccountManager {
+    constructor() {
+      this.accounts = this._loadAccounts();
+    }
+
+    _loadAccounts() {
+      try {
+        const raw = localStorage.getItem(ACCOUNTS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (_) {
+        // ignore
+      }
+      return [];
+    }
+
+    _saveAccounts() {
+      try {
+        localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(this.accounts));
+      } catch (_) {
+        // ignore
+      }
+    }
+
+    getCurrentUser() {
+      try {
+        const sessionId = localStorage.getItem(SESSION_KEY);
+        if (!sessionId) return null;
+        return this.accounts.find((u) => u.id === sessionId) || null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    _setSession(userId) {
+      try {
+        if (userId) localStorage.setItem(SESSION_KEY, userId);
+        else localStorage.removeItem(SESSION_KEY);
+      } catch (_) {
+        // ignore
+      }
+    }
+
+    async register({ username, email, password }) {
+      const cleanUser = (username || '').trim();
+      const cleanEmail = (email || '').trim().toLowerCase();
+
+      if (cleanUser.length < 2) {
+        throw new Error('กรุณาตั้งชื่อไอดีอย่างน้อย 2 ตัวอักษร');
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        throw new Error('รูปแบบอีเมลไม่ถูกต้อง (เช่น name@example.com)');
+      }
+      if (!password || password.length < 4) {
+        throw new Error('รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร');
+      }
+
+      const dupUser = this.accounts.find((u) => u.username.toLowerCase() === cleanUser.toLowerCase());
+      if (dupUser) {
+        throw new Error('ชื่อไอดีนี้ถูกใช้งานแล้ว กรุณาใช้ชื่ออื่น');
+      }
+      const dupEmail = this.accounts.find((u) => u.email === cleanEmail);
+      if (dupEmail) {
+        throw new Error('อีเมลนี้ถูกลงทะเบียนแล้ว กรุณาเข้าสู่ระบบแทน');
+      }
+
+      const passwordHash = await hashPassword(password);
+      const user = {
+        id: `usr_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        username: cleanUser,
+        email: cleanEmail,
+        passwordHash,
+        isGuest: false,
+        createdAt: new Date().toISOString(),
+      };
+
+      this.accounts.push(user);
+      this._saveAccounts();
+      this._setSession(user.id);
+      return user;
+    }
+
+    async login({ identifier, password }) {
+      const id = (identifier || '').trim().toLowerCase();
+      if (!id || !password) {
+        throw new Error('กรุณากรอกไอดีหรืออีเมล และรหัสผ่าน');
+      }
+
+      const user = this.accounts.find(
+        (u) => !u.isGuest && (u.username.toLowerCase() === id || u.email === id)
+      );
+      if (!user) {
+        throw new Error('ไม่พบไอดีหรืออีเมลนี้ในระบบ (หากเพิ่งเล่นครั้งแรก กรุณาสมัครสมาชิก)');
+      }
+
+      const passwordHash = await hashPassword(password);
+      if (user.passwordHash !== passwordHash) {
+        throw new Error('รหัสผ่านไม่ถูกต้อง');
+      }
+
+      this._setSession(user.id);
+      return user;
+    }
+
+    loginGuest() {
+      let guest = this.accounts.find((u) => u.id === 'usr_guest_default');
+      if (!guest) {
+        guest = {
+          id: 'usr_guest_default',
+          username: 'ผู้เล่นทั่วไป (Guest)',
+          email: 'guest@local',
+          passwordHash: '',
+          isGuest: true,
+          createdAt: new Date().toISOString(),
+        };
+        this.accounts.push(guest);
+        this._saveAccounts();
+      }
+      this._setSession(guest.id);
+      return guest;
+    }
+
+    async changePassword(oldPassword, newPassword) {
+      const user = this.getCurrentUser();
+      if (!user || user.isGuest) {
+        throw new Error('บัญชี Guest ไม่สามารถตั้งรหัสผ่านได้');
+      }
+      const oldHash = await hashPassword(oldPassword);
+      if (user.passwordHash !== oldHash) {
+        throw new Error('รหัสผ่านเดิมไม่ถูกต้อง');
+      }
+      if (!newPassword || newPassword.length < 4) {
+        throw new Error('รหัสผ่านใหม่ต้องมีอย่างน้อย 4 ตัวอักษร');
+      }
+      user.passwordHash = await hashPassword(newPassword);
+      this._saveAccounts();
+    }
+
+    logout() {
+      this._setSession(null);
+    }
+
+    // Per-user storage helpers
+    _key(userId, part) {
+      return `pixel_life_u_${userId}_${part}_v1`;
+    }
+
+    loadAutoSave(userId) {
+      try {
+        const raw = localStorage.getItem(this._key(userId, 'autosave'));
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    saveAutoSave(userId, state) {
+      try {
+        const payload = Object.assign({}, state, { savedAt: new Date().toISOString() });
+        localStorage.setItem(this._key(userId, 'autosave'), JSON.stringify(payload));
+      } catch (_) {
+        // ignore
+      }
+    }
+
+    clearAutoSave(userId) {
+      try {
+        localStorage.removeItem(this._key(userId, 'autosave'));
+      } catch (_) {
+        // ignore
+      }
+    }
+
+    loadSlots(userId) {
+      try {
+        const raw = localStorage.getItem(this._key(userId, 'slots'));
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(parsed) && parsed.length === 3) return parsed;
+      } catch (_) {
+        // ignore
+      }
+      return [null, null, null];
+    }
+
+    saveToSlot(userId, slotIndex, state) {
+      const slots = this.loadSlots(userId);
+      slots[slotIndex] = Object.assign({}, JSON.parse(JSON.stringify(state)), {
+        savedAt: new Date().toISOString(),
+      });
+      try {
+        localStorage.setItem(this._key(userId, 'slots'), JSON.stringify(slots));
+      } catch (_) {
+        // ignore
+      }
+      return slots;
+    }
+
+    deleteSlot(userId, slotIndex) {
+      const slots = this.loadSlots(userId);
+      slots[slotIndex] = null;
+      try {
+        localStorage.setItem(this._key(userId, 'slots'), JSON.stringify(slots));
+      } catch (_) {
+        // ignore
+      }
+      return slots;
+    }
+
+    loadMeta(userId) {
+      try {
+        const raw = localStorage.getItem(this._key(userId, 'meta'));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            endings: Array.isArray(parsed.endings) ? parsed.endings : [],
+            achievements: Array.isArray(parsed.achievements) ? parsed.achievements : [],
+          };
+        }
+      } catch (_) {
+        // ignore
+      }
+      return { endings: [], achievements: [] };
+    }
+
+    saveMeta(userId, meta) {
+      try {
+        localStorage.setItem(this._key(userId, 'meta'), JSON.stringify(meta));
+      } catch (_) {
+        // ignore
+      }
+    }
+
+    loadSettings(userId) {
+      try {
+        const raw = localStorage.getItem(this._key(userId, 'settings'));
+        if (raw) return JSON.parse(raw);
+      } catch (_) {
+        // ignore
+      }
+      return { autoSave: true, defaultAutoSing: false };
+    }
+
+    saveSettings(userId, settings) {
+      try {
+        localStorage.setItem(this._key(userId, 'settings'), JSON.stringify(settings));
+      } catch (_) {
+        // ignore
+      }
+    }
+
+    exportUserData(userId) {
+      const user = this.accounts.find((u) => u.id === userId);
+      return JSON.stringify(
+        {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          user: user ? { username: user.username, email: user.email } : null,
+          autosave: this.loadAutoSave(userId),
+          slots: this.loadSlots(userId),
+          meta: this.loadMeta(userId),
+          settings: this.loadSettings(userId),
+        },
+        null,
+        2
+      );
+    }
+
+    importUserData(userId, jsonText) {
+      const data = JSON.parse(jsonText);
+      if (!data || typeof data !== 'object') {
+        throw new Error('ไฟล์เซฟไม่ถูกต้อง');
+      }
+      if (data.autosave) this.saveAutoSave(userId, data.autosave);
+      if (Array.isArray(data.slots) && data.slots.length === 3) {
+        localStorage.setItem(this._key(userId, 'slots'), JSON.stringify(data.slots));
+      }
+      if (data.meta) this.saveMeta(userId, data.meta);
+      if (data.settings) this.saveSettings(userId, data.settings);
+    }
+  }
+
+  global.AccountManager = new AccountManager();
 })(window);
 
 
@@ -1980,6 +2865,44 @@ body {
     '............',
   ];
 
+  const CHAR_HOSPITAL = [
+    '............',
+    '............',
+    '............',
+    '............',
+    '............',
+    '............',
+    '............',
+    '............',
+    '..HHHH......',
+    '.HHWWWWBBBB.',
+    '.HSSSSsBBBB.',
+    '..SSSSBBBBP.',
+    '............',
+    '............',
+    '............',
+    '............',
+  ];
+
+  const CHAR_GHOST = [
+    '....WWWW....',
+    '..WWWWWWWW..',
+    '.WWWWWWWWWW.',
+    '.WWGGWWGGWW.',
+    '.WWWWWWWWWW.',
+    '.WWWW00WWWW.',
+    '.WWWWWWWWWW.',
+    '.WWWWWWWWWW.',
+    '.WWWWWWWWWW.',
+    '.WW.WWWW.WW.',
+    '..W..WW..W..',
+    '............',
+    '............',
+    '............',
+    '............',
+    '............',
+  ];
+
   function px(ctx, x, y, w, h, color) {
     ctx.fillStyle = color;
     ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
@@ -2211,6 +3134,12 @@ body {
         case 'dining':
           this._drawDining(ctx);
           break;
+        case 'hospital':
+          this._drawHospital(ctx);
+          break;
+        case 'graveyard':
+          this._drawGraveyard(ctx);
+          break;
         case 'bedroom':
         default:
           this._drawBedroom(ctx);
@@ -2347,6 +3276,53 @@ body {
       px(ctx, 162, 72, 18, 6, '#f8fafc');
       px(ctx, 164, 69, 14, 4, '#22c55e');
       px(ctx, 168, 68, 4, 3, '#ef4444');
+    }
+
+    _drawHospital(ctx) {
+      // Clean Medical Room Wall & Floor
+      px(ctx, 0, 0, WIDTH, 90, '#f1f5f9');
+      px(ctx, 0, 86, WIDTH, 4, '#93c5fd');
+      px(ctx, 0, 90, WIDTH, 45, '#e2e8f0');
+
+      // Red Cross Hospital Emblem
+      px(ctx, 28, 18, 22, 22, '#ffffff');
+      px(ctx, 36, 21, 6, 16, '#ef4444');
+      px(ctx, 31, 26, 16, 6, '#ef4444');
+
+      // Heartbeat ECG Monitor
+      px(ctx, 154, 22, 46, 30, '#1e293b');
+      px(ctx, 157, 25, 40, 24, '#090d16');
+      const pulseX = 160 + (this.tick % 32);
+      px(ctx, 159, 38, 36, 1, '#14532d');
+      px(ctx, pulseX, 31, 2, 10, '#4ade80');
+      px(ctx, pulseX + 2, 36, 2, 6, '#4ade80');
+
+      // IV Drip Stand
+      px(ctx, 134, 26, 2, 64, '#94a3b8');
+      px(ctx, 128, 26, 14, 2, '#94a3b8');
+      px(ctx, 128, 29, 6, 12, '#bae6fd');
+
+      // Hospital Bed
+      px(ctx, 56, 70, 68, 24, '#cbd5e1');
+      px(ctx, 58, 62, 18, 10, '#ffffff');
+      px(ctx, 74, 65, 48, 15, '#38bdf8');
+      px(ctx, 54, 60, 4, 34, '#64748b');
+      px(ctx, 122, 64, 4, 30, '#64748b');
+    }
+
+    _drawGraveyard(ctx) {
+      drawSky(ctx, 0, 0, WIDTH, 92, 'night', this.tick);
+      px(ctx, 0, 92, WIDTH, 43, '#1e293b');
+      // Pixel Tombstone
+      px(ctx, 102, 54, 36, 42, '#64748b');
+      px(ctx, 106, 48, 28, 8, '#64748b');
+      px(ctx, 108, 60, 24, 3, '#334155');
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 9px monospace';
+      ctx.fillText('R.I.P', 107, 74);
+      // Little wilted flower
+      px(ctx, 94, 88, 2, 8, '#22c55e');
+      px(ctx, 93, 86, 4, 3, '#f43f5e');
     }
 
     _drawBedroom(ctx) {
@@ -2722,6 +3698,8 @@ body {
       const app = APPEARANCES[this.appearanceKey] || APPEARANCES.rose;
       const isSinging = this.pose === 'singing' || this.pose === 'practicing' || this.pose === 'celebrate';
       const isSleeping = this.pose === 'resting' && this.scene === 'bedroom';
+      const isHospital = this.scene === 'hospital' || this.pose === 'hospital';
+      const isDead = this.scene === 'graveyard' || this.pose === 'dead';
       const isWorkout = this.scene === 'park' || this.scene === 'gym' || this.pose === 'exercise' || this.pose === 'boxing' || this.pose === 'yoga';
 
       let shirt = app.shirt;
@@ -2787,6 +3765,17 @@ body {
 
       if (this.tick % 32 === 0) {
         palette.E = app.skinShade;
+      }
+
+      if (isDead) {
+        const floatY = 30 + Math.floor(Math.sin(this.tick * 0.2) * 3);
+        drawSprite(ctx, CHAR_GHOST, { W: '#e2e8f0', G: '#0f172a', '0': '#64748b' }, 108, floatY, 2, false);
+        return;
+      }
+
+      if (isHospital) {
+        drawSprite(ctx, CHAR_HOSPITAL, palette, 66, 48, 2, false);
+        return;
       }
 
       if (isSleeping) {
@@ -2918,6 +3907,7 @@ body {
     { key: 'job', label: '💼 อาชีพทำเงิน' },
     { key: 'music', label: '🎤 สายร้องเพลง' },
     { key: 'fitness', label: '💪 ออกกำลังกาย' },
+    { key: 'hospital', label: '🏥 โรงพยาบาล' },
     { key: 'life', label: '🏠 ฝึก & พักผ่อน' },
   ];
 
@@ -2941,6 +3931,49 @@ body {
     const count = (state.jobCounts && state.jobCounts[jobId]) || 0;
     return 1 + Math.min(0.35, count * 0.05);
   }
+
+  const RESTAURANTS = [
+    {
+      id: 'dining',
+      name: 'มุมอาหารคลีน & ตู้กดน้ำ',
+      icon: '🥗',
+      scene: 'dining',
+      desc: 'น้ำเปล่าฟรี ผลไม้สด และสลัดอกไก่คลีนช่วยลดน้ำหนัก',
+      items: ['water_free', 'water_mineral', 'fruit_yogurt', 'salad_clean'],
+    },
+    {
+      id: 'streetfood',
+      name: 'ร้านอาหารตามสั่งริมทาง',
+      icon: '🍳',
+      scene: 'streetfood',
+      desc: 'ข้าวผัดกะเพราร้อนๆ อิ่มคุ้มราคาและน้ำดื่มเย็น',
+      items: ['rice_kaprao', 'water_mineral'],
+    },
+    {
+      id: 'cafe',
+      name: 'ร้านคาเฟ่ & ชานม',
+      icon: '🧋',
+      scene: 'cafe',
+      desc: 'ชานมไข่มุกหวานมันและน้ำแร่เย็น',
+      items: ['boba_tea', 'water_mineral'],
+    },
+    {
+      id: 'fastfood',
+      name: 'ร้านเบอร์เกอร์ฟาสต์ฟู้ด',
+      icon: '🍔',
+      scene: 'fastfood',
+      desc: 'เบอร์เกอร์ชีส เฟรนช์ฟรายส์ และเครื่องดื่มหวาน',
+      items: ['burger_set', 'boba_tea', 'water_mineral'],
+    },
+    {
+      id: 'mookata',
+      name: 'ร้านหมูกระทะบุฟเฟต์',
+      icon: '🥓',
+      scene: 'mookata',
+      desc: 'หมูกระทะจัดเต็ม อิ่มฟินสุดๆ แต่น้ำหนักขึ้นไวมาก!',
+      items: ['mookata', 'water_mineral'],
+    },
+  ];
 
   const FOOD_ITEMS = [
     {
@@ -3056,7 +4089,7 @@ body {
       hasWorkMinigame: true,
       roleTitle: 'คนโบกรถข้างถนน',
       title: 'เป็นคนโบกรถข้างถนน',
-      subtitle: 'เป่านกหวีด โบกกระบองไฟ ดูแลรถจอดหน้าร้านและตลาด',
+      subtitle: 'เป่านกหวีด โบกกระบองไฟ (ระวังอุบัติเหตุรถเฉี่ยว!)',
       costText: 'พลัง -18 • อาหาร -14 • น้ำ -18',
       rewardText: 'เงิน +320~460฿ • น้ำหนัก -0.3 กก.',
       icon: '🚗',
@@ -3068,6 +4101,18 @@ body {
         const tip = Math.random() < 0.45 ? 110 : 30;
         const pay = Math.round((310 + tip) * mult);
         const fameGain = Math.random() < 0.35 ? 2 : 1;
+        const accident = Math.random() < 0.1;
+        if (accident) {
+          return {
+            scene: 'parking',
+            pose: 'traffic',
+            roleTitle: 'คนโบกรถข้างถนน',
+            isAccident: true,
+            burst: 'sweat',
+            delta: { energy: -20, food: -14, water: -18, hp: -22, happiness: -6, money: pay + 150, weight: -0.3 },
+            message: `⚠️ เกิดอุบัติเหตุรถถอยเฉี่ยวขาขณะโบกรถ! (สุขภาพ -22 HP) เจ้าของรถช่วยจ่ายค่ารักษาให้ +150 บาท (รวมรับ +${pay + 150}฿)`,
+          };
+        }
         return {
           scene: 'parking',
           pose: 'traffic',
@@ -3076,8 +4121,8 @@ body {
           delta: { energy: -18, food: -14, water: -18, happiness: -2, money: pay, fame: fameGain, weight: -0.3 },
           message:
             tip > 50
-              ? `คุณเป่านกหวีดโบกรถเข้าซองกลางแดดอย่างคล่องแคล่ว เจ้าของรถหรูให้ทิปเพิ่ม! รับ +${pay} บาท (เดินเยอะน้ำหนักลด -0.3 กก.)`
-              : `คุณสวมเสื้อกั๊กสะท้อนแสงโบกรถริมถนนตลอดกะ รับเงิน +${pay} บาท (เสียเหงื่อและน้ำหนัก -0.3 กก.)`,
+              ? `คุณเป่านกหวีดโบกรถเข้าซองกลางแดดอย่างคล่องแคล่ว เจ้าของรถหรูให้ทิปเพิ่ม! รับ +${pay} บาท`
+              : `คุณสวมเสื้อกั๊กสะท้อนแสงโบกรถริมถนนตลอดกะ รับเงิน +${pay} บาท`,
         };
       },
     },
@@ -3117,7 +4162,7 @@ body {
       hasWorkMinigame: true,
       roleTitle: 'ไรเดอร์ส่งอาหาร',
       title: 'วิ่งไรเดอร์ส่งอาหาร',
-      subtitle: 'ขี่มอเตอร์ไซค์ฝ่าเมืองส่งออเดอร์ด่วนถึงมือลูกค้า',
+      subtitle: 'ขี่มอเตอร์ไซค์ฝ่าเมืองส่งออเดอร์ (ชนกรวยเสีย HP ได้!)',
       costText: 'พลัง -24 • อาหาร -16 • น้ำ -20',
       rewardText: 'เงิน +480~640฿ • น้ำหนัก -0.3 กก.',
       icon: '🛵',
@@ -3128,6 +4173,18 @@ body {
         const mult = masteryBonus(state, 'job_rider');
         const rushBonus = Math.random() < 0.4 ? 140 : 40;
         const pay = Math.round((470 + rushBonus) * mult);
+        const accident = Math.random() < 0.14;
+        if (accident) {
+          return {
+            scene: 'delivery',
+            pose: 'rider',
+            roleTitle: 'ไรเดอร์ส่งอาหาร',
+            isAccident: true,
+            burst: 'sweat',
+            delta: { energy: -24, food: -16, water: -20, hp: -26, happiness: -6, money: pay, weight: -0.3 },
+            message: `🚨 อุบัติเหตุรถลื่นน้ำบนถนนขณะส่งอาหาร! บาดเจ็บถลอก (-26 HP) แต่ยังส่งของทันรับ +${pay} บาท (ควรแวะโรงพยาบาล!)`,
+          };
+        }
         return {
           scene: 'delivery',
           pose: 'rider',
@@ -3397,6 +4454,102 @@ body {
       minigameTitle: 'ศิลปินเวทีใหญ่: Festival Concert!',
       minigameVenue: 'stage',
     },
+    // HOSPITAL CATEGORY
+    {
+      id: 'hosp_free',
+      category: 'hospital',
+      roleTitle: 'ผู้ป่วยคลินิกชุมชน',
+      title: 'ไปโรงพยาบาล (ใช้สิทธิ์บัตรทองฟรี)',
+      subtitle: 'ตรวจรักษาพื้นฐานและรับยาฟรีสำหรับคนงบน้อย',
+      costText: 'ฟรี (0฿) • พลัง -5',
+      rewardText: '❤️ สุขภาพ +24 HP',
+      icon: '🏥',
+      scene: 'hospital',
+      pose: 'hospital',
+      minEnergy: 0,
+      run() {
+        return {
+          scene: 'hospital',
+          pose: 'hospital',
+          roleTitle: 'พักฟื้นที่โรงพยาบาล',
+          burst: 'heart',
+          delta: { hp: 24, energy: -5, happiness: 4 },
+          message: `คุณมาตรวจที่โรงพยาบาลด้วยสิทธิ์รักษาฟรี คุณหมอทำแผลและจ่ายยาให้ อาการดีขึ้น (+24 HP)!`,
+        };
+      },
+    },
+    {
+      id: 'hosp_opd',
+      category: 'hospital',
+      roleTitle: 'ผู้ป่วยนอก (OPD)',
+      title: 'ตรวจรักษา & ทำแผลที่โรงพยาบาล',
+      subtitle: 'หมอเฉพาะทางตรวจละเอียดและฉีดยาแก้ปวด/อักเสบ',
+      costText: 'เงิน -200฿',
+      rewardText: '❤️ สุขภาพ +42 HP • พลัง +10',
+      icon: '🩺',
+      scene: 'hospital',
+      pose: 'hospital',
+      minEnergy: 0,
+      minMoney: 200,
+      run() {
+        return {
+          scene: 'hospital',
+          pose: 'hospital',
+          roleTitle: 'พักฟื้นที่โรงพยาบาล',
+          burst: 'heart',
+          delta: { money: -200, hp: 42, energy: 10, happiness: 6 },
+          message: `คุณหมอทำแผลและให้ยาบำรุงครบชุด! อาการบาดเจ็บหายไวทันตา (+42 HP, +10 พลังงาน)`,
+        };
+      },
+    },
+    {
+      id: 'hosp_iv',
+      category: 'hospital',
+      roleTitle: 'รับน้ำเกลือที่โรงพยาบาล',
+      title: 'ฉีดวิตามิน & ให้น้ำเกลือ (แก้ขาดสารอาหาร)',
+      subtitle: 'กู้ชีพภาวะอดอาหาร ขาดน้ำ และอ่อนเพลียรุนแรง!',
+      costText: 'เงิน -380฿',
+      rewardText: '❤️ +65 HP • 🍚 +35 • 💧 +45 • ⚡ +20',
+      icon: '💉',
+      scene: 'hospital',
+      pose: 'hospital',
+      minEnergy: 0,
+      minMoney: 380,
+      run() {
+        return {
+          scene: 'hospital',
+          pose: 'hospital',
+          roleTitle: 'ให้น้ำเกลือที่โรงพยาบาล',
+          burst: 'water',
+          delta: { money: -380, hp: 65, food: 35, water: 45, energy: 20, happiness: 8 },
+          message: `นอนให้น้ำเกลือและวิตามินรวมที่โรงพยาบาล ร่างกายที่ขาดสารอาหารกลับมาสดชื่นทันที (+65 HP, อาหาร +35, น้ำ +45)!`,
+        };
+      },
+    },
+    {
+      id: 'hosp_vip',
+      category: 'hospital',
+      roleTitle: 'พักฟื้นห้องพิเศษ',
+      title: 'แอดมิทนอนห้องพิเศษโรงพยาบาล',
+      subtitle: 'ดูแลใกล้ชิด ฟื้นฟูสุขภาพเต็ม 100% พร้อมอาหารสุขภาพ',
+      costText: 'เงิน -750฿',
+      rewardText: '❤️ +100 HP (เต็ม!) • ⚡ +50 • 🍚 +40',
+      icon: '🛏️',
+      scene: 'hospital',
+      pose: 'hospital',
+      minEnergy: 0,
+      minMoney: 750,
+      run() {
+        return {
+          scene: 'hospital',
+          pose: 'hospital',
+          roleTitle: 'พักฟื้นห้องพิเศษ',
+          burst: 'star',
+          delta: { money: -750, hp: 100, energy: 50, food: 40, water: 40, happiness: 14 },
+          message: `คุณพักฟื้นในห้องพิเศษอย่างดีเยี่ยม ตรวจเช็กครบทุกส่วนจนร่างกายฟิตเต็ม 100% แล้ว!`,
+        };
+      },
+    },
     // PRACTICE & REST
     {
       id: 'practice_home',
@@ -3512,6 +4665,74 @@ body {
   ];
 
   const EVENTS = [
+    {
+      id: 'accident_traffic',
+      title: '🚨 อุบัติเหตุรถมอเตอร์ไซค์เฉี่ยวกลางถนน!',
+      scene: 'delivery',
+      pose: 'rider',
+      isAccident: true,
+      text: 'ระหว่างเดินข้ามถนนกลับที่พัก มีรถซิ่งฝ่าไฟแดงพุ่งเข้ามาอย่างกระชั้นชิด!',
+      choices: [
+        {
+          label: 'กระโดดหลบตัวปลิวไปอีกฝั่ง (บาดเจ็บเล็กน้อย)',
+          hint: 'เจ็บตัวเล็กน้อย -16 HP แต่รอดหวุดหวิด',
+          resolve() {
+            return {
+              delta: { hp: -16, energy: -10, happiness: -6 },
+              burst: 'sweat',
+              pose: 'idle',
+              result: 'คุณกระโดดหลบได้ทันแต่ข้อเท้าพลิกเล็กน้อย (-16 HP) รีบหาจังหวะพักหรือตรวจที่โรงพยาบาลนะ!',
+            };
+          },
+        },
+        {
+          label: 'ล้มกระแทกพื้นและคู่กรณีลงมาขอโทษจ่ายค่าทำแผล',
+          hint: 'เจ็บหนัก (-30 HP) แต่ได้เงินค่ารักษา +300฿',
+          resolve() {
+            return {
+              delta: { hp: -30, money: 300, happiness: -10 },
+              burst: 'sweat',
+              pose: 'idle',
+              result: 'หัวเข่าถลอกและช้ำหนัก (-30 HP) คู่กรณีมอบเงิน +300฿ ให้รีบไปโรงพยาบาลทำแผลด่วน!',
+            };
+          },
+        },
+      ],
+    },
+    {
+      id: 'accident_slip',
+      title: '💥 ลื่นล้มตกบันไดหน้าอาคาร!',
+      scene: 'office',
+      pose: 'idle',
+      isAccident: true,
+      text: 'พื้นเพิ่งถูเสร็จหมาดๆ ทำให้คุณเสียหลักลื่นล้มกระแทกขั้นบันไดอย่างจัง!',
+      choices: [
+        {
+          label: 'นั่งแท็กซี่ไปตรวจและทำแผลที่โรงพยาบาลทันที',
+          hint: 'เสียเงิน 180฿ แต่ปลอดภัย (HP -6)',
+          resolve() {
+            return {
+              delta: { money: -180, hp: -6, happiness: -3 },
+              burst: 'heart',
+              pose: 'hospital',
+              result: 'คุณรีบไปโรงพยาบาลทันที คุณหมอช่วยประคบเย็นและพันผ้าไว้ ทำให้อาการไม่ลุกลาม!',
+            };
+          },
+        },
+        {
+          label: 'กัดฟันฝืนลุกเดินกลับไปก่อนเพื่อประหยัดเงิน',
+          hint: 'ไม่เสียเงิน แต่เจ็บหนักขึ้น (-26 HP)',
+          resolve() {
+            return {
+              delta: { hp: -26, energy: -12, happiness: -8 },
+              burst: 'sweat',
+              pose: 'idle',
+              result: 'แผลบวมขึ้นเรื่อยๆ เพราะไม่ได้รับการรักษา (-26 HP)!',
+            };
+          },
+        },
+      ],
+    },
     {
       id: 'street_food_tempt',
       title: 'เดินผ่านตลาดนัดของกินหอมฟุ้ง!',
@@ -3791,6 +5012,8 @@ body {
     { id: 'chubby_warn', title: 'สายกินตัวจริง!', desc: 'กินจนน้ำหนักทะลุ 67 กก. (เริ่มท้วม/อ้วน)' },
     { id: 'fit_again', title: 'หุ่นฟิตกลับมาเป๊ะ!', desc: 'ลดน้ำหนักจาก 67+ กก. กลับมาสมส่วนได้สำเร็จ' },
     { id: 'workout_3', title: 'สายรักสุขภาพ', desc: 'ออกกำลังกายครบ 3 ครั้งขึ้นไป' },
+    { id: 'hospital_visit', title: 'ผู้รอดชีวิตจากห้องฉุกเฉิน', desc: 'เข้ารักษาที่โรงพยาบาลตอน HP ≤ 55' },
+    { id: 'death_lesson', title: 'บทเรียนชีวิต', desc: 'เคยพบฉากจบการเสียชีวิต (อดอาหาร/อุบัติเหตุ)' },
     { id: 'rich_2500', title: 'กระเป๋าตุง', desc: 'มีเงินเก็บถึง 2,500 บาท' },
     { id: 'skill_50', title: 'นักร้องเสียงทอง', desc: 'พัฒนาทักษะร้องเพลงถึง 50' },
     { id: 'shop_all', title: 'จัดเต็มสายโปร', desc: 'ซื้ออุปกรณ์ถาวรครบทั้ง 3 ชิ้น' },
@@ -3869,6 +5092,30 @@ body {
       pose: 'resting',
       desc: 'คุณโหมงานหนักและลุยไม่หยุดโดยลืมดูแลการกิน น้ำดื่ม และการพักผ่อน วันนี้คงถึงเวลาพักหายใจลึกๆ เติมพลังแล้วค่อยกลับมาเริ่มต้นใหม่นะ!',
     },
+    death_starve: {
+      id: 'death_starve',
+      badge: '💀 ฉากจบความตาย (ขาดอาหาร/น้ำ)',
+      title: 'เสียชีวิตจากการอดอาหารและขาดน้ำ',
+      scene: 'graveyard',
+      pose: 'dead',
+      desc: 'คุณปล่อยให้หลอดอาหารหรือน้ำดื่มหมดลงจนร่างกายล้มเหลวและไม่ได้ไปรักษาที่โรงพยาบาลทันเวลา... ชีวิตจริงต้องกินข้าวและดื่มน้ำให้ตรงเวลาเสมอนะ!',
+    },
+    death_malnutrition: {
+      id: 'death_malnutrition',
+      badge: '💀 ฉากจบความตาย (ขาดสารอาหาร)',
+      title: 'เสียชีวิตจากภาวะขาดสารอาหารรุนแรง',
+      scene: 'graveyard',
+      pose: 'dead',
+      desc: 'น้ำหนักตัวลดต่ำกว่า 46 กก. ต่อเนื่องโดยไม่ยอมกินอาหารหรือเข้ารับน้ำเกลือที่โรงพยาบาล จนร่างกายทรุดหนักและหัวใจหยุดเต้น...',
+    },
+    death_accident: {
+      id: 'death_accident',
+      badge: '💀 ฉากจบความตาย (อุบัติเหตุ)',
+      title: 'เสียชีวิตจากอุบัติเหตุและอาการบาดเจ็บ',
+      scene: 'graveyard',
+      pose: 'dead',
+      desc: 'บาดแผลจากอุบัติเหตุและความเหนื่อยล้าสะสมไม่ได้รับการรักษาที่โรงพยาบาล ทำให้ค่าสุขภาพลดลงจนเหลือ 0... คราวหน้ารีบแวะโรงพยาบาลเมื่อ HP ต่ำนะ!',
+    },
     dreamer: {
       id: 'dreamer',
       badge: '🌱 ฉากจบเริ่มต้น',
@@ -3879,8 +5126,11 @@ body {
     },
   };
 
-  function evaluateEnding(state, forcedBurnout = false) {
-    if (forcedBurnout) return ENDINGS.burnout;
+  function evaluateEnding(state, forcedEndingId = false) {
+    if (forcedEndingId === true) return ENDINGS.burnout;
+    if (typeof forcedEndingId === 'string' && ENDINGS[forcedEndingId]) {
+      return ENDINGS[forcedEndingId];
+    }
     const { singing, fame, happiness, money, weight } = state.stats;
     const jobs = state.jobCounts || {};
     const distinctJobs = Object.keys(jobs).filter((k) => jobs[k] > 0).length;
@@ -3904,6 +5154,7 @@ body {
     MAX_DAYS,
     TIME_SLOTS,
     CATEGORIES,
+    RESTAURANTS,
     FOOD_ITEMS,
     ACTIVITIES,
     SHOP_ITEMS,
@@ -4261,6 +5512,7 @@ body {
       this.bonusHappy = 0;
       this.extraFatBurn = 0;
       this.extraEnergyCost = 0;
+      this.extraHpLoss = 0;
 
       // Specific mode state
       this.currentTargetWord = '';
@@ -4290,6 +5542,7 @@ body {
       this.bonusHappy = 0;
       this.extraFatBurn = 0;
       this.extraEnergyCost = 0;
+      this.extraHpLoss = 0;
       this.pendingChoice = null;
 
       this.els.title.textContent = `${activity.icon} ${activity.title}`;
@@ -4349,6 +5602,7 @@ body {
         bonusHappy: this.bonusHappy,
         extraFatBurn: this.extraFatBurn,
         extraEnergyCost: this.extraEnergyCost,
+        extraHpLoss: this.extraHpLoss,
       });
     }
 
@@ -4606,7 +5860,8 @@ body {
               global.RetroAudio.coin();
             } else {
               this.extraEnergyCost += 2;
-              global.RetroAudio.statDown();
+              this.extraHpLoss += 6;
+              global.RetroAudio.playAccidentSfx();
             }
           }
           if (obj.y > 230) this.riderObjects.splice(i, 1);
@@ -5021,13 +6276,11 @@ body {
 
 // === game.js ===
 /**
- * Main Game Controller: Multi-Career, Interactive Shift Minigames, Dining Places, Weight & Save/Load
+ * Main Game Controller: Auth Flow, Post-Login Hub, 3-Slot Save/Load, Settings,
+ * Multi-Career, Interactive Shift Minigames, Dining Places & Weight System.
  */
 (function (global) {
   'use strict';
-
-  const SAVE_KEY = 'pixel_life_singer_save_v1';
-  const META_KEY = 'pixel_life_singer_meta_v1';
 
   const SCENE_NAMES = {
     bedroom: '📍 ห้องนอนความฝัน',
@@ -5045,6 +6298,8 @@ body {
     fastfood: '📍 ร้านเบอร์เกอร์ฟาสต์ฟู้ด',
     streetfood: '📍 ร้านอาหารตามสั่งริมทาง',
     dining: '📍 โต๊ะอาหารคลีน & ตู้กดน้ำ',
+    hospital: '📍 โรงพยาบาลประจำเมือง',
+    graveyard: '💀 สุสานนิรันดร์',
   };
 
   function clamp(val, min, max) {
@@ -5055,43 +6310,115 @@ body {
     return Math.round(num * 10) / 10;
   }
 
+  function formatDateTime(iso) {
+    if (!iso) return '';
+    try {
+      return new Date(iso).toLocaleString('th-TH', {
+        dateStyle: 'short',
+        timeStyle: 'short',
+      });
+    } catch (_) {
+      return iso;
+    }
+  }
+
   class PixelLifeGame {
     constructor() {
+      this.currentUser = null;
       this.state = null;
-      this.meta = this._loadMeta();
+      this.meta = { endings: [], achievements: [] };
+      this.userSettings = { autoSave: true, defaultAutoSing: false };
       this.selectedLook = 'rose';
       this.pendingMinigameActivity = null;
       this.activeEvent = null;
       this.currentTab = 'activities';
       this.activeCategory = 'all';
+      this.activeRestaurant = 'dining';
 
       this._cacheDom();
       this._initEngines();
       this._bindEvents();
-      this._renderTitleScreen();
+      this._boot();
     }
 
     _cacheDom() {
-      this.titleScreen = document.getElementById('title-screen');
+      // Screens
+      this.authScreen = document.getElementById('auth-screen');
+      this.hubScreen = document.getElementById('hub-screen');
       this.gameScreen = document.getElementById('game-screen');
 
+      // Auth elements
+      this.authTabLogin = document.getElementById('auth-tab-login');
+      this.authTabRegister = document.getElementById('auth-tab-register');
+      this.authError = document.getElementById('auth-error');
+      this.loginForm = document.getElementById('login-form');
+      this.loginIdentifier = document.getElementById('login-identifier');
+      this.loginPassword = document.getElementById('login-password');
+      this.btnToggleLoginPw = document.getElementById('btn-toggle-login-pw');
+      this.registerForm = document.getElementById('register-form');
+      this.regUsername = document.getElementById('reg-username');
+      this.regEmail = document.getElementById('reg-email');
+      this.regPassword = document.getElementById('reg-password');
+      this.regConfirm = document.getElementById('reg-confirm');
+      this.btnGuestLogin = document.getElementById('btn-guest-login');
+
+      // Hub elements
+      this.hubUsername = document.getElementById('hub-username');
+      this.hubEmail = document.getElementById('hub-email');
+      this.btnLogout = document.getElementById('btn-logout');
+      this.btnHubContinue = document.getElementById('btn-hub-continue');
+      this.hubContinueMeta = document.getElementById('hub-continue-meta');
+      this.btnHubNewGame = document.getElementById('btn-hub-newgame');
+      this.btnHubLoad = document.getElementById('btn-hub-load');
+      this.btnHubSettings = document.getElementById('btn-hub-settings');
+      this.btnHubGallery = document.getElementById('btn-hub-gallery');
+
+      // New Game modal
+      this.newgameModal = document.getElementById('newgame-modal');
+      this.btnCloseNewGame = document.getElementById('btn-close-newgame');
       this.nameInput = document.getElementById('player-name-input');
       this.appearancePicker = document.getElementById('appearance-picker');
-      this.btnNewGame = document.getElementById('btn-new-game');
-      this.btnContinue = document.getElementById('btn-continue-game');
-      this.btnOpenGallery = document.getElementById('btn-open-gallery');
+      this.btnConfirmNewGame = document.getElementById('btn-confirm-newgame');
 
+      // Saves modal
+      this.savesModal = document.getElementById('saves-modal');
+      this.btnCloseSaves = document.getElementById('btn-close-saves');
+      this.savesList = document.getElementById('saves-list');
+      this.btnExportSave = document.getElementById('btn-export-save');
+      this.inputImportSave = document.getElementById('input-import-save');
+
+      // Settings modal
+      this.settingsModal = document.getElementById('settings-modal');
+      this.btnCloseSettings = document.getElementById('btn-close-settings');
+      this.setToggleSfx = document.getElementById('set-toggle-sfx');
+      this.setSfxVol = document.getElementById('set-sfx-vol');
+      this.setSfxVolVal = document.getElementById('set-sfx-vol-val');
+      this.setToggleBgm = document.getElementById('set-toggle-bgm');
+      this.setBgmVol = document.getElementById('set-bgm-vol');
+      this.setBgmVolVal = document.getElementById('set-bgm-vol-val');
+      this.setToggleAutosave = document.getElementById('set-toggle-autosave');
+      this.setToggleAutosing = document.getElementById('set-toggle-autosing');
+      this.setPasswordBox = document.getElementById('set-password-box');
+      this.setPwMsg = document.getElementById('set-pw-msg');
+      this.setOldPw = document.getElementById('set-old-pw');
+      this.setNewPw = document.getElementById('set-new-pw');
+      this.btnChangePw = document.getElementById('btn-change-pw');
+
+      // Game HUD
       this.hudName = document.getElementById('hud-player-name');
       this.btnRenamePlayer = document.getElementById('btn-rename-player');
       this.hudDayTime = document.getElementById('hud-day-time');
       this.hudRole = document.getElementById('hud-current-role');
       this.hudGearBadges = document.getElementById('hud-gear-badges');
 
-      this.btnSfx = document.getElementById('btn-toggle-sfx');
-      this.btnBgm = document.getElementById('btn-toggle-bgm');
+      this.btnGameSaves = document.getElementById('btn-game-saves');
+      this.btnGameSettings = document.getElementById('btn-game-settings');
       this.btnGameGallery = document.getElementById('btn-game-gallery');
-      this.btnBackTitle = document.getElementById('btn-back-title');
+      this.btnBackHub = document.getElementById('btn-back-hub');
 
+      this.valHp = document.getElementById('val-hp');
+      this.barHp = document.getElementById('bar-hp');
+      this.btnQuickHospital = document.getElementById('btn-quick-hospital');
       this.valEnergy = document.getElementById('val-energy');
       this.valFood = document.getElementById('val-food');
       this.valWater = document.getElementById('val-water');
@@ -5116,7 +6443,7 @@ body {
       this.toastBanner = document.getElementById('toast-banner');
 
       this.normalTabs = document.getElementById('normal-tabs');
-      this.tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+      this.tabBtns = Array.from(document.querySelectorAll('#normal-tabs .tab-btn'));
       this.tabActivities = document.getElementById('tab-activities');
       this.tabFood = document.getElementById('tab-food');
       this.tabShop = document.getElementById('tab-shop');
@@ -5124,6 +6451,9 @@ body {
 
       this.activityFilters = document.getElementById('activity-filters');
       this.activitiesList = document.getElementById('activities-list');
+      this.foodBagList = document.getElementById('food-bag-list');
+      this.restaurantPicker = document.getElementById('restaurant-picker');
+      this.restaurantMenuTitle = document.getElementById('restaurant-menu-title');
       this.foodList = document.getElementById('food-list');
       this.shopList = document.getElementById('shop-list');
       this.logList = document.getElementById('life-log-list');
@@ -5133,7 +6463,7 @@ body {
       this.eventDesc = document.getElementById('event-desc');
       this.eventChoices = document.getElementById('event-choices');
 
-      // Work shift minigame modal
+      // Work shift modal
       this.workModal = document.getElementById('work-modal');
       this.workTitle = document.getElementById('work-mg-title');
       this.workProgress = document.getElementById('work-mg-progress');
@@ -5141,7 +6471,7 @@ body {
       this.workBody = document.getElementById('work-mg-body');
       this.btnWorkSkip = document.getElementById('btn-work-skip');
 
-      // Rhythm singing modal
+      // Rhythm modal
       this.mgModal = document.getElementById('minigame-modal');
       this.mgTitle = document.getElementById('minigame-title');
       this.mgScore = document.getElementById('mg-score');
@@ -5153,20 +6483,24 @@ body {
       this.btnMgAuto = document.getElementById('btn-mg-auto');
       this.btnMgFinish = document.getElementById('btn-mg-finish');
 
+      // Rename modal
+      this.renameModal = document.getElementById('rename-modal');
+      this.renameInput = document.getElementById('rename-input');
+      this.btnSaveRename = document.getElementById('btn-save-rename');
+      this.btnCloseRename = document.getElementById('btn-close-rename');
+
+      // Ending & Gallery modals
       this.endingModal = document.getElementById('ending-modal');
       this.endingBadge = document.getElementById('ending-badge');
       this.endingTitle = document.getElementById('ending-title');
       this.endingDesc = document.getElementById('ending-desc');
       this.endingSummary = document.getElementById('ending-summary');
+      this.btnEndingLoad = document.getElementById('btn-ending-load');
       this.btnEndingGallery = document.getElementById('btn-ending-gallery');
       this.btnEndingRestart = document.getElementById('btn-ending-restart');
 
       this.galleryModal = document.getElementById('gallery-modal');
       this.btnCloseGallery = document.getElementById('btn-close-gallery');
-      this.renameModal = document.getElementById('rename-modal');
-      this.renameInput = document.getElementById('rename-input');
-      this.btnSaveRename = document.getElementById('btn-save-rename');
-      this.btnCloseRename = document.getElementById('btn-close-rename');
       this.galleryEndings = document.getElementById('gallery-endings');
       this.galleryAchievements = document.getElementById('gallery-achievements');
       this.unlockedEndingsCount = document.getElementById('unlocked-endings-count');
@@ -5199,19 +6533,227 @@ body {
     }
 
     _bindEvents() {
-      this.btnNewGame.addEventListener('click', () => {
+      // Auth tabs
+      this.authTabLogin.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this._switchAuthTab('login');
+      });
+      this.authTabRegister.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this._switchAuthTab('register');
+      });
+
+      this.btnToggleLoginPw.addEventListener('click', () => {
+        this.loginPassword.type = this.loginPassword.type === 'password' ? 'text' : 'password';
+      });
+
+      this.loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        this._showAuthError('');
+        try {
+          const user = await global.AccountManager.login({
+            identifier: this.loginIdentifier.value,
+            password: this.loginPassword.value,
+          });
+          global.RetroAudio.confirm();
+          this._onAuthenticated(user);
+        } catch (err) {
+          global.RetroAudio.statDown();
+          this._showAuthError(err.message);
+        }
+      });
+
+      this.registerForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        this._showAuthError('');
+        if (this.regPassword.value !== this.regConfirm.value) {
+          global.RetroAudio.statDown();
+          this._showAuthError('รหัสผ่านและยืนยันรหัสผ่านไม่ตรงกัน');
+          return;
+        }
+        try {
+          const user = await global.AccountManager.register({
+            username: this.regUsername.value,
+            email: this.regEmail.value,
+            password: this.regPassword.value,
+          });
+          global.RetroAudio.fanfare();
+          this._onAuthenticated(user);
+        } catch (err) {
+          global.RetroAudio.statDown();
+          this._showAuthError(err.message);
+        }
+      });
+
+      this.btnGuestLogin.addEventListener('click', () => {
         global.RetroAudio.confirm();
+        const user = global.AccountManager.loginGuest();
+        this._onAuthenticated(user);
+      });
+
+      // Hub events
+      this.btnLogout.addEventListener('click', () => {
+        global.RetroAudio.click();
+        if (this.state && !this.state.ended) this._saveGame();
+        this.state = null;
+        this.pixelStage.stop();
+        global.RetroAudio.stopBgm(false);
+        global.AccountManager.logout();
+        this.currentUser = null;
+        this.loginPassword.value = '';
+        this.regPassword.value = '';
+        this.regConfirm.value = '';
+        this._switchAuthTab('login');
+        this._showScreen('auth');
+      });
+
+      this.btnHubContinue.addEventListener('click', () => {
+        global.RetroAudio.confirm();
+        const auto = global.AccountManager.loadAutoSave(this.currentUser.id);
+        if (auto) this._loadGameState(auto);
+      });
+
+      this.btnHubNewGame.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this._renderAppearancePicker();
+        this.nameInput.value = '';
+        this.newgameModal.classList.remove('hidden');
+        this.nameInput.focus();
+      });
+
+      this.btnCloseNewGame.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this.newgameModal.classList.add('hidden');
+      });
+
+      this.btnConfirmNewGame.addEventListener('click', () => {
+        global.RetroAudio.confirm();
+        this.newgameModal.classList.add('hidden');
         this._startNewGame();
       });
 
-      this.btnContinue.addEventListener('click', () => {
-        global.RetroAudio.confirm();
-        this._loadSavedGame();
+      this.btnHubLoad.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this._openSavesModal();
       });
 
-      this.btnOpenGallery.addEventListener('click', () => {
+      this.btnHubSettings.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this._openSettingsModal();
+      });
+
+      this.btnHubGallery.addEventListener('click', () => {
         global.RetroAudio.click();
         this._openGallery();
+      });
+
+      // Saves modal
+      this.btnCloseSaves.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this.savesModal.classList.add('hidden');
+      });
+
+      this.btnExportSave.addEventListener('click', () => {
+        if (!this.currentUser) return;
+        global.RetroAudio.click();
+        const json = global.AccountManager.exportUserData(this.currentUser.id);
+        const blob = new Blob([json], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `pixel-life-${this.currentUser.username}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      this.inputImportSave.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !this.currentUser) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            global.AccountManager.importUserData(this.currentUser.id, String(reader.result));
+            this.meta = global.AccountManager.loadMeta(this.currentUser.id);
+            this.userSettings = global.AccountManager.loadSettings(this.currentUser.id);
+            global.RetroAudio.fanfare();
+            this._renderHub();
+            this._openSavesModal();
+          } catch (err) {
+            alert('ไม่สามารถนำเข้าไฟล์เซฟได้: ' + err.message);
+          }
+          this.inputImportSave.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // Settings modal
+      this.btnCloseSettings.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this.settingsModal.classList.add('hidden');
+      });
+
+      this.setToggleSfx.addEventListener('click', () => {
+        const on = global.RetroAudio.toggleSfx();
+        if (on) global.RetroAudio.click();
+        this._syncSettingsUI();
+      });
+
+      this.setSfxVol.addEventListener('input', () => {
+        global.RetroAudio.setSfxVolume(Number(this.setSfxVol.value) / 100);
+        this.setSfxVolVal.textContent = `${this.setSfxVol.value}%`;
+      });
+
+      this.setToggleBgm.addEventListener('click', () => {
+        global.RetroAudio.toggleBgm();
+        this._syncSettingsUI();
+      });
+
+      this.setBgmVol.addEventListener('input', () => {
+        global.RetroAudio.setBgmVolume(Number(this.setBgmVol.value) / 100);
+        this.setBgmVolVal.textContent = `${this.setBgmVol.value}%`;
+      });
+
+      this.setToggleAutosave.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this.userSettings.autoSave = !this.userSettings.autoSave;
+        global.AccountManager.saveSettings(this.currentUser.id, this.userSettings);
+        this._syncSettingsUI();
+      });
+
+      this.setToggleAutosing.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this.userSettings.defaultAutoSing = !this.userSettings.defaultAutoSing;
+        global.AccountManager.saveSettings(this.currentUser.id, this.userSettings);
+        this._syncSettingsUI();
+      });
+
+      this.btnChangePw.addEventListener('click', async () => {
+        this.setPwMsg.classList.add('hidden');
+        this.setPwMsg.classList.remove('success');
+        try {
+          await global.AccountManager.changePassword(this.setOldPw.value, this.setNewPw.value);
+          global.RetroAudio.confirm();
+          this.setOldPw.value = '';
+          this.setNewPw.value = '';
+          this.setPwMsg.textContent = '✔ เปลี่ยนรหัสผ่านสำเร็จแล้ว!';
+          this.setPwMsg.classList.add('success');
+          this.setPwMsg.classList.remove('hidden');
+        } catch (err) {
+          global.RetroAudio.statDown();
+          this.setPwMsg.textContent = err.message;
+          this.setPwMsg.classList.remove('hidden');
+        }
+      });
+
+      // Game screen top buttons
+      this.btnGameSaves.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this._openSavesModal();
+      });
+
+      this.btnGameSettings.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this._openSettingsModal();
       });
 
       this.btnGameGallery.addEventListener('click', () => {
@@ -5224,6 +6766,16 @@ body {
         this.galleryModal.classList.add('hidden');
       });
 
+      this.btnBackHub.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this._saveGame();
+        this.pixelStage.stop();
+        global.RetroAudio.stopBgm(false);
+        this._renderHub();
+        this._showScreen('hub');
+      });
+
+      // Rename modal
       this.btnRenamePlayer.addEventListener('click', () => {
         global.RetroAudio.click();
         this.renameInput.value = this.state ? this.state.playerName : '';
@@ -5255,27 +6807,7 @@ body {
         }
       });
 
-      this.btnBackTitle.addEventListener('click', () => {
-        global.RetroAudio.click();
-        this._saveGame();
-        this.pixelStage.stop();
-        global.RetroAudio.stopBgm(false);
-        this.gameScreen.classList.remove('active');
-        this.titleScreen.classList.add('active');
-        this._renderTitleScreen();
-      });
-
-      this.btnSfx.addEventListener('click', () => {
-        const on = global.RetroAudio.toggleSfx();
-        this._updateAudioButtons();
-        if (on) global.RetroAudio.click();
-      });
-
-      this.btnBgm.addEventListener('click', () => {
-        global.RetroAudio.toggleBgm();
-        this._updateAudioButtons();
-      });
-
+      // Tabs
       this.tabBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           global.RetroAudio.click();
@@ -5283,6 +6815,7 @@ body {
         });
       });
 
+      // Work & Rhythm minigames
       this.btnWorkSkip.addEventListener('click', () => {
         global.RetroAudio.click();
         this.workMinigame.finish(true);
@@ -5310,6 +6843,23 @@ body {
         this.minigame.stop(false);
       });
 
+      this.btnQuickHospital.addEventListener('click', () => {
+        if (!this.state || this.state.ended || this.activeEvent) return;
+        global.RetroAudio.click();
+        this.state.scene = 'hospital';
+        this.state.pose = 'hospital';
+        this.state.currentRole = 'เดินทางมาโรงพยาบาล';
+        this.activeCategory = 'hospital';
+        this._switchTab('activities');
+        this._renderAll();
+      });
+
+      this.btnEndingLoad.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this.endingModal.classList.add('hidden');
+        this._openSavesModal();
+      });
+
       this.btnEndingGallery.addEventListener('click', () => {
         global.RetroAudio.click();
         this._openGallery();
@@ -5320,54 +6870,72 @@ body {
         this.endingModal.classList.add('hidden');
         this.pixelStage.stop();
         global.RetroAudio.stopBgm(false);
-        this.gameScreen.classList.remove('active');
-        this.titleScreen.classList.add('active');
-        this._renderTitleScreen();
+        this.state = null;
+        this._renderHub();
+        this._showScreen('hub');
       });
     }
 
-    _loadMeta() {
-      try {
-        const raw = localStorage.getItem(META_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            endings: Array.isArray(parsed.endings) ? parsed.endings : [],
-            achievements: Array.isArray(parsed.achievements) ? parsed.achievements : [],
-          };
-        }
-      } catch (_) {
-        // ignore
-      }
-      return { endings: [], achievements: [] };
-    }
-
-    _saveMeta() {
-      try {
-        localStorage.setItem(META_KEY, JSON.stringify(this.meta));
-      } catch (_) {
-        // ignore
+    _boot() {
+      const user = global.AccountManager.getCurrentUser();
+      if (user) {
+        this._onAuthenticated(user);
+      } else {
+        this._switchAuthTab('login');
+        this._showScreen('auth');
       }
     }
 
-    _saveGame() {
-      if (!this.state || this.state.ended) return;
-      try {
-        localStorage.setItem(SAVE_KEY, JSON.stringify(this.state));
-      } catch (_) {
-        // ignore
+    _showScreen(name) {
+      this.authScreen.classList.toggle('active', name === 'auth');
+      this.hubScreen.classList.toggle('active', name === 'hub');
+      this.gameScreen.classList.toggle('active', name === 'game');
+    }
+
+    _switchAuthTab(tab) {
+      this._showAuthError('');
+      const isLogin = tab === 'login';
+      this.authTabLogin.classList.toggle('active', isLogin);
+      this.authTabRegister.classList.toggle('active', !isLogin);
+      this.loginForm.classList.toggle('hidden', !isLogin);
+      this.registerForm.classList.toggle('hidden', isLogin);
+    }
+
+    _showAuthError(msg) {
+      if (!msg) {
+        this.authError.classList.add('hidden');
+        this.authError.textContent = '';
+        return;
+      }
+      this.authError.textContent = `⚠️ ${msg}`;
+      this.authError.classList.remove('hidden');
+    }
+
+    _onAuthenticated(user) {
+      this.currentUser = user;
+      this.meta = global.AccountManager.loadMeta(user.id);
+      this.userSettings = global.AccountManager.loadSettings(user.id);
+      this._renderHub();
+      this._showScreen('hub');
+    }
+
+    _renderHub() {
+      if (!this.currentUser) return;
+      this.hubUsername.textContent = this.currentUser.username;
+      this.hubEmail.textContent = this.currentUser.isGuest
+        ? 'โหมดผู้เยี่ยมชม (ข้อมูลเก็บในเครื่องนี้)'
+        : this.currentUser.email;
+
+      const auto = global.AccountManager.loadAutoSave(this.currentUser.id);
+      if (auto && !auto.ended) {
+        this.btnHubContinue.classList.remove('hidden');
+        this.hubContinueMeta.textContent = `${auto.playerName} • วันที่ ${auto.day}/20 • เงิน ${auto.stats.money.toLocaleString()}฿`;
+      } else {
+        this.btnHubContinue.classList.add('hidden');
       }
     }
 
-    _clearSave() {
-      try {
-        localStorage.removeItem(SAVE_KEY);
-      } catch (_) {
-        // ignore
-      }
-    }
-
-    _renderTitleScreen() {
+    _renderAppearancePicker() {
       this.appearancePicker.innerHTML = '';
       Object.entries(global.PixelArt.APPEARANCES).forEach(([key, app]) => {
         const btn = document.createElement('button');
@@ -5380,27 +6948,160 @@ body {
         btn.addEventListener('click', () => {
           global.RetroAudio.click();
           this.selectedLook = key;
-          this._renderTitleScreen();
+          this._renderAppearancePicker();
         });
         this.appearancePicker.appendChild(btn);
       });
+    }
 
-      let hasSave = false;
-      try {
-        const raw = localStorage.getItem(SAVE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && !parsed.ended) hasSave = true;
-        }
-      } catch (_) {
-        hasSave = false;
+    _openSavesModal() {
+      if (!this.currentUser) return;
+      const inGame = Boolean(this.state && !this.state.ended && this.gameScreen.classList.contains('active'));
+      const auto = global.AccountManager.loadAutoSave(this.currentUser.id);
+      const slots = global.AccountManager.loadSlots(this.currentUser.id);
+
+      this.savesList.innerHTML = '';
+
+      // Auto-Save row
+      const autoCard = document.createElement('div');
+      autoCard.className = 'save-slot-card';
+      autoCard.innerHTML = auto && !auto.ended
+        ? `
+          <div class="save-slot-info">
+            <h4>🔄 บันทึกอัตโนมัติ (Auto-Save)</h4>
+            <p>${auto.playerName} • วันที่ ${auto.day}/20 • ${auto.currentRole || 'ชีวิตอิสระ'} • 💰 ${auto.stats.money.toLocaleString()}฿</p>
+            <p>บันทึกล่าสุด: ${formatDateTime(auto.savedAt)}</p>
+          </div>
+          <div class="save-slot-actions">
+            <button type="button" class="pixel-btn small accent btn-load-auto">▶ โหลดเซฟ</button>
+          </div>
+        `
+        : `
+          <div class="save-slot-info">
+            <h4>🔄 บันทึกอัตโนมัติ (Auto-Save)</h4>
+            <p>ยังไม่มีข้อมูลบันทึกอัตโนมัติ</p>
+          </div>
+        `;
+      const loadAutoBtn = autoCard.querySelector('.btn-load-auto');
+      if (loadAutoBtn) {
+        loadAutoBtn.addEventListener('click', () => {
+          global.RetroAudio.confirm();
+          this.savesModal.classList.add('hidden');
+          this._loadGameState(auto);
+        });
       }
-      this.btnContinue.classList.toggle('hidden', !hasSave);
+      this.savesList.appendChild(autoCard);
+
+      // 3 Manual Slots
+      slots.forEach((slotData, idx) => {
+        const card = document.createElement('div');
+        card.className = 'save-slot-card';
+        const slotNum = idx + 1;
+
+        if (slotData) {
+          card.innerHTML = `
+            <div class="save-slot-info">
+              <h4>💾 ช่องเซฟที่ ${slotNum} — ${slotData.playerName}</h4>
+              <p>วันที่ ${slotData.day}/20 • ${slotData.currentRole || 'ชีวิตอิสระ'} • 💰 ${slotData.stats.money.toLocaleString()}฿ • ⚖️ ${Number(slotData.stats.weight || 60).toFixed(1)} กก.</p>
+              <p>บันทึกเมื่อ: ${formatDateTime(slotData.savedAt)}</p>
+            </div>
+            <div class="save-slot-actions">
+              <button type="button" class="pixel-btn small accent btn-load">▶ โหลด</button>
+              ${inGame ? '<button type="button" class="pixel-btn small primary btn-save">💾 เซฟทับ</button>' : ''}
+              <button type="button" class="pixel-btn small danger btn-del">🗑️</button>
+            </div>
+          `;
+          card.querySelector('.btn-load').addEventListener('click', () => {
+            global.RetroAudio.confirm();
+            this.savesModal.classList.add('hidden');
+            this._loadGameState(slotData);
+          });
+          card.querySelector('.btn-del').addEventListener('click', () => {
+            global.RetroAudio.click();
+            global.AccountManager.deleteSlot(this.currentUser.id, idx);
+            this._openSavesModal();
+          });
+          const saveBtn = card.querySelector('.btn-save');
+          if (saveBtn) {
+            saveBtn.addEventListener('click', () => {
+              global.RetroAudio.confirm();
+              global.AccountManager.saveToSlot(this.currentUser.id, idx, this.state);
+              this._showToast(`บันทึกเกมลงช่องเซฟที่ ${slotNum} เรียบร้อย!`);
+              this._openSavesModal();
+            });
+          }
+        } else {
+          card.innerHTML = `
+            <div class="save-slot-info">
+              <h4>💾 ช่องเซฟที่ ${slotNum} (ว่าง)</h4>
+              <p>ยังไม่มีข้อมูลบันทึกในช่องนี้</p>
+            </div>
+            <div class="save-slot-actions">
+              ${inGame ? '<button type="button" class="pixel-btn small primary btn-save">💾 บันทึกช่องนี้</button>' : ''}
+            </div>
+          `;
+          const saveBtn = card.querySelector('.btn-save');
+          if (saveBtn) {
+            saveBtn.addEventListener('click', () => {
+              global.RetroAudio.confirm();
+              global.AccountManager.saveToSlot(this.currentUser.id, idx, this.state);
+              this._showToast(`บันทึกเกมลงช่องเซฟที่ ${slotNum} เรียบร้อย!`);
+              this._openSavesModal();
+            });
+          }
+        }
+
+        this.savesList.appendChild(card);
+      });
+
+      this.savesModal.classList.remove('hidden');
+    }
+
+    _openSettingsModal() {
+      this.setPwMsg.classList.add('hidden');
+      this.setPasswordBox.classList.toggle('hidden', Boolean(this.currentUser && this.currentUser.isGuest));
+      this._syncSettingsUI();
+      this.settingsModal.classList.remove('hidden');
+    }
+
+    _syncSettingsUI() {
+      const sfxOn = !global.RetroAudio.sfxMuted;
+      this.setToggleSfx.textContent = sfxOn ? 'เปิด' : 'ปิด';
+      this.setToggleSfx.className = `pixel-btn small ${sfxOn ? 'accent' : 'danger'}`;
+
+      const sfxPct = Math.round(global.RetroAudio.sfxVolume * 100);
+      this.setSfxVol.value = String(sfxPct);
+      this.setSfxVolVal.textContent = `${sfxPct}%`;
+
+      const bgmOn = global.RetroAudio.bgmEnabled;
+      this.setToggleBgm.textContent = bgmOn ? 'เปิด' : 'ปิด';
+      this.setToggleBgm.className = `pixel-btn small ${bgmOn ? 'accent' : 'secondary'}`;
+
+      const bgmPct = Math.round(global.RetroAudio.bgmVolume * 100);
+      this.setBgmVol.value = String(bgmPct);
+      this.setBgmVolVal.textContent = `${bgmPct}%`;
+
+      this.setToggleAutosave.textContent = this.userSettings.autoSave ? 'เปิด' : 'ปิด';
+      this.setToggleAutosave.className = `pixel-btn small ${this.userSettings.autoSave ? 'accent' : 'secondary'}`;
+
+      this.setToggleAutosing.textContent = this.userSettings.defaultAutoSing ? 'เปิด' : 'ปิด';
+      this.setToggleAutosing.className = `pixel-btn small ${this.userSettings.defaultAutoSing ? 'accent' : 'secondary'}`;
+    }
+
+    _saveGame() {
+      if (!this.currentUser || !this.state || this.state.ended) return;
+      if (!this.userSettings.autoSave) return;
+      global.AccountManager.saveAutoSave(this.currentUser.id, this.state);
+    }
+
+    _saveMeta() {
+      if (!this.currentUser) return;
+      global.AccountManager.saveMeta(this.currentUser.id, this.meta);
     }
 
     _startNewGame() {
       const typedName = (this.nameInput.value || '').trim();
-      const playerName = typedName || 'นักเดินทาง';
+      const playerName = typedName || (this.currentUser && !this.currentUser.isGuest ? this.currentUser.username : 'นักเดินทาง');
       this.state = {
         playerName,
         appearanceKey: this.selectedLook,
@@ -5411,9 +7112,11 @@ body {
         ended: false,
         currentRole: 'เริ่มต้นชีวิตอิสระ',
         jobCounts: {},
+        inventory: {},
         workoutCount: 0,
         wasHeavy: false,
         stats: {
+          hp: 100,
           energy: 100,
           food: 65,
           water: 65,
@@ -5445,28 +7148,24 @@ body {
       this._enterGameScreen();
     }
 
-    _loadSavedGame() {
-      try {
-        const raw = localStorage.getItem(SAVE_KEY);
-        if (!raw) return;
-        this.state = JSON.parse(raw);
-        if (!this.state.jobCounts) this.state.jobCounts = {};
-        if (!this.state.currentRole) this.state.currentRole = 'ชีวิตอิสระ';
-        if (typeof this.state.workoutCount !== 'number') this.state.workoutCount = 0;
-        if (typeof this.state.stats.food !== 'number') this.state.stats.food = 65;
-        if (typeof this.state.stats.water !== 'number') this.state.stats.water = 65;
-        if (typeof this.state.stats.weight !== 'number') this.state.stats.weight = 60.0;
-        this.activeEvent = null;
-        this._enterGameScreen();
-      } catch (_) {
-        this._startNewGame();
-      }
+    _loadGameState(rawState) {
+      const cloned = JSON.parse(JSON.stringify(rawState));
+      if (!cloned.jobCounts) cloned.jobCounts = {};
+      if (!cloned.inventory) cloned.inventory = {};
+      if (!cloned.currentRole) cloned.currentRole = 'ชีวิตอิสระ';
+      if (typeof cloned.workoutCount !== 'number') cloned.workoutCount = 0;
+      if (typeof cloned.stats.hp !== 'number') cloned.stats.hp = 100;
+      if (typeof cloned.stats.food !== 'number') cloned.stats.food = 65;
+      if (typeof cloned.stats.water !== 'number') cloned.stats.water = 65;
+      if (typeof cloned.stats.weight !== 'number') cloned.stats.weight = 60.0;
+      cloned.ended = false;
+      this.state = cloned;
+      this.activeEvent = null;
+      this._enterGameScreen();
     }
 
     _enterGameScreen() {
-      this.titleScreen.classList.remove('active');
-      this.gameScreen.classList.add('active');
-      this._updateAudioButtons();
+      this._showScreen('game');
       if (global.RetroAudio.bgmEnabled && !global.RetroAudio.sfxMuted) {
         global.RetroAudio.startBgm();
       }
@@ -5474,11 +7173,6 @@ body {
       this._switchTab('activities');
       this._renderAll();
       this._saveGame();
-    }
-
-    _updateAudioButtons() {
-      this.btnSfx.textContent = global.RetroAudio.sfxMuted ? '🔇 SFX: ปิด' : '🔊 SFX: เปิด';
-      this.btnBgm.textContent = global.RetroAudio.bgmEnabled ? '🎵 BGM: เปิด' : '🎵 BGM: ปิด';
     }
 
     _switchTab(tabName) {
@@ -5506,6 +7200,7 @@ body {
       if (s.upgrades.guitar) this.hudGearBadges.innerHTML += '<span class="gear-pill">🎸 กีตาร์</span>';
       if (s.upgrades.outfit) this.hudGearBadges.innerHTML += '<span class="gear-pill">✨ ชุดเวที</span>';
 
+      this.valHp.textContent = `${s.stats.hp}/100`;
       this.valEnergy.textContent = `${s.stats.energy}/100`;
       this.valFood.textContent = `${s.stats.food}/100`;
       this.valWater.textContent = `${s.stats.water}/100`;
@@ -5518,6 +7213,7 @@ body {
       this.bodyStatusBadge.style.color = body.color;
       this.valMoney.textContent = `${s.stats.money.toLocaleString()} ฿`;
 
+      this.barHp.style.width = `${s.stats.hp}%`;
       this.barEnergy.style.width = `${s.stats.energy}%`;
       this.barFood.style.width = `${s.stats.food}%`;
       this.barWater.style.width = `${s.stats.water}%`;
@@ -5612,36 +7308,92 @@ body {
 
     _renderFood() {
       const s = this.state;
+      if (!s.inventory) s.inventory = {};
+
+      // 1. Render Bag / Tray Inventory
+      this.foodBagList.innerHTML = '';
+      const bagEntries = global.GameStory.FOOD_ITEMS.filter((item) => (s.inventory[item.id] || 0) > 0);
+      if (bagEntries.length === 0) {
+        this.foodBagList.innerHTML = '<div class="bag-empty">ยังไม่มีอาหารหรือน้ำในกระเป๋า — เลือกร้านด้านล่างแล้วกดซื้อเก็บไว้ก่อน!</div>';
+      } else {
+        bagEntries.forEach((item) => {
+          const count = s.inventory[item.id];
+          const isDrinkOnly = item.type === 'drink';
+          const isFull = isDrinkOnly ? s.stats.water >= 100 : s.stats.food >= 100;
+          const row = document.createElement('div');
+          row.className = 'bag-item-row';
+          row.innerHTML = `
+            <div>
+              <strong>${item.icon} ${item.name} (x${count})</strong>
+              <div style="color: var(--text-muted); font-size: 11px;">${item.effectText}</div>
+            </div>
+            <button type="button" class="pixel-btn small ${isDrinkOnly ? 'accent' : 'primary'}" ${isFull ? 'disabled' : ''}>
+              ${isFull ? (isDrinkOnly ? 'น้ำเต็ม' : 'อิ่มแล้ว') : isDrinkOnly ? '💧 ดื่มเลย' : '😋 กินเลย'}
+            </button>
+          `;
+          row.querySelector('button').addEventListener('click', () => this._eatFromBag(item));
+          this.foodBagList.appendChild(row);
+        });
+      }
+
+      // 2. Render Restaurant Picker
+      this.restaurantPicker.innerHTML = '';
+      global.GameStory.RESTAURANTS.forEach((rest) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `filter-pill ${this.activeRestaurant === rest.id ? 'active' : ''}`;
+        btn.textContent = `${rest.icon} ${rest.name}`;
+        btn.addEventListener('click', () => {
+          global.RetroAudio.click();
+          this.activeRestaurant = rest.id;
+          s.scene = rest.scene;
+          s.pose = 'idle';
+          s.currentRole = `เดินเลือกซื้อที่ ${rest.name}`;
+          s.lastSpeaker = `${rest.icon} ${rest.name}`;
+          s.lastMessage = `คุณเดินมาถึง ${rest.name} แล้ว! (${rest.desc}) เลือกซื้ออาหารหรือน้ำเก็บไว้ในกระเป๋าได้เลย`;
+          this._renderAll();
+          this._saveGame();
+        });
+        this.restaurantPicker.appendChild(btn);
+      });
+
+      // 3. Render Selected Restaurant Menu (Buy to Bag, NOT instant eat!)
+      const currentRest =
+        global.GameStory.RESTAURANTS.find((r) => r.id === this.activeRestaurant) ||
+        global.GameStory.RESTAURANTS[0];
+      this.restaurantMenuTitle.textContent = `กำลังดูเมนู: ${currentRest.icon} ${currentRest.name} (${currentRest.desc})`;
       this.foodList.innerHTML = '';
 
-      global.GameStory.FOOD_ITEMS.forEach((item) => {
-        const canAfford = s.stats.money >= item.price;
-        const isDrinkOnly = item.type === 'drink';
-        const isFull = isDrinkOnly ? s.stats.water >= 100 : s.stats.food >= 100;
-        const disabled = !canAfford || isFull;
+      currentRest.items.forEach((itemId) => {
+        const item = global.GameStory.FOOD_ITEMS.find((f) => f.id === itemId);
+        if (!item) return;
 
-        let btnText = item.price === 0 ? 'ไปดื่มฟรี' : 'ไปกินที่ร้าน';
-        if (isDrinkOnly && item.price > 0) btnText = 'ซื้อดื่มเลย';
+        const ownedCount = s.inventory[item.id] || 0;
+        const canAfford = s.stats.money >= item.price;
+        const freeLimitHit = item.price === 0 && ownedCount >= 3;
+        const disabled = !canAfford || freeLimitHit;
+
+        let btnText = item.price === 0 ? '💧 กรอกใส่ขวด (+1)' : '🛒 ซื้อใส่กระเป๋า';
         if (!canAfford) btnText = 'เงินไม่พอ';
-        else if (isFull) btnText = isDrinkOnly ? 'น้ำเต็มแล้ว' : 'อิ่มเต็มที่';
+        else if (freeLimitHit) btnText = 'พกครบ 3 ขวดแล้ว';
 
         const card = document.createElement('div');
         card.className = `action-card ${disabled ? 'locked' : ''}`;
         card.innerHTML = `
           <div class="action-info">
             <h3>${item.icon} ${item.name} <span class="food-badge ${item.type}">${item.tag}</span></h3>
-            <p>${item.desc}</p>
+            <p>${item.desc} ${ownedCount > 0 ? `(ในกระเป๋ามี ${ownedCount})` : ''}</p>
             <div class="action-tags">
               <span class="tag-cost">${item.price === 0 ? 'ฟรี (0 ฿)' : `ราคา ${item.price} ฿`}</span>
               <span class="tag-reward">${item.effectText}</span>
             </div>
           </div>
-          <button class="pixel-btn small ${item.type === 'healthy' || isDrinkOnly ? 'accent' : 'primary'}" ${disabled ? 'disabled' : ''}>
+          <button type="button" class="pixel-btn small ${item.type === 'healthy' || item.type === 'drink' ? 'accent' : 'primary'}" ${disabled ? 'disabled' : ''}>
             ${btnText}
           </button>
         `;
 
-        card.querySelector('button').addEventListener('click', () => this._consumeFood(item));
+        card.querySelector('button').addEventListener('click', () => this._buyFoodToBag(item, currentRest));
         this.foodList.appendChild(card);
       });
     }
@@ -5717,24 +7469,51 @@ body {
       });
     }
 
-    _consumeFood(item) {
+    _buyFoodToBag(item, rest) {
       const s = this.state;
+      if (!s.inventory) s.inventory = {};
       if (s.stats.money < item.price) return;
+      if (item.price === 0 && (s.inventory[item.id] || 0) >= 3) return;
 
+      if (item.price > 0) {
+        global.RetroAudio.coin();
+        this._applyDelta({ money: -item.price });
+      } else {
+        global.RetroAudio.click();
+      }
+
+      s.inventory[item.id] = (s.inventory[item.id] || 0) + 1;
+      s.scene = rest.scene;
+      s.pose = 'idle';
+      s.currentRole = `ซื้อเสบียงที่ ${rest.name}`;
+      s.lastSpeaker = `🛒 ซื้อของที่ ${rest.name}`;
+      s.lastMessage = `คุณซื้อ ${item.name} เก็บใส่กระเป๋าเรียบร้อย! (มี ${s.inventory[item.id]} ชิ้น) กด "กินเลย/ดื่มเลย" ในกระเป๋าด้านบนเมื่อพร้อมทานได้เลย`;
+
+      this._showToast(`เก็บ ${item.name} ลงกระเป๋าแล้ว (x${s.inventory[item.id]})`);
+      this._renderAll();
+      this._saveGame();
+    }
+
+    _eatFromBag(item) {
+      const s = this.state;
+      if (!s.inventory || (s.inventory[item.id] || 0) <= 0) return;
+
+      const isDrinkOnly = item.type === 'drink';
+      if (isDrinkOnly ? s.stats.water >= 100 : s.stats.food >= 100) return;
+
+      s.inventory[item.id] -= 1;
       const delta = Object.assign({}, item.delta);
-      if (item.price > 0) delta.money = -item.price;
 
-      if (item.type === 'drink') {
+      if (isDrinkOnly) {
         global.RetroAudio.playDrinkSfx();
       } else {
         global.RetroAudio.playEatSfx(item.type === 'healthy');
       }
 
-      // Move character realistically to the restaurant / dining spot / water cooler!
-      s.scene = item.scene || 'dining';
+      s.scene = item.scene || s.scene || 'dining';
       s.pose = item.pose || 'eating';
-      s.currentRole = item.type === 'drink' ? 'กำลังพักดื่มน้ำ' : `กำลังทาน ${item.name}`;
-      this.pixelStage.spawnBurst(item.type === 'drink' ? 'water' : 'heart');
+      s.currentRole = isDrinkOnly ? 'กำลังพักดื่มน้ำ' : `กำลังทาน ${item.name}`;
+      this.pixelStage.spawnBurst(isDrinkOnly ? 'water' : 'heart');
 
       this._applyDelta(delta);
       this._checkBodyAchievements();
@@ -5743,8 +7522,8 @@ body {
       s.lastSpeaker = `${item.icon} ${item.name}`;
       s.lastMessage =
         item.delta.weight > 1.0 && s.stats.weight >= 67
-          ? `คุณแวะ${SCENE_NAMES[s.scene]?.replace('📍 ', '') || 'ร้านอาหาร'} กิน ${item.name} อร่อยสุดๆ! น้ำหนักตอนนี้ ${s.stats.weight.toFixed(1)} กก. (${body.label}) อย่าลืมไปออกกำลังกายนะ!`
-          : `คุณแวะ${SCENE_NAMES[s.scene]?.replace('📍 ', '') || 'มุมอาหาร'} ${item.type === 'drink' ? 'ดื่ม' : 'ทาน'} ${item.name} เรียบร้อย! น้ำหนัก ${s.stats.weight.toFixed(1)} กก. (${body.label})`;
+          ? `คุณหยิบ ${item.name} มาทานเอร็ดอร่อย! น้ำหนักตอนนี้ ${s.stats.weight.toFixed(1)} กก. (${body.label}) อย่าลืมไปออกกำลังกายนะ!`
+          : `คุณ${isDrinkOnly ? 'ดื่ม' : 'ทาน'} ${item.name} จากกระเป๋าเรียบร้อย! น้ำหนัก ${s.stats.weight.toFixed(1)} กก. (${body.label})`;
 
       this._showToast(`${item.name}: น้ำหนัก ${s.stats.weight.toFixed(1)} กก.`);
       this._renderAll();
@@ -5791,24 +7570,30 @@ body {
       global.RetroAudio.confirm();
       this.rhythmSongPicker.classList.add('hidden');
       this.rhythmPlayArea.classList.remove('hidden');
-      this.btnMgAuto.textContent = '🤖 โหมดร้องอัตโนมัติ: ปิด';
-      this.minigame.start(act.minigameVenue, false, songMode);
+      const autoOn = Boolean(this.userSettings.defaultAutoSing);
+      this.btnMgAuto.textContent = `🤖 โหมดร้องอัตโนมัติ: ${autoOn ? 'เปิด' : 'ปิด'}`;
+      this.minigame.start(act.minigameVenue, autoOn, songMode);
     }
 
     _onWorkMinigameComplete(act, shiftRes) {
       global.RetroAudio.playJobSfx(act.id);
       const outcome = act.run(this.state);
 
-      // Add earned minigame bonuses
       if (shiftRes.bonusMoney) outcome.delta.money = (outcome.delta.money || 0) + shiftRes.bonusMoney;
       if (shiftRes.bonusSkill) outcome.delta.singing = (outcome.delta.singing || 0) + shiftRes.bonusSkill;
       if (shiftRes.bonusFame) outcome.delta.fame = (outcome.delta.fame || 0) + shiftRes.bonusFame;
       if (shiftRes.bonusHappy) outcome.delta.happiness = (outcome.delta.happiness || 0) + shiftRes.bonusHappy;
       if (shiftRes.extraFatBurn) outcome.delta.weight = round1((outcome.delta.weight || 0) - shiftRes.extraFatBurn);
       if (shiftRes.extraEnergyCost) outcome.delta.energy = (outcome.delta.energy || 0) - shiftRes.extraEnergyCost;
+      if (shiftRes.extraHpLoss) {
+        outcome.delta.hp = (outcome.delta.hp || 0) - shiftRes.extraHpLoss;
+        outcome.isAccident = true;
+      }
 
       const summaryNote =
-        shiftRes.bonusMoney > 0
+        shiftRes.extraHpLoss > 0
+          ? ` (⚠️ เกิดอุบัติเหตุชนกรวยระหว่างทาง! สุขภาพ -${shiftRes.extraHpLoss} HP)`
+          : shiftRes.bonusMoney > 0
           ? ` (ผลงานดีได้โบนัสเพิ่ม +${shiftRes.bonusMoney}฿!)`
           : shiftRes.extraFatBurn > 0
           ? ` (ออกแรงดีเบิร์นเพิ่ม -${shiftRes.extraFatBurn.toFixed(1)} กก.!)`
@@ -5819,6 +7604,15 @@ body {
     }
 
     _finalizeActivity(act, outcome) {
+      const hpBefore = this.state.stats.hp;
+
+      if (act.category === 'hospital') {
+        global.RetroAudio.playHospitalSfx();
+        if (hpBefore <= 55) this._unlockAchievement('hospital_visit');
+      } else if (outcome.isAccident) {
+        global.RetroAudio.playAccidentSfx();
+      }
+
       if (
         this.state.stats.weight >= 76 &&
         (act.category === 'fitness' || act.id === 'job_parking' || act.id === 'job_rider')
@@ -5952,6 +7746,7 @@ body {
     _applyDelta(delta) {
       const st = this.state.stats;
       const labels = {
+        hp: '❤️ สุขภาพ',
         energy: '⚡ พลังงาน',
         food: '🍚 อาหาร',
         water: '💧 น้ำดื่ม',
@@ -6001,15 +7796,35 @@ body {
       const s = this.state;
       s.turnsTaken += 1;
 
+      // Check malnutrition, starvation & dehydration penalties
       if (s.stats.food <= 0) {
+        s.stats.hp = clamp(s.stats.hp - 22, 0, 100);
         s.stats.energy = clamp(s.stats.energy - 8, 0, 100);
         s.stats.happiness = clamp(s.stats.happiness - 6, 0, 100);
-        s.stats.weight = clamp(round1(s.stats.weight - 0.4), 42.0, 115.0);
-        this._showToast('หิวจัด! หลอดอาหารหมด รีบไปกินข้าวในแท็บ "🥗 อาหาร & น้ำ" ด่วน!');
+        s.stats.weight = clamp(round1(s.stats.weight - 0.5), 42.0, 115.0);
+        this._spawnDeltaFloat('❤️ สุขภาพ -22 (อดข้าว!)', true);
+        this._showToast('⚠️ อดอาหารจนร่างกายทรุด! สุขภาพ -22 HP รีบกินข้าวหรือไปโรงพยาบาล!');
       } else if (s.stats.water <= 0) {
+        s.stats.hp = clamp(s.stats.hp - 18, 0, 100);
         s.stats.energy = clamp(s.stats.energy - 8, 0, 100);
         s.stats.happiness = clamp(s.stats.happiness - 6, 0, 100);
-        this._showToast('กระหายน้ำจัด! รีบดื่มน้ำในแท็บ "🥗 อาหาร & น้ำ" ด่วน!');
+        this._spawnDeltaFloat('❤️ สุขภาพ -18 (ขาดน้ำ!)', true);
+        this._showToast('⚠️ ขาดน้ำรุนแรง! สุขภาพ -18 HP รีบดื่มน้ำหรือไปโรงพยาบาล!');
+      }
+
+      if (s.stats.weight < 46.0) {
+        s.stats.hp = clamp(s.stats.hp - 15, 0, 100);
+        this._spawnDeltaFloat('❤️ สุขภาพ -15 (ขาดสารอาหาร)', true);
+        this._showToast('⚠️ น้ำหนักต่ำกว่า 46 กก. เกิดภาวะขาดสารอาหาร! (-15 HP)');
+      }
+
+      // Death check!
+      if (s.stats.hp <= 0) {
+        let deathId = 'death_accident';
+        if (s.stats.food <= 0 || s.stats.water <= 0) deathId = 'death_starve';
+        else if (s.stats.weight < 46.0) deathId = 'death_malnutrition';
+        this._triggerDeath(deathId);
+        return;
       }
 
       if (s.stats.energy <= 0 && s.stats.happiness <= 10) {
@@ -6043,7 +7858,8 @@ body {
         this.activeEvent = chosen;
         s.scene = chosen.scene || s.scene;
         s.pose = chosen.pose || 'idle';
-        global.RetroAudio.eventAlert();
+        if (chosen.isAccident) global.RetroAudio.playAccidentSfx();
+        else global.RetroAudio.eventAlert();
       }
 
       this._renderAll();
@@ -6055,6 +7871,9 @@ body {
       global.RetroAudio.confirm();
 
       const outcome = choice.resolve(this.state);
+      const wasAccident = Boolean(this.activeEvent.isAccident);
+      if (wasAccident) global.RetroAudio.playAccidentSfx();
+
       this._applyOutcome(
         {
           scene: this.activeEvent.scene,
@@ -6068,8 +7887,19 @@ body {
 
       this.activeEvent = null;
       this._checkBodyAchievements();
+
+      if (this.state.stats.hp <= 0) {
+        this._triggerDeath('death_accident');
+        return;
+      }
+
       this._renderAll();
       this._saveGame();
+    }
+
+    _triggerDeath(deathId) {
+      this._unlockAchievement('death_lesson');
+      this._triggerEnding(deathId);
     }
 
     _checkStatAchievements() {
@@ -6114,7 +7944,7 @@ body {
       const s = this.state;
       s.ended = true;
       s.day = Math.min(s.day, global.GameStory.MAX_DAYS);
-      this._clearSave();
+      if (this.currentUser) global.AccountManager.clearAutoSave(this.currentUser.id);
 
       const ending = global.GameStory.evaluateEnding(s, forcedBurnout);
       s.scene = ending.scene;
@@ -6125,7 +7955,11 @@ body {
         this._saveMeta();
       }
 
-      global.RetroAudio.fanfare();
+      if (String(ending.id).startsWith('death_')) {
+        global.RetroAudio.playDeathSfx();
+      } else {
+        global.RetroAudio.fanfare();
+      }
       this._renderAll();
 
       const body = global.GameStory.getBodyStatus(s.stats.weight);
@@ -6133,8 +7967,8 @@ body {
       this.endingTitle.textContent = ending.title;
       this.endingDesc.textContent = ending.desc;
       this.endingSummary.innerHTML = `
+        <div class="summary-pill">❤️ สุขภาพ: <strong>${s.stats.hp}/100</strong></div>
         <div class="summary-pill">🎤 ทักษะร้องเพลง: <strong>${s.stats.singing}/100</strong></div>
-        <div class="summary-pill">⭐ ชื่อเสียง: <strong>${s.stats.fame}/100</strong></div>
         <div class="summary-pill">⚖️ น้ำหนัก: <strong>${s.stats.weight.toFixed(1)} กก. (${body.badge})</strong></div>
         <div class="summary-pill">💰 เงินคงเหลือ: <strong>${s.stats.money.toLocaleString()} ฿</strong></div>
       `;
