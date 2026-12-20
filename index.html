@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIXEL LIFE: ใช้ชีวิต เลือกอาชีพ อาหาร & ฟิตเนส</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TITLE / NEW GAME SCREEN -->
+    <section id="title-screen" class="screen active">
+      <div class="pixel-card title-card">
+        <div class="title-badge">8-BIT LIFE SIMULATION • ชีวิตสมจริง</div>
+        <h1 class="game-title">PIXEL LIFE<br /><span>ชีวิต 20 วัน • อาชีพ อาหาร & ดนตรี</span></h1>
+        <p class="title-desc">
+          ใช้ชีวิตเหมือนคนปกติ! เลือกทำงานได้หลากหลายอาชีพ กินอาหาร ดื่มน้ำ รักษารูปร่าง
+          กินของมันบ่อยก็อ้วนได้ ต้องไปวิ่ง ฟิตเนส โยคะ หรือต่อยมวยลดน้ำหนัก
+          พร้อมปั้นฝันสู่นักร้องมืออาชีพ!
+        </p>
+
+        <div class="setup-box">
+          <div class="field-group">
+            <label for="player-name-input">ชื่อตัวละครของคุณ</label>
+            <input
+              id="player-name-input"
+              type="text"
+              maxlength="18"
+              value="น้องเมโลดี้"
+              placeholder="ใส่ชื่อที่ต้องการ..."
+            />
+          </div>
+
+          <div class="field-group">
+            <label>เลือกสไตล์ตัวละครพิกเซล</label>
+            <div id="appearance-picker" class="appearance-grid"></div>
+          </div>
+        </div>
+
+        <div class="title-actions">
+          <button id="btn-new-game" class="pixel-btn primary">▶ เริ่มต้นชีวิตใหม่</button>
+          <button id="btn-continue-game" class="pixel-btn accent hidden">⏯ เล่นต่อจากเซฟล่าสุด</button>
+          <button id="btn-open-gallery" class="pixel-btn secondary">🏆 สมุดฉากจบ & ความสำเร็จ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN GAME SCREEN -->
+    <section id="game-screen" class="screen">
+      <!-- TOP BAR -->
+      <header class="top-bar pixel-box">
+        <div class="player-meta">
+          <span id="hud-player-name" class="player-name-tag">น้องเมโลดี้</span>
+          <span id="hud-day-time" class="day-badge">วันที่ 1/20 • 🌅 ช่วงเช้า</span>
+          <span id="hud-current-role" class="role-badge">🎭 บทบาท: เริ่มต้นชีวิตอิสระ</span>
+          <div id="hud-gear-badges" class="gear-badges"></div>
+        </div>
+        <div class="top-controls">
+          <button id="btn-toggle-sfx" class="pixel-btn small" title="เปิด/ปิดเสียงเอฟเฟกต์">🔊 SFX: เปิด</button>
+          <button id="btn-toggle-bgm" class="pixel-btn small" title="เปิด/ปิดเพลงประกอบ 8-bit">🎵 BGM: เปิด</button>
+          <button id="btn-game-gallery" class="pixel-btn small">🏆 คอลเลกชัน</button>
+          <button id="btn-back-title" class="pixel-btn small danger">🏠 หน้าหลัก</button>
+        </div>
+      </header>
+
+      <!-- STATS HUD -->
+      <section class="stats-bar pixel-box">
+        <div class="stat-item">
+          <div class="stat-label"><span>⚡ พลังงาน</span><span id="val-energy">100/100</span></div>
+          <div class="pixel-progress"><div id="bar-energy" class="fill energy"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label"><span>🍚 อาหาร</span><span id="val-food">80/100</span></div>
+          <div class="pixel-progress"><div id="bar-food" class="fill food"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label"><span>💧 น้ำดื่ม</span><span id="val-water">80/100</span></div>
+          <div class="pixel-progress"><div id="bar-water" class="fill water"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label"><span>😊 ความสุข</span><span id="val-happiness">75/100</span></div>
+          <div class="pixel-progress"><div id="bar-happiness" class="fill happiness"></div></div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-label"><span>🎤 ทักษะร้อง</span><span id="val-singing">12/100</span></div>
+          <div class="pixel-progress"><div id="bar-singing" class="fill singing"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label"><span>⭐ ชื่อเสียง</span><span id="val-fame">5/100</span></div>
+          <div class="pixel-progress"><div id="bar-fame" class="fill fame"></div></div>
+        </div>
+        <div class="stat-body">
+          <div class="body-top">
+            <span>⚖️ น้ำหนัก</span>
+            <strong id="val-weight">60.0 กก.</strong>
+          </div>
+          <div id="body-status-badge" class="body-status-pill">✨ สมส่วน</div>
+        </div>
+        <div class="stat-money">
+          <div class="money-title">💰 เงินสด</div>
+          <div id="val-money" class="money-value">550 ฿</div>
+        </div>
+      </section>
+
+      <!-- MAIN PLAY AREA -->
+      <main class="main-grid">
+        <!-- LEFT: PIXEL STAGE + DIALOG -->
+        <div class="stage-column">
+          <div class="stage-frame pixel-box">
+            <div class="stage-top-overlay">
+              <span id="scene-location-label" class="location-pill">📍 ห้องนอนความฝัน</span>
+              <div id="delta-float-container" class="delta-floats"></div>
+            </div>
+            <canvas id="pixel-stage-canvas" width="240" height="135"></canvas>
+          </div>
+
+          <div class="dialog-box pixel-box">
+            <div id="dialog-speaker" class="dialog-speaker">💬 เรื่องราวชีวิต</div>
+            <p id="dialog-text" class="dialog-text"></p>
+            <div id="toast-banner" class="toast-banner hidden"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: CHOICES / FOOD / SHOP / LOG -->
+        <div class="control-column pixel-box">
+          <div id="normal-tabs" class="tab-bar four-tabs">
+            <button class="tab-btn active" data-tab="activities">🎯 อาชีพ/กิจกรรม</button>
+            <button class="tab-btn" data-tab="food">🥗 อาหาร & น้ำ</button>
+            <button class="tab-btn" data-tab="shop">🛒 ร้านค้า</button>
+            <button class="tab-btn" data-tab="log">📖 ไดอารี</button>
+          </div>
+
+          <!-- EVENT MODE PANEL -->
+          <div id="event-panel" class="panel hidden">
+            <div class="event-header">
+              <span class="event-tag">⚡ เหตุการณ์พิเศษ</span>
+              <h2 id="event-title">เหตุการณ์</h2>
+            </div>
+            <p id="event-desc" class="event-desc"></p>
+            <div id="event-choices" class="choices-list"></div>
+          </div>
+
+          <!-- ACTIVITIES PANEL -->
+          <div id="tab-activities" class="panel active">
+            <div id="activity-filters" class="filter-bar"></div>
+            <div id="activities-list" class="activities-grid"></div>
+          </div>
+
+          <!-- FOOD & WATER PANEL -->
+          <div id="tab-food" class="panel">
+            <div class="body-guide-box">
+              <div class="guide-title">📊 คู่มือร่างกาย: กิน-ดื่ม-ลดน้ำหนัก (กดกินได้ทันทีไม่เสียช่วงเวลา)</div>
+              <ul class="guide-list">
+                <li><strong>เกณฑ์น้ำหนัก:</strong> &lt;53 กก. = ผอม • <strong>53–66.9 กก. = สมส่วน ✨</strong> • <strong>67+ กก. = เริ่มท้วม 🍩</strong> • <strong>76+ กก. = อ้วน 🍔</strong> (หุ่นตัวละครจะเปลี่ยนตามจริง และถ้าอ้วนงานใช้แรงจะเสียพลัง +5!)</li>
+                <li><strong>กินอะไรอ้วน / ผอม:</strong> ของอ้วนไว = หมูกระทะ (+3.6 กก.), เบอร์เกอร์ (+2.3 กก.), ชานม (+1.5 กก.) | ของกินลดน้ำหนัก = <strong>สลัดอกไก่ (-0.9 กก.)</strong>, <strong>ผลไม้โยเกิร์ต (-0.6 กก.)</strong>, <strong>น้ำเปล่า (-0.1~0.2 กก.)</strong></li>
+                <li><strong>ออกกำลังกายแบบไหนได้อะไร:</strong> ไปที่แท็บ <em>อาชีพ/กิจกรรม → 💪 ออกกำลังกาย</em> (โยคะ = คุมเสียงร้อง +5/-0.7 กก., วิ่ง = ฟรี/-1.8 กก., เวท = ชื่อเสียง +4/-1.4 กก., ต่อยมวย = เผาผลาญโหดสุด -2.6 กก.)</li>
+              </ul>
+            </div>
+            <div id="food-list" class="shop-grid"></div>
+          </div>
+
+          <!-- SHOP PANEL -->
+          <div id="tab-shop" class="panel">
+            <div class="shop-note">💡 อุปกรณ์ถาวรช่วยเพิ่มความเก่งและเปลี่ยนลุคตัวละคร (ซื้อได้ทันที)</div>
+            <div id="shop-list" class="shop-grid"></div>
+          </div>
+
+          <!-- LIFE LOG PANEL -->
+          <div id="tab-log" class="panel">
+            <div id="life-log-list" class="log-list"></div>
+          </div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <!-- RHYTHM MINIGAME MODAL -->
+  <div id="minigame-modal" class="modal hidden">
+    <div class="modal-card pixel-card minigame-card">
+      <div class="minigame-header">
+        <div>
+          <span class="event-tag">🎵 มินิเกมร้องเพลง</span>
+          <h2 id="minigame-title">ร้องเพลงเปิดหมวก</h2>
+        </div>
+        <div class="minigame-scores">
+          <span>คะแนน: <strong id="mg-score">0</strong></span>
+          <span>คอมโบ: <strong id="mg-combo">x0</strong></span>
+        </div>
+      </div>
+
+      <p class="minigame-hint">กดปุ่ม <strong>D / F / J / K</strong> บนคีย์บอร์ด หรือคลิก/แตะปุ่มด้านล่างให้ตรงจังหวะเส้นสีเหลือง!</p>
+
+      <div class="minigame-canvas-wrap">
+        <canvas id="rhythm-canvas" width="320" height="270"></canvas>
+      </div>
+
+      <div class="lane-buttons">
+        <button class="lane-pad lane-0" data-lane="0">D <span>♪</span></button>
+        <button class="lane-pad lane-1" data-lane="1">F <span>♫</span></button>
+        <button class="lane-pad lane-2" data-lane="2">J <span>♪</span></button>
+        <button class="lane-pad lane-3" data-lane="3">K <span>★</span></button>
+      </div>
+
+      <div class="minigame-footer">
+        <button id="btn-mg-auto" class="pixel-btn secondary small">🤖 โหมดร้องอัตโนมัติ: ปิด</button>
+        <button id="btn-mg-finish" class="pixel-btn small">⏩ จบโชว์ & สรุปผล</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENDING MODAL -->
+  <div id="ending-modal" class="modal hidden">
+    <div class="modal-card pixel-card ending-card">
+      <div id="ending-badge" class="title-badge">🌟 ฉากจบ</div>
+      <h2 id="ending-title" class="ending-title">ซุปเปอร์สตาร์แห่งยุค</h2>
+      <p id="ending-desc" class="ending-desc"></p>
+      <div id="ending-summary" class="ending-summary"></div>
+      <div class="ending-actions">
+        <button id="btn-ending-gallery" class="pixel-btn secondary">🏆 ดูสมุดสะสมฉากจบ</button>
+        <button id="btn-ending-restart" class="pixel-btn primary">🔄 เล่นรอบใหม่</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY / ACHIEVEMENTS MODAL -->
+  <div id="gallery-modal" class="modal hidden">
+    <div class="modal-card pixel-card gallery-card">
+      <div class="modal-top">
+        <h2>🏆 สมุดสะสมฉากจบ & ความสำเร็จ</h2>
+        <button id="btn-close-gallery" class="pixel-btn small danger">✕ ปิด</button>
+      </div>
+      <div class="gallery-section">
+        <h3>🎬 ฉากจบที่ปลดล็อกแล้ว (<span id="unlocked-endings-count">0</span>/<span id="total-endings-count">10</span>)</h3>
+        <div id="gallery-endings" class="gallery-grid"></div>
+      </div>
+      <div class="gallery-section">
+        <h3>🎖️ ความสำเร็จ (Achievements) (<span id="unlocked-ach-count">0</span>/<span id="total-ach-count">10</span>)</h3>
+        <div id="gallery-achievements" class="gallery-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/pixelArt.js"></script>
+  <script defer src="src/story.js"></script>
+  <script defer src="src/minigame.js"></script>
+  <script defer src="src/game.js"></script>
+</body>
+</html>
