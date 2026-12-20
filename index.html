@@ -1875,11 +1875,11 @@ body {
         <button id="btn-close-gallery" class="pixel-btn small danger">✕ ปิด</button>
       </div>
       <div class="gallery-section">
-        <h3>🎬 ฉากจบที่ปลดล็อกแล้ว (<span id="unlocked-endings-count">0</span>/<span id="total-endings-count">13</span>)</h3>
+        <h3>🎬 ฉากจบที่ปลดล็อกแล้ว (<span id="unlocked-endings-count">0</span>/<span id="total-endings-count">14</span>)</h3>
         <div id="gallery-endings" class="gallery-grid"></div>
       </div>
       <div class="gallery-section">
-        <h3>🎖️ ความสำเร็จ (Achievements) (<span id="unlocked-ach-count">0</span>/<span id="total-ach-count">12</span>)</h3>
+        <h3>🎖️ ความสำเร็จ (Achievements) (<span id="unlocked-ach-count">0</span>/<span id="total-ach-count">13</span>)</h3>
         <div id="gallery-achievements" class="gallery-grid"></div>
       </div>
     </div>
@@ -2922,6 +2922,25 @@ body {
     '............',
   ];
 
+  const CHAR_GHOST_FAT = [
+    '...WWWWWW...',
+    '.WWWWWWWWWW.',
+    'WWWWWWWWWWWW',
+    'WWGGWWWWGGWW',
+    'WWWWWWWWWWWW',
+    'WWWW0000WWWW',
+    'WWWWWWWWWWWW',
+    'WWWWWWWWWWWW',
+    'WWWWWWWWWWWW',
+    'WWWWWWWWWWWW',
+    '.WW.WWWW.WW.',
+    '..W..WW..W..',
+    '............',
+    '............',
+    '............',
+    '............',
+  ];
+
   function px(ctx, x, y, w, h, color) {
     ctx.fillStyle = color;
     ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
@@ -3788,7 +3807,8 @@ body {
 
       if (isDead) {
         const floatY = 30 + Math.floor(Math.sin(this.tick * 0.2) * 3);
-        drawSprite(ctx, CHAR_GHOST, { W: '#e2e8f0', G: '#0f172a', '0': '#64748b' }, 108, floatY, 2, false);
+        const ghostSprite = this.weight >= 76 ? CHAR_GHOST_FAT : CHAR_GHOST;
+        drawSprite(ctx, ghostSprite, { W: '#e2e8f0', G: '#0f172a', '0': '#64748b' }, 108, floatY, 2, false);
         return;
       }
 
@@ -3943,7 +3963,10 @@ body {
     if (weight < 76) {
       return { key: 'chubby', label: 'เริ่มท้วม (ระวังอ้วน)', color: '#ffd166', badge: '🍩 เริ่มท้วม' };
     }
-    return { key: 'fat', label: 'อ้วน! (ต้องลดน้ำหนัก)', color: '#ff4d6d', badge: '🍔 อ้วนแล้ว' };
+    if (weight < 82) {
+      return { key: 'fat', label: 'อ้วน! (ต้องลดน้ำหนัก)', color: '#ff4d6d', badge: '🍔 อ้วนแล้ว' };
+    }
+    return { key: 'obese', label: 'อ้วนวิกฤต! (เสี่ยงนอนไม่ตื่น)', color: '#ef4444', badge: '🚨 อ้วนวิกฤต' };
   }
 
   function masteryBonus(state, jobId) {
@@ -5033,6 +5056,7 @@ body {
     { id: 'workout_3', title: 'สายรักสุขภาพ', desc: 'ออกกำลังกายครบ 3 ครั้งขึ้นไป' },
     { id: 'hospital_visit', title: 'ผู้รอดชีวิตจากห้องฉุกเฉิน', desc: 'เข้ารักษาที่โรงพยาบาลตอน HP ≤ 55' },
     { id: 'death_lesson', title: 'บทเรียนชีวิต', desc: 'เคยพบฉากจบการเสียชีวิต (อดอาหาร/อุบัติเหตุ)' },
+    { id: 'sleep_fat_death', title: 'หลับไม่ตื่นสายกิน', desc: 'พบฉากจบเสียชีวิตขณะนอนหลับเพราะน้ำหนักเกิน 82 กก.' },
     { id: 'rich_2500', title: 'กระเป๋าตุง', desc: 'มีเงินเก็บถึง 2,500 บาท' },
     { id: 'skill_50', title: 'นักร้องเสียงทอง', desc: 'พัฒนาทักษะร้องเพลงถึง 50' },
     { id: 'shop_all', title: 'จัดเต็มสายโปร', desc: 'ซื้ออุปกรณ์ถาวรครบทั้ง 3 ชิ้น' },
@@ -5134,6 +5158,14 @@ body {
       scene: 'graveyard',
       pose: 'dead',
       desc: 'บาดแผลจากอุบัติเหตุและความเหนื่อยล้าสะสมไม่ได้รับการรักษาที่โรงพยาบาล ทำให้ค่าสุขภาพลดลงจนเหลือ 0... คราวหน้ารีบแวะโรงพยาบาลเมื่อ HP ต่ำนะ!',
+    },
+    death_sleep_fat: {
+      id: 'death_sleep_fat',
+      badge: '💀 ฉากจบความตาย (นอนอ้วนตาย)',
+      title: 'เสียชีวิตขณะนอนหลับจากโรคอ้วน',
+      scene: 'graveyard',
+      pose: 'dead',
+      desc: 'คุณกินอาหารแคลอรีสูงจนน้ำหนักทะลุ 82 กก. แล้วเข้านอนโดยไม่ยอมออกกำลังกาย จนเกิดภาวะหยุดหายใจขณะหลับและหัวใจล้มเหลวบนเตียง... คราวหน้าอย่าลืมวิ่งลดน้ำหนักและกินสลัดก่อนนอนนะ!',
     },
     dreamer: {
       id: 'dreamer',
@@ -7142,6 +7174,7 @@ body {
         jobCounts: {},
         inventory: {},
         workoutCount: 0,
+        sleepFatStrikes: 0,
         wasHeavy: false,
         stats: {
           hp: 100,
@@ -7182,6 +7215,7 @@ body {
       if (!cloned.inventory) cloned.inventory = {};
       if (!cloned.currentRole) cloned.currentRole = 'ชีวิตอิสระ';
       if (typeof cloned.workoutCount !== 'number') cloned.workoutCount = 0;
+      if (typeof cloned.sleepFatStrikes !== 'number') cloned.sleepFatStrikes = 0;
       if (typeof cloned.stats.hp !== 'number') cloned.stats.hp = 100;
       if (typeof cloned.stats.food !== 'number') cloned.stats.food = 65;
       if (typeof cloned.stats.water !== 'number') cloned.stats.water = 65;
@@ -7634,6 +7668,31 @@ body {
     _finalizeActivity(act, outcome) {
       const hpBefore = this.state.stats.hp;
 
+      // Sleep-while-obese danger check
+      if (act.id === 'rest_chill') {
+        if (this.state.stats.weight >= 82.0) {
+          const strikes = this.state.sleepFatStrikes || 0;
+          if (strikes >= 1 || hpBefore <= 40) {
+            this.state.stats.hp = 0;
+            this._unlockAchievement('sleep_fat_death');
+            this._triggerDeath('death_sleep_fat');
+            return;
+          }
+          this.state.sleepFatStrikes = strikes + 1;
+          outcome.delta.hp = -40;
+          outcome.isAccident = true;
+          outcome.message =
+            '🚨 ภาวะหยุดหายใจขณะหลับจากน้ำหนักเกิน 82 กก.! (-40 HP) ถ้านอนทั้งที่อ้วนวิกฤตอีกครั้งอาจหลับไม่ตื่น รีบออกกำลังกายด่วน!';
+          this._showToast('🚨 เตือนอันตราย: อ้วนเกิน 82 กก. นอนอีกทีอาจหลับไม่ตื่น!');
+        } else if (this.state.stats.weight >= 76.0) {
+          this.state.sleepFatStrikes = 0;
+          outcome.delta.hp = -8;
+          this._showToast('⚠️ น้ำหนักเกิน 76 กก. นอนกรนแน่นหน้าอก (-8 HP) เกิน 82 กก. เสี่ยงนอนตาย!');
+        } else {
+          this.state.sleepFatStrikes = 0;
+        }
+      }
+
       if (act.category === 'hospital') {
         global.RetroAudio.playHospitalSfx();
         if (hpBefore <= 55) this._unlockAchievement('hospital_visit');
@@ -7661,6 +7720,11 @@ body {
       }
 
       this._applyOutcome(outcome, `${act.icon} ${act.title}`);
+      if (this.state.stats.hp <= 0 && act.id === 'rest_chill' && this.state.stats.weight >= 76.0) {
+        this._unlockAchievement('sleep_fat_death');
+        this._triggerDeath('death_sleep_fat');
+        return;
+      }
       this._checkJobAchievements();
       this._checkBodyAchievements();
       this._advanceTurn();
