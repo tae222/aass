@@ -10,7 +10,964 @@
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&family=Press+Start+2P&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+:root {
+  --bg-dark: #111322;
+  --bg-panel: #1d2238;
+  --bg-card: #272d4a;
+  --border-light: #4d5885;
+  --border-dark: #090b14;
+  --text-main: #f1f5f9;
+  --text-muted: #a6b2d4;
+  --accent-pink: #ff4d6d;
+  --accent-gold: #ffd166;
+  --accent-mint: #2ec4b6;
+  --accent-blue: #4cc9f0;
+  --accent-purple: #9d4edd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(157, 78, 221, 0.16), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(46, 196, 182, 0.14), transparent 40%),
+    var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Noto Sans Thai', Tahoma, sans-serif;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* Crisp Pixel Border Style */
+.pixel-box,
+.pixel-card {
+  background: var(--bg-panel);
+  border: 3px solid var(--border-dark);
+  box-shadow:
+    inset 0 0 0 2px var(--border-light),
+    0 6px 0 var(--border-dark);
+}
+
+/* TITLE SCREEN */
+.title-card {
+  max-width: 680px;
+  margin: 28px auto;
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.title-badge {
+  display: inline-block;
+  background: var(--accent-purple);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border: 2px solid var(--border-dark);
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.game-title {
+  margin: 0 0 10px;
+  font-family: 'Press Start 2P', 'Noto Sans Thai', monospace;
+  font-size: clamp(22px, 4vw, 32px);
+  color: var(--accent-gold);
+  text-shadow: 3px 3px 0 var(--border-dark);
+  line-height: 1.45;
+}
+
+.game-title span {
+  display: inline-block;
+  font-family: 'Noto Sans Thai', sans-serif;
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 800;
+  color: #ff8fab;
+}
+
+.title-desc {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin: 0 auto 20px;
+  max-width: 560px;
+}
+
+.setup-box {
+  background: var(--bg-card);
+  border: 2px solid var(--border-dark);
+  padding: 16px;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.field-group {
+  margin-bottom: 14px;
+}
+
+.field-group:last-child {
+  margin-bottom: 0;
+}
+
+.field-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-gold);
+  margin-bottom: 6px;
+}
+
+.field-group input {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--bg-dark);
+  border: 2px solid var(--border-light);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.appearance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.look-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--bg-panel);
+  border: 2px solid var(--border-light);
+  color: var(--text-main);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+}
+
+.look-option.selected {
+  border-color: var(--accent-gold);
+  background: #303960;
+  box-shadow: inset 0 0 0 1px var(--accent-gold);
+}
+
+.look-swatch {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #000;
+  flex-shrink: 0;
+}
+
+.title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* BUTTONS */
+.pixel-btn {
+  border: 3px solid var(--border-dark);
+  background: var(--bg-card);
+  color: var(--text-main);
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.15);
+  transition: transform 0.06s ease;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.pixel-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pixel-btn.primary {
+  background: var(--accent-pink);
+  color: #fff;
+}
+
+.pixel-btn.accent {
+  background: var(--accent-mint);
+  color: #081c15;
+}
+
+.pixel-btn.secondary {
+  background: #3b4675;
+}
+
+.pixel-btn.danger {
+  background: #9b2226;
+  color: #fff;
+}
+
+.pixel-btn.small {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+/* TOP BAR & STATS */
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.player-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-name-tag {
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--accent-gold);
+}
+
+.day-badge {
+  background: var(--bg-dark);
+  border: 2px solid var(--border-light);
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.role-badge {
+  background: #2b1d42;
+  border: 2px solid var(--accent-gold);
+  color: var(--accent-gold);
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.gear-badges {
+  display: flex;
+  gap: 4px;
+}
+
+.gear-pill {
+  background: #2b3559;
+  border: 1px solid var(--accent-mint);
+  padding: 2px 7px;
+  font-size: 11px;
+  color: #b8f2e6;
+}
+
+.top-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px 12px;
+  align-items: center;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.stat-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.pixel-progress {
+  height: 12px;
+  background: var(--bg-dark);
+  border: 2px solid #000;
+}
+
+.pixel-progress .fill {
+  height: 100%;
+  width: 50%;
+  transition: width 0.25s ease;
+}
+
+.fill.energy { background: #2ec4b6; }
+.fill.food { background: #f77f00; }
+.fill.water { background: #38bdf8; }
+.fill.happiness { background: #ffd166; }
+.fill.singing { background: #ff4d6d; }
+.fill.fame { background: #9d4edd; }
+
+.stat-body {
+  background: var(--bg-dark);
+  border: 2px solid var(--border-light);
+  padding: 5px 10px;
+}
+
+.body-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.body-status-pill {
+  font-size: 11px;
+  font-weight: 800;
+  color: #2ec4b6;
+}
+
+.stat-money {
+  background: var(--bg-dark);
+  border: 2px solid var(--accent-gold);
+  padding: 6px 14px;
+  text-align: right;
+  min-width: 125px;
+}
+
+.money-title {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.money-value {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--accent-gold);
+}
+
+/* MAIN GRID */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.stage-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stage-frame {
+  position: relative;
+  padding: 8px;
+  background: #0a0c15;
+}
+
+#pixel-stage-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 2px solid #000;
+}
+
+.stage-top-overlay {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.location-pill {
+  background: rgba(9, 11, 20, 0.85);
+  border: 2px solid var(--border-light);
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.delta-floats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.delta-pill {
+  background: rgba(15, 23, 42, 0.92);
+  border: 2px solid var(--accent-gold);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  animation: floatUpFade 2.2s ease forwards;
+}
+
+.delta-pill.neg {
+  border-color: var(--accent-pink);
+  color: #ffb3c1;
+}
+
+@keyframes floatUpFade {
+  0% { opacity: 0; transform: translateY(6px); }
+  15% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+.dialog-box {
+  padding: 14px 16px;
+  min-height: 125px;
+}
+
+.dialog-speaker {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-blue);
+  margin-bottom: 6px;
+}
+
+.dialog-text {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-main);
+}
+
+.toast-banner {
+  margin-top: 10px;
+  padding: 6px 10px;
+  background: #1b4332;
+  border: 2px solid var(--accent-mint);
+  font-size: 13px;
+  font-weight: 700;
+  color: #d8f3dc;
+}
+
+/* CONTROL COLUMN */
+.control-column {
+  padding: 12px;
+  min-height: 448px;
+}
+
+.tab-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.tab-bar.four-tabs {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.body-guide-box {
+  background: #14192d;
+  border: 2px solid var(--accent-mint);
+  padding: 9px 11px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.guide-title {
+  font-weight: 800;
+  color: var(--accent-gold);
+  margin-bottom: 4px;
+}
+
+.guide-list {
+  margin: 0;
+  padding-left: 16px;
+  color: var(--text-muted);
+}
+
+.guide-list li {
+  margin-bottom: 3px;
+}
+
+.food-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 2px;
+  margin-left: 6px;
+}
+
+.food-badge.healthy,
+.food-badge.drink {
+  background: #1b4332;
+  color: #80ed99;
+}
+
+.food-badge.fatty {
+  background: #590d22;
+  color: #ff8fa3;
+}
+
+.food-badge.normal {
+  background: #3b2d18;
+  color: #ffd166;
+}
+
+.tab-btn {
+  padding: 8px;
+  background: var(--bg-dark);
+  border: 2px solid var(--border-light);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--accent-purple);
+  color: #fff;
+  border-color: var(--border-dark);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.filter-pill {
+  padding: 5px 10px;
+  background: var(--bg-dark);
+  border: 2px solid var(--border-light);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-pill.active {
+  background: var(--accent-mint);
+  color: #081c15;
+  border-color: var(--border-dark);
+}
+
+.mastery-tag {
+  color: #72efdd;
+  font-weight: 700;
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+.activities-grid,
+.shop-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.action-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border: 2px solid var(--border-dark);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+.action-card.locked {
+  opacity: 0.58;
+}
+
+.action-info h3 {
+  margin: 0 0 2px;
+  font-size: 14px;
+  color: #fff;
+}
+
+.action-info p {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.action-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.tag-cost {
+  color: #ffb3c1;
+  font-weight: 700;
+}
+
+.tag-reward {
+  color: #9ef01a;
+  font-weight: 700;
+}
+
+.shop-note {
+  font-size: 12px;
+  color: var(--accent-gold);
+  margin-bottom: 8px;
+}
+
+/* EVENT PANEL */
+#event-panel {
+  display: block;
+}
+
+.event-header {
+  margin-bottom: 10px;
+}
+
+.event-tag {
+  display: inline-block;
+  background: var(--accent-gold);
+  color: #000;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  margin-bottom: 6px;
+}
+
+.event-header h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #fff;
+}
+
+.event-desc {
+  font-size: 14px;
+  color: var(--text-main);
+  background: var(--bg-card);
+  border: 2px solid var(--border-dark);
+  padding: 12px;
+  margin: 0 0 12px;
+}
+
+.choices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choice-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  background: #2f3861;
+  border: 2px solid var(--accent-blue);
+  color: #fff;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.choice-btn:hover {
+  background: #3d487a;
+}
+
+.choice-btn strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.choice-btn span {
+  font-size: 12px;
+  color: var(--accent-gold);
+}
+
+/* LOG LIST */
+.log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 440px;
+  overflow-y: auto;
+}
+
+.log-entry {
+  background: var(--bg-card);
+  border-left: 4px solid var(--accent-mint);
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.log-entry .log-time {
+  font-size: 11px;
+  color: var(--accent-gold);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+/* MODALS */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 8, 15, 0.84);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 560px;
+  padding: 20px;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.minigame-card {
+  max-width: 440px;
+  text-align: center;
+}
+
+.minigame-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+.minigame-header h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.minigame-scores {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  font-size: 13px;
+}
+
+.minigame-scores strong {
+  color: var(--accent-gold);
+}
+
+.minigame-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+}
+
+.minigame-canvas-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+#rhythm-canvas {
+  border: 3px solid var(--border-dark);
+  background: #101426;
+  max-width: 100%;
+}
+
+.lane-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lane-pad {
+  padding: 12px 6px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  border: 3px solid #000;
+  cursor: pointer;
+  color: #0b0f19;
+}
+
+.lane-0 { background: #ff4d6d; color: #fff; }
+.lane-1 { background: #4cc9f0; }
+.lane-2 { background: #ffd166; }
+.lane-3 { background: #2ec4b6; }
+
+.lane-pad:active {
+  transform: translateY(2px);
+  filter: brightness(1.15);
+}
+
+.minigame-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ENDING & GALLERY */
+.ending-card {
+  text-align: center;
+}
+
+.ending-title {
+  margin: 6px 0 10px;
+  font-size: 24px;
+  color: var(--accent-gold);
+}
+
+.ending-desc {
+  font-size: 15px;
+  background: var(--bg-card);
+  border: 2px solid var(--border-dark);
+  padding: 14px;
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+.ending-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.summary-pill {
+  background: var(--bg-dark);
+  border: 2px solid var(--border-light);
+  padding: 6px 10px;
+}
+
+.ending-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gallery-card {
+  max-width: 720px;
+}
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.modal-top h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.gallery-section {
+  margin-bottom: 16px;
+}
+
+.gallery-section h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--accent-gold);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.gallery-item {
+  background: var(--bg-card);
+  border: 2px solid var(--border-light);
+  padding: 10px;
+  font-size: 12px;
+}
+
+.gallery-item.locked {
+  opacity: 0.45;
+  border-style: dashed;
+}
+
+.gallery-item h4 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: #fff;
+}
+
+.gallery-item p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+@media (max-width: 880px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+  .stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stat-money {
+    text-align: left;
+  }
+  .tab-bar.four-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .appearance-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
 </head>
 <body>
   <div class="app-shell">
@@ -247,10 +1204,3719 @@
     </div>
   </div>
 
-  <script defer src="src/audio.js"></script>
-  <script defer src="src/pixelArt.js"></script>
-  <script defer src="src/story.js"></script>
-  <script defer src="src/minigame.js"></script>
-  <script defer src="src/game.js"></script>
+  <script>
+// === audio.js ===
+/**
+ * Retro 8-bit Web Audio Synthesizer (Zero external assets required)
+ * Generates chiptune SFX, job-specific sounds, eating/drinking/workout SFX, applause, and cozy BGM.
+ */
+(function (global) {
+  'use strict';
+
+  const STORAGE_KEY = 'pixel_life_audio_prefs_v2';
+
+  class RetroAudio {
+    constructor() {
+      this.ctx = null;
+      this.sfxMuted = false;
+      this.bgmEnabled = true;
+      this.bgmTimer = null;
+      this.bgmStep = 0;
+      this.noteStep = 0;
+      this._loadPrefs();
+    }
+
+    _loadPrefs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.sfxMuted === 'boolean') this.sfxMuted = parsed.sfxMuted;
+          if (typeof parsed.bgmEnabled === 'boolean') this.bgmEnabled = parsed.bgmEnabled;
+        }
+      } catch (_) {
+        // Ignore storage errors
+      }
+    }
+
+    _savePrefs() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            sfxMuted: this.sfxMuted,
+            bgmEnabled: this.bgmEnabled,
+          })
+        );
+      } catch (_) {
+        // Ignore storage errors
+      }
+    }
+
+    ensureContext() {
+      if (!this.ctx) {
+        const AudioCtx = global.AudioContext || global.webkitAudioContext;
+        if (!AudioCtx) return null;
+        this.ctx = new AudioCtx();
+      }
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+      return this.ctx;
+    }
+
+    _playTone(freq, duration, type = 'square', gainVal = 0.08, delay = 0, slideTo = null) {
+      if (this.sfxMuted) return;
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), now + duration);
+      }
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(gainVal, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    _playNoise(duration = 0.25, gainVal = 0.04, delay = 0) {
+      if (this.sfxMuted) return;
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+
+      const bufferSize = Math.max(1, Math.floor(ctx.sampleRate * duration));
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+      }
+
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1400;
+
+      const gain = ctx.createGain();
+      gain.gain.value = gainVal;
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      src.start(ctx.currentTime + delay);
+    }
+
+    click() {
+      this._playTone(620, 0.045, 'square', 0.05, 0, 760);
+    }
+
+    confirm() {
+      this._playTone(523.25, 0.06, 'square', 0.06, 0);
+      this._playTone(783.99, 0.1, 'square', 0.06, 0.06);
+    }
+
+    coin() {
+      this._playTone(987.77, 0.07, 'square', 0.07, 0);
+      this._playTone(1318.51, 0.22, 'square', 0.07, 0.07);
+    }
+
+    statUp() {
+      const notes = [523.25, 659.25, 783.99];
+      notes.forEach((n, i) => this._playTone(n, 0.08, 'triangle', 0.09, i * 0.055));
+    }
+
+    statDown() {
+      this._playTone(320, 0.1, 'sawtooth', 0.05, 0, 220);
+      this._playTone(220, 0.16, 'sawtooth', 0.05, 0.09, 150);
+    }
+
+    eventAlert() {
+      this._playTone(440, 0.09, 'square', 0.07, 0);
+      this._playTone(554.37, 0.09, 'square', 0.07, 0.09);
+      this._playTone(659.25, 0.16, 'square', 0.08, 0.18);
+    }
+
+    fanfare() {
+      const seq = [
+        [523.25, 0.09, 0],
+        [659.25, 0.09, 0.09],
+        [783.99, 0.09, 0.18],
+        [1046.5, 0.28, 0.27],
+      ];
+      seq.forEach(([f, d, t]) => this._playTone(f, d, 'square', 0.08, t));
+    }
+
+    applause() {
+      this._playNoise(0.55, 0.05, 0);
+      this._playNoise(0.45, 0.04, 0.18);
+      this._playTone(783.99, 0.08, 'triangle', 0.07, 0.05);
+      this._playTone(1046.5, 0.2, 'triangle', 0.08, 0.14);
+    }
+
+    playEatSfx(isHealthy = false) {
+      if (this.sfxMuted) return;
+      // Crunchy bite-bite-gulp
+      this._playNoise(0.06, 0.05, 0);
+      this._playNoise(0.06, 0.05, 0.11);
+      if (isHealthy) {
+        this._playTone(659.25, 0.08, 'triangle', 0.07, 0.2);
+        this._playTone(880, 0.14, 'triangle', 0.07, 0.28);
+      } else {
+        this._playTone(440, 0.09, 'square', 0.05, 0.2);
+        this._playTone(587.33, 0.14, 'square', 0.05, 0.29);
+      }
+    }
+
+    playDrinkSfx() {
+      if (this.sfxMuted) return;
+      // Refreshing bubble glugs
+      this._playTone(360, 0.06, 'sine', 0.08, 0, 560);
+      this._playTone(480, 0.06, 'sine', 0.08, 0.08, 720);
+      this._playTone(620, 0.11, 'sine', 0.08, 0.16, 940);
+    }
+
+    playJobSfx(jobId) {
+      if (this.sfxMuted) return;
+      switch (jobId) {
+        case 'job_parking':
+          this._playTone(1950, 0.08, 'triangle', 0.07, 0, 2250);
+          this._playTone(2150, 0.11, 'triangle', 0.07, 0.09, 1900);
+          this._playTone(392, 0.09, 'sawtooth', 0.035, 0.24);
+          this._playTone(493.88, 0.09, 'sawtooth', 0.035, 0.24);
+          break;
+        case 'job_office':
+          [0, 0.05, 0.1, 0.15].forEach((d, idx) =>
+            this._playTone(880 + idx * 60, 0.025, 'square', 0.035, d)
+          );
+          this._playTone(1174.66, 0.16, 'triangle', 0.06, 0.22);
+          break;
+        case 'job_rider':
+          this._playTone(120, 0.2, 'sawtooth', 0.045, 0, 310);
+          this._playTone(1396.91, 0.08, 'sine', 0.07, 0.22);
+          this._playTone(1760, 0.14, 'sine', 0.06, 0.29);
+          break;
+        case 'job_mart':
+          this._playTone(1680, 0.06, 'square', 0.05, 0);
+          this._playTone(1046.5, 0.08, 'square', 0.06, 0.12);
+          this._playTone(1567.98, 0.2, 'square', 0.06, 0.2);
+          break;
+        case 'work_cafe':
+          this._playNoise(0.22, 0.035, 0);
+          this._playTone(880, 0.1, 'triangle', 0.06, 0.16);
+          this._playTone(1108.73, 0.18, 'triangle', 0.06, 0.25);
+          break;
+        case 'ex_jog':
+          // Rhythmic footsteps + upbeat chime
+          [0, 0.1, 0.2].forEach((d) => this._playNoise(0.04, 0.045, d));
+          this._playTone(587.33, 0.09, 'triangle', 0.07, 0.28);
+          this._playTone(880, 0.14, 'triangle', 0.07, 0.37);
+          break;
+        case 'ex_gym':
+          // Heavy barbell clank + power up
+          this._playTone(220, 0.08, 'square', 0.06, 0, 140);
+          this._playTone(523.25, 0.1, 'triangle', 0.07, 0.12);
+          this._playTone(783.99, 0.15, 'triangle', 0.08, 0.22);
+          break;
+        case 'ex_boxing':
+          // Punch-punch-bell!
+          this._playNoise(0.07, 0.07, 0);
+          this._playNoise(0.07, 0.07, 0.12);
+          this._playTone(1244.51, 0.25, 'sine', 0.08, 0.24);
+          break;
+        case 'ex_yoga':
+          // Peaceful meditation chime
+          this._playTone(528, 0.28, 'sine', 0.07, 0);
+          this._playTone(660, 0.28, 'sine', 0.05, 0.16);
+          break;
+        case 'practice_home':
+          [523.25, 587.33, 659.25, 783.99].forEach((f, idx) =>
+            this._playTone(f, 0.09, 'triangle', 0.07, idx * 0.07)
+          );
+          break;
+        case 'social_cover':
+          this._playNoise(0.06, 0.05, 0);
+          this._playTone(987.77, 0.1, 'sine', 0.07, 0.1);
+          this._playTone(1318.51, 0.15, 'sine', 0.07, 0.19);
+          break;
+        case 'record_studio':
+          this._playTone(1000, 0.04, 'sine', 0.06, 0);
+          this._playTone(1000, 0.04, 'sine', 0.06, 0.12);
+          this._playTone(523.25, 0.22, 'triangle', 0.07, 0.24);
+          this._playTone(659.25, 0.22, 'triangle', 0.06, 0.24);
+          break;
+        case 'rest_chill':
+          this._playTone(392, 0.18, 'sine', 0.06, 0);
+          this._playTone(493.88, 0.22, 'sine', 0.06, 0.14);
+          this._playTone(587.33, 0.26, 'sine', 0.05, 0.28);
+          break;
+        default:
+          this.confirm();
+      }
+    }
+
+    singNote(lane = 0, quality = 'perfect') {
+      const scale = [
+        [523.25, 587.33, 659.25, 783.99],
+        [659.25, 783.99, 880.0, 1046.5],
+        [587.33, 659.25, 783.99, 880.0],
+        [523.25, 659.25, 783.99, 1046.5],
+      ];
+      const phrase = scale[this.noteStep % scale.length];
+      const freq = phrase[lane % phrase.length];
+      this.noteStep += 1;
+
+      if (quality === 'perfect') {
+        this._playTone(freq, 0.18, 'triangle', 0.11, 0);
+        this._playTone(freq * 1.5, 0.12, 'sine', 0.04, 0.02);
+      } else {
+        this._playTone(freq, 0.14, 'triangle', 0.08, 0);
+      }
+    }
+
+    missNote() {
+      this._playTone(150, 0.12, 'sawtooth', 0.05, 0, 110);
+    }
+
+    toggleSfx() {
+      this.sfxMuted = !this.sfxMuted;
+      if (this.sfxMuted) {
+        this.stopBgm(false);
+      } else if (this.bgmEnabled) {
+        this.startBgm();
+      }
+      this._savePrefs();
+      return !this.sfxMuted;
+    }
+
+    toggleBgm() {
+      this.bgmEnabled = !this.bgmEnabled;
+      if (this.bgmEnabled) {
+        this.sfxMuted = false;
+        this.startBgm();
+      } else {
+        this.stopBgm(true);
+      }
+      this._savePrefs();
+      return this.bgmEnabled;
+    }
+
+    startBgm() {
+      if (this.bgmTimer || this.sfxMuted || !this.bgmEnabled) return;
+      this.ensureContext();
+      const melody = [
+        523.25, 0, 659.25, 783.99, 659.25, 0, 587.33, 523.25,
+        440.0, 0, 523.25, 659.25, 587.33, 0, 392.0, 0,
+        523.25, 587.33, 659.25, 0, 783.99, 659.25, 587.33, 523.25,
+        440.0, 523.25, 587.33, 0, 523.25, 0, 392.0, 0,
+      ];
+      const bass = [
+        130.81, 0, 196.0, 0, 146.83, 0, 196.0, 0,
+        110.0, 0, 164.81, 0, 98.0, 0, 146.83, 0,
+        130.81, 0, 196.0, 0, 146.83, 0, 196.0, 0,
+        110.0, 0, 146.83, 0, 130.81, 0, 98.0, 0,
+      ];
+      this.bgmTimer = setInterval(() => {
+        if (this.sfxMuted || !this.bgmEnabled) return;
+        const idx = this.bgmStep % melody.length;
+        const m = melody[idx];
+        const b = bass[idx];
+        if (m > 0) this._playTone(m, 0.16, 'triangle', 0.022, 0);
+        if (b > 0) this._playTone(b, 0.2, 'sine', 0.026, 0);
+        this.bgmStep += 1;
+      }, 270);
+    }
+
+    stopBgm(save = true) {
+      if (this.bgmTimer) {
+        clearInterval(this.bgmTimer);
+        this.bgmTimer = null;
+      }
+      if (save) this._savePrefs();
+    }
+  }
+
+  global.RetroAudio = new RetroAudio();
+})(window);
+
+
+// === pixelArt.js ===
+/**
+ * Pixel Art Scene & Character Renderer
+ * Draws crisp 240x135 retro pixel art scaled cleanly with imageSmoothingEnabled = false.
+ * Supports 11 distinct scenes, job/workout outfits, and dynamic body weight sprites (slim/fit/chubby/fat)!
+ */
+(function (global) {
+  'use strict';
+
+  const WIDTH = 240;
+  const HEIGHT = 135;
+
+  const APPEARANCES = {
+    rose: {
+      label: 'เมโลดี้ (ผมชมพู-เสื้อฮู้ดฟ้า)',
+      hair: '#ff6b9d',
+      hairDark: '#c94173',
+      shirt: '#4ea8de',
+      shirtDark: '#2b6cb0',
+      skin: '#ffd6b0',
+      skinShade: '#e8b288',
+      pants: '#2d3748',
+    },
+    sunny: {
+      label: 'ซันนี่ (ผมทอง-แจ็คเก็ตส้ม)',
+      hair: '#ffd166',
+      hairDark: '#d49a2a',
+      shirt: '#f77f00',
+      shirtDark: '#b85400',
+      skin: '#ffe0bd',
+      skinShade: '#e5b88c',
+      pants: '#264653',
+    },
+    mint: {
+      label: 'มินท์ (ผมน้ำตาล-เสื้อเขียวมินท์)',
+      hair: '#6d4c41',
+      hairDark: '#432c24',
+      shirt: '#2ec4b6',
+      shirtDark: '#19857b',
+      skin: '#ffdbb8',
+      skinShade: '#dfac82',
+      pants: '#1d2d44',
+    },
+    star: {
+      label: 'สตาร์ (ผมม่วง-สตรีทดำ)',
+      hair: '#a663cc',
+      hairDark: '#6f3896',
+      shirt: '#3d348b',
+      shirtDark: '#241e5c',
+      skin: '#fcd5b5',
+      skinShade: '#dda882',
+      pants: '#18181b',
+    },
+  };
+
+  const CHAR_IDLE = [
+    '....HHHH....',
+    '...HHHHHH...',
+    '..HHHhHHHH..',
+    '..HHSSSSHH..',
+    '..HSSESSES..',
+    '..HSSSSSSS..',
+    '...SSssSS...',
+    '..BBBBBBBB..',
+    '.BBbBBBBbBB.',
+    '.SBbBBBBbBS.',
+    '.SSBBBBBBSS.',
+    '...PPPPPP...',
+    '...PP..PP...',
+    '...PP..PP...',
+    '..FFF..FFF..',
+    '............',
+  ];
+
+  const CHAR_CHUBBY = [
+    '....HHHH....',
+    '...HHHHHH...',
+    '..HHHhHHHH..',
+    '..HHSSSSHH..',
+    '..HSSESSES..',
+    '.HHSSSSSSHH.',
+    '..SSSssSSS..',
+    '.BBBBBBBBBB.',
+    'BBBbBBBBbBBB',
+    'SBBbBBBBbBBS',
+    '.SBBBBBBBBS.',
+    '..PPPPPPPP..',
+    '...PP..PP...',
+    '...PP..PP...',
+    '..FFF..FFF..',
+    '............',
+  ];
+
+  const CHAR_FAT = [
+    '....HHHH....',
+    '...HHHHHH...',
+    '..HHHhHHHH..',
+    '.HHHSSSSHHH.',
+    '.HHSSESSESH.',
+    '.HSSSSSSSSS.',
+    '.SSSSssSSSS.',
+    'BBBBBBBBBBBB',
+    'BBBbBBBBbBBB',
+    'SBBbBBBBbBBS',
+    'BBBBBBBBBBBB',
+    '.PPPPPPPPPP.',
+    '..PPP..PPP..',
+    '..PPP..PPP..',
+    '.FFFF..FFFF.',
+    '............',
+  ];
+
+  const CHAR_SLIM = [
+    '....HHHH....',
+    '...HHHHHH...',
+    '..HHHhHHHH..',
+    '..HHSSSSHH..',
+    '..HSSESSES..',
+    '...SSSSSS...',
+    '....SssS....',
+    '...BBBBBB...',
+    '..BBbBBbBB..',
+    '.SBbBBBBbBS.',
+    '.S..BBBB..S.',
+    '....PPPP....',
+    '...PP..PP...',
+    '...PP..PP...',
+    '..FFF..FFF..',
+    '............',
+  ];
+
+  const CHAR_SING = [
+    '....HHHH....',
+    '...HHHHHH...',
+    '..HHHhHHHH..',
+    '..HHSSSSHH..',
+    '..HSSESSES..',
+    '..HSSS0SSS..',
+    '...SSssSS...',
+    '..BBBBBBBB..',
+    '.BBbBBBBbBSM',
+    '.SBbBBBBbBM.',
+    '...BBBBBB...',
+    '...PPPPPP...',
+    '...PP..PP...',
+    '..PP....PP..',
+    '.FFF....FFF.',
+    '............',
+  ];
+
+  const CHAR_TRAFFIC = [
+    '....HHHH....',
+    '...HHHHHH...',
+    '..HHHhHHHH..',
+    '..HHSSSSHH..',
+    '..HSSESSES..',
+    '..HSSSSSSS..',
+    '...SSssSS...',
+    '..BBBBBBBB..',
+    '.BBbVVVVbBBS',
+    '.SBbBBBBbBS.',
+    '....RRRR....',
+    '...PPPPPP...',
+    '...PP..PP...',
+    '...PP..PP...',
+    '..FFF..FFF..',
+    '............',
+  ];
+
+  const CHAR_OFFICE = [
+    '....HHHH....',
+    '...HHHHHH...',
+    '..HHHhHHHH..',
+    '..HHSSSSHH..',
+    '..HSSESSES..',
+    '..HSSSSSSS..',
+    '...SSssSS...',
+    '..BBBTBBBB..',
+    '.BBbBTBbBBB.',
+    '.SBbBTBbBBS.',
+    '.SSBBTBBBSS.',
+    '...PPPPPP...',
+    '...PP..PP...',
+    '...PP..PP...',
+    '..FFF..FFF..',
+    '............',
+  ];
+
+  const CHAR_RIDER = [
+    '...MMMMMM...',
+    '..MMMMMMMM..',
+    '..MMGGGGMM..',
+    '..MMSSSSMM..',
+    '..MSSESSES..',
+    '...SSssSS...',
+    '..BBBBBBBB..',
+    '.BBbBBBBbBB.',
+    '.SBbBBBBbBS.',
+    '..BBBBBBBB..',
+    '...PPPPPP...',
+    '...PP..PP...',
+    '..FFF..FFF..',
+    '............',
+    '............',
+    '............',
+  ];
+
+  const CHAR_SPORT = [
+    '....HHHH....',
+    '...RRRRRR...',
+    '..HHSSSSHH..',
+    '..HSSESSES..',
+    '..HSSSSSSS..',
+    '...SSssSS...',
+    '..BBBBBBBB..',
+    '.SBbBBBBbBS.',
+    '.S.BBBBBB.S.',
+    '...PPPPPP...',
+    '...PP..PP...',
+    '..SS....SS..',
+    '..FFF..FFF..',
+    '............',
+    '............',
+    '............',
+  ];
+
+  const CHAR_SLEEP = [
+    '............',
+    '............',
+    '............',
+    '............',
+    '............',
+    '............',
+    '............',
+    '............',
+    '..HHHH......',
+    '.HHSSSSBBBB.',
+    '.HSSSSsBBBB.',
+    '..SSSSBBBBP.',
+    '............',
+    '............',
+    '............',
+    '............',
+  ];
+
+  function px(ctx, x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
+  }
+
+  function drawSky(ctx, x, y, w, h, timeOfDay, tick) {
+    let bands;
+    if (timeOfDay === 'morning') {
+      bands = ['#56ccf2', '#7ad7f5', '#a6e4f7', '#d2f3fc'];
+    } else if (timeOfDay === 'evening') {
+      bands = ['#4a2564', '#9e3b64', '#e06d53', '#f7b267'];
+    } else {
+      bands = ['#0d1326', '#162040', '#1f2e57', '#2a3d6e'];
+    }
+    const bh = Math.ceil(h / bands.length);
+    bands.forEach((col, i) => {
+      px(ctx, x, y + i * bh, w, bh + 1, col);
+    });
+
+    if (timeOfDay === 'night') {
+      const stars = [
+        [12, 8], [34, 14], [58, 6], [85, 19], [118, 9],
+        [148, 16], [176, 7], [202, 13], [225, 9],
+      ];
+      stars.forEach(([sx, sy], idx) => {
+        if (sx >= x && sx < x + w && sy >= y && sy < y + h) {
+          const bright = (Math.floor(tick / 12) + idx) % 3 !== 0;
+          px(ctx, sx, sy, 1, 1, bright ? '#fff9c4' : '#7b8cde');
+        }
+      });
+      if (w > 60) {
+        px(ctx, x + w - 26, y + 8, 8, 8, '#ffe680');
+        px(ctx, x + w - 23, y + 7, 6, 6, bands[0]);
+      }
+    } else {
+      const sunCol = timeOfDay === 'morning' ? '#fff3a1' : '#ff7b54';
+      if (w > 60) {
+        px(ctx, x + w - 28, y + 10, 10, 10, sunCol);
+      }
+      const shift = Math.floor(tick / 18) % (w + 30);
+      const cx = x + ((shift + 20) % Math.max(40, w - 16));
+      const cloudCol = timeOfDay === 'morning' ? '#ffffff' : '#f4a28c';
+      px(ctx, cx, y + 12, 14, 4, cloudCol);
+      px(ctx, cx + 3, y + 9, 8, 3, cloudCol);
+    }
+  }
+
+  function drawSkyline(ctx, timeOfDay) {
+    const buildings = [
+      [0, 36, 28, 42, '#22223b'],
+      [28, 26, 24, 52, '#2b2d42'],
+      [52, 42, 30, 36, '#1d1e2c'],
+      [82, 20, 26, 58, '#2b2d42'],
+      [108, 38, 34, 40, '#22223b'],
+      [142, 28, 28, 50, '#252440'],
+      [170, 40, 32, 38, '#1d1e2c'],
+      [202, 24, 38, 54, '#2b2d42'],
+    ];
+    buildings.forEach(([bx, by, bw, bh, col]) => {
+      px(ctx, bx, by, bw, bh, col);
+      for (let wy = by + 6; wy < 72; wy += 8) {
+        for (let wx = bx + 4; wx < bx + bw - 5; wx += 7) {
+          if ((wx + wy) % 3 !== 0) {
+            px(ctx, wx, wy, 3, 4, timeOfDay === 'morning' ? '#6c757d' : '#ffd166');
+          }
+        }
+      }
+    });
+  }
+
+  function drawCar(ctx, x, y, bodyCol, darkCol, headlightsOn) {
+    px(ctx, x + 6, y, 22, 8, bodyCol);
+    px(ctx, x + 9, y + 2, 7, 5, '#90e0ef');
+    px(ctx, x + 18, y + 2, 7, 5, '#90e0ef');
+    px(ctx, x, y + 8, 36, 10, bodyCol);
+    px(ctx, x, y + 15, 36, 3, darkCol);
+    px(ctx, x + 5, y + 16, 7, 6, '#111827');
+    px(ctx, x + 7, y + 18, 3, 2, '#9ca3af');
+    px(ctx, x + 24, y + 16, 7, 6, '#111827');
+    px(ctx, x + 26, y + 18, 3, 2, '#9ca3af');
+    if (headlightsOn) {
+      px(ctx, x + 34, y + 10, 3, 3, '#fff3b0');
+      ctx.fillStyle = 'rgba(255, 243, 176, 0.25)';
+      ctx.fillRect(x + 37, y + 9, 14, 6);
+    } else {
+      px(ctx, x + 34, y + 10, 2, 3, '#ffd166');
+    }
+  }
+
+  function drawSprite(ctx, matrix, palette, x, y, scale = 2, flip = false) {
+    for (let row = 0; row < matrix.length; row++) {
+      const line = matrix[row];
+      for (let col = 0; col < line.length; col++) {
+        const ch = line[col];
+        if (ch === '.') continue;
+        const drawCol = flip ? line.length - 1 - col : col;
+        const color = palette[ch];
+        if (color) {
+          px(ctx, x + drawCol * scale, y + row * scale, scale, scale, color);
+        }
+      }
+    }
+  }
+
+  function drawMusicNote(ctx, x, y, color) {
+    px(ctx, x, y + 3, 2, 2, color);
+    px(ctx, x + 2, y, 1, 4, color);
+    px(ctx, x + 2, y, 3, 1, color);
+  }
+
+  class PixelStage {
+    constructor(canvas) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext('2d');
+      this.canvas.width = WIDTH;
+      this.canvas.height = HEIGHT;
+      this.ctx.imageSmoothingEnabled = false;
+
+      this.scene = 'bedroom';
+      this.pose = 'idle';
+      this.timeOfDay = 'morning';
+      this.appearanceKey = 'rose';
+      this.upgrades = {};
+      this.fame = 0;
+      this.weight = 60;
+      this.tick = 0;
+      this.particles = [];
+      this.rafId = null;
+      this.lastFrame = 0;
+    }
+
+    setState({ scene, pose, timeOfDay, appearanceKey, upgrades, fame, weight }) {
+      if (scene) this.scene = scene;
+      if (pose) this.pose = pose;
+      if (timeOfDay) this.timeOfDay = timeOfDay;
+      if (appearanceKey && APPEARANCES[appearanceKey]) this.appearanceKey = appearanceKey;
+      if (upgrades) this.upgrades = upgrades;
+      if (typeof fame === 'number') this.fame = fame;
+      if (typeof weight === 'number') this.weight = weight;
+    }
+
+    spawnBurst(type = 'note') {
+      const colors = {
+        note: ['#ffd166', '#ff6b9d', '#72efdd'],
+        coin: ['#ffd166', '#ffbe0b'],
+        heart: ['#ff4d6d', '#ff758f'],
+        star: ['#ffe66d', '#a0c4ff'],
+        sweat: ['#4cc9f0', '#90e0ef'],
+      };
+      const cols = colors[type] || colors.note;
+      for (let i = 0; i < 6; i++) {
+        this.particles.push({
+          type,
+          x: 105 + Math.random() * 34,
+          y: 66 + Math.random() * 14,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: -0.45 - Math.random() * 0.5,
+          life: 45 + Math.floor(Math.random() * 20),
+          color: cols[i % cols.length],
+        });
+      }
+    }
+
+    start() {
+      if (this.rafId) return;
+      const loop = (ts) => {
+        if (ts - this.lastFrame >= 66) {
+          this.lastFrame = ts;
+          this.tick += 1;
+          this.render();
+        }
+        this.rafId = requestAnimationFrame(loop);
+      };
+      this.rafId = requestAnimationFrame(loop);
+    }
+
+    stop() {
+      if (this.rafId) {
+        cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+      }
+    }
+
+    render() {
+      const ctx = this.ctx;
+      ctx.clearRect(0, 0, WIDTH, HEIGHT);
+
+      switch (this.scene) {
+        case 'street':
+          this._drawStreet(ctx);
+          break;
+        case 'parking':
+          this._drawParking(ctx);
+          break;
+        case 'office':
+          this._drawOffice(ctx);
+          break;
+        case 'delivery':
+          this._drawDelivery(ctx);
+          break;
+        case 'mart':
+          this._drawMart(ctx);
+          break;
+        case 'cafe':
+          this._drawCafe(ctx);
+          break;
+        case 'studio':
+          this._drawStudio(ctx);
+          break;
+        case 'stage':
+          this._drawConcertStage(ctx);
+          break;
+        case 'park':
+          this._drawPark(ctx);
+          break;
+        case 'gym':
+          this._drawGym(ctx);
+          break;
+        case 'bedroom':
+        default:
+          this._drawBedroom(ctx);
+          break;
+      }
+
+      this._drawCharacter(ctx);
+      this._drawParticles(ctx);
+    }
+
+    _drawBedroom(ctx) {
+      px(ctx, 0, 0, WIDTH, 92, '#3b3355');
+      px(ctx, 0, 88, WIDTH, 4, '#2a2240');
+      px(ctx, 0, 92, WIDTH, 43, '#7f4f24');
+      for (let x = 0; x < WIDTH; x += 24) {
+        px(ctx, x, 92, 1, 43, '#582f0e');
+      }
+      px(ctx, 76, 102, 88, 22, this.pose === 'yoga' ? '#2ec4b6' : '#9d4edd');
+      px(ctx, 80, 105, 80, 16, this.pose === 'yoga' ? '#56cfe1' : '#c77dff');
+
+      px(ctx, 90, 16, 56, 42, '#221c35');
+      drawSky(ctx, 93, 19, 50, 36, this.timeOfDay, this.tick);
+      px(ctx, 117, 19, 2, 36, '#3a2d54');
+      px(ctx, 93, 36, 50, 2, '#3a2d54');
+
+      px(ctx, 26, 22, 26, 32, '#f8f9fa');
+      px(ctx, 28, 24, 22, 28, '#e63946');
+      drawMusicNote(ctx, 36, 34, '#ffd166');
+
+      for (let x = 10; x < WIDTH - 10; x += 14) {
+        const glow = (Math.floor(this.tick / 8) + x) % 2 === 0 ? '#ffe066' : '#ff9f1c';
+        px(ctx, x, 6 + (x % 28 === 0 ? 1 : 0), 2, 2, glow);
+      }
+
+      px(ctx, 10, 74, 58, 22, '#5e503f');
+      px(ctx, 12, 68, 16, 10, '#f8edeb');
+      px(ctx, 26, 70, 40, 14, '#e07a5f');
+
+      px(ctx, 174, 68, 54, 6, '#9c6644');
+      px(ctx, 178, 74, 4, 20, '#7f5539');
+      px(ctx, 220, 74, 4, 20, '#7f5539');
+      px(ctx, 190, 52, 24, 16, '#1f2937');
+      px(ctx, 192, 54, 20, 12, this.pose === 'social' ? '#4cc9f0' : '#3a86ff');
+
+      if (this.pose === 'social' || this.upgrades.mic) {
+        px(ctx, 180, 46, 2, 22, '#adb5bd');
+        px(ctx, 177, 38, 8, 8, '#e9ecef');
+        px(ctx, 179, 40, 4, 4, '#2b2d42');
+      }
+
+      if (this.upgrades.guitar) {
+        px(ctx, 154, 66, 8, 24, '#bc6c25');
+        px(ctx, 156, 54, 4, 14, '#603808');
+        px(ctx, 156, 76, 4, 4, '#281805');
+      }
+    }
+
+    _drawPark(ctx) {
+      drawSky(ctx, 0, 0, WIDTH, 76, this.timeOfDay, this.tick);
+      // Distant hills & pond
+      px(ctx, 0, 68, WIDTH, 14, '#2d6a4f');
+      px(ctx, 0, 82, WIDTH, 18, '#40916c');
+      // Sparkling pond
+      px(ctx, 164, 78, 64, 14, '#0077b6');
+      const shimmer = Math.floor(this.tick / 6) % 8;
+      px(ctx, 172 + shimmer * 3, 83, 6, 1, '#90e0ef');
+      px(ctx, 190 - shimmer * 2, 87, 8, 1, '#caf0f8');
+
+      // Pixel Trees
+      [24, 72, 148, 212].forEach((tx, idx) => {
+        px(ctx, tx + 4, 58, 5, 22, '#6b4226');
+        px(ctx, tx - 3, 42, 19, 18, idx % 2 === 0 ? '#1b4332' : '#2d6a4f');
+        px(ctx, tx, 36, 13, 8, '#52b788');
+      });
+
+      // Red jogging track path
+      px(ctx, 0, 100, WIDTH, 35, '#b54434');
+      px(ctx, 0, 100, WIDTH, 2, '#f4a261');
+      px(ctx, 0, 117, WIDTH, 1, '#f4a261');
+
+      // Park bench
+      px(ctx, 32, 86, 26, 4, '#a47148');
+      px(ctx, 34, 90, 22, 4, '#7f4f24');
+      px(ctx, 36, 94, 2, 6, '#343a40');
+      px(ctx, 52, 94, 2, 6, '#343a40');
+    }
+
+    _drawGym(ctx) {
+      // Gym wall & big mirror
+      px(ctx, 0, 0, WIDTH, 92, '#1f2937');
+      px(ctx, 20, 12, 120, 62, '#334155');
+      px(ctx, 23, 15, 114, 56, '#475569');
+      // Diagonal mirror reflection lines
+      px(ctx, 34, 20, 2, 40, '#64748b');
+      px(ctx, 40, 20, 1, 40, '#94a3b8');
+
+      // Rubber gym mat floor
+      px(ctx, 0, 92, WIDTH, 43, '#111827');
+      for (let x = 0; x < WIDTH; x += 18) {
+        px(ctx, x, 92, 1, 43, '#1e293b');
+      }
+
+      // Barbell Squat Rack on left
+      px(ctx, 28, 36, 3, 56, '#94a3b8');
+      px(ctx, 58, 36, 3, 56, '#94a3b8');
+      px(ctx, 22, 52, 44, 3, '#e2e8f0');
+      px(ctx, 20, 47, 5, 13, '#ef4444');
+      px(ctx, 63, 47, 5, 13, '#ef4444');
+
+      // Hanging Punching Bag on right
+      px(ctx, 184, 0, 2, 26, '#94a3b8');
+      const bagSway = this.pose === 'boxing' ? Math.floor(Math.sin(this.tick * 0.5) * 2) : 0;
+      px(ctx, 177 + bagSway, 26, 16, 42, '#dc2626');
+      px(ctx, 177 + bagSway, 34, 16, 4, '#111827');
+
+      // Treadmill
+      px(ctx, 140, 74, 32, 16, '#334155');
+      px(ctx, 164, 54, 4, 24, '#64748b');
+      px(ctx, 158, 50, 12, 6, '#38bdf8');
+    }
+
+    _drawStreet(ctx) {
+      drawSky(ctx, 0, 0, WIDTH, 78, this.timeOfDay, this.tick);
+      drawSkyline(ctx, this.timeOfDay);
+
+      px(ctx, 0, 78, WIDTH, 26, '#6c757d');
+      px(ctx, 0, 78, WIDTH, 2, '#adb5bd');
+      px(ctx, 0, 104, WIDTH, 31, '#2b2d42');
+      for (let x = 8; x < WIDTH; x += 28) {
+        px(ctx, x, 118, 14, 3, '#ffd166');
+      }
+
+      px(ctx, 38, 34, 3, 48, '#343a40');
+      px(ctx, 38, 34, 10, 3, '#343a40');
+      px(ctx, 44, 37, 4, 4, '#ffe66d');
+
+      px(ctx, 144, 92, 20, 10, '#582f0e');
+      px(ctx, 146, 94, 16, 6, '#9e2a2b');
+      px(ctx, 149, 96, 2, 2, '#ffd166');
+      px(ctx, 155, 95, 2, 2, '#ffd166');
+
+      const listeners = this.fame >= 45 ? 4 : this.fame >= 15 ? 2 : 1;
+      const spots = [176, 196, 64, 214];
+      for (let i = 0; i < listeners; i++) {
+        const ax = spots[i];
+        const bob = (Math.floor(this.tick / 6) + i) % 2;
+        px(ctx, ax, 78 + bob, 10, 10, '#14213d');
+        px(ctx, ax - 1, 88 + bob, 12, 16, i % 2 === 0 ? '#3d5a80' : '#b56576');
+      }
+    }
+
+    _drawParking(ctx) {
+      drawSky(ctx, 0, 0, WIDTH, 78, this.timeOfDay, this.tick);
+      drawSkyline(ctx, this.timeOfDay);
+
+      px(ctx, 0, 78, WIDTH, 10, '#9ca3af');
+      px(ctx, 0, 88, WIDTH, 47, '#334155');
+      for (let x = 22; x < WIDTH; x += 58) {
+        px(ctx, x, 92, 2, 36, '#e2e8f0');
+      }
+
+      px(ctx, 28, 38, 2, 42, '#475569');
+      px(ctx, 21, 24, 16, 16, '#1d4ed8');
+      px(ctx, 22, 25, 14, 14, '#2563eb');
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 10px monospace';
+      ctx.fillText('P', 26, 35);
+
+      [82, 152].forEach((cx) => {
+        px(ctx, cx, 88, 6, 2, '#ea580c');
+        px(ctx, cx + 1, 83, 4, 5, '#f97316');
+        px(ctx, cx + 1, 85, 4, 2, '#ffffff');
+        px(ctx, cx + 2, 80, 2, 3, '#f97316');
+      });
+
+      const lightsOn = this.timeOfDay !== 'morning';
+      const carSlide = Math.floor(this.tick / 14) % 2;
+      drawCar(ctx, 34 + carSlide, 96, '#ef4444', '#b91c1c', lightsOn);
+      drawCar(ctx, 168, 98, '#3b82f6', '#1d4ed8', lightsOn);
+
+      px(ctx, 218, 30, 3, 52, '#343a40');
+      px(ctx, 210, 30, 10, 3, '#343a40');
+      px(ctx, 210, 33, 4, 4, '#ffe66d');
+    }
+
+    _drawOffice(ctx) {
+      px(ctx, 0, 0, WIDTH, 92, '#cbd5e1');
+      px(ctx, 0, 88, WIDTH, 4, '#94a3b8');
+      px(ctx, 0, 92, WIDTH, 43, '#334155');
+      for (let x = 0; x < WIDTH; x += 20) {
+        px(ctx, x, 92, 1, 43, '#1e293b');
+      }
+
+      px(ctx, 18, 14, 96, 52, '#475569');
+      drawSky(ctx, 21, 17, 90, 46, this.timeOfDay, this.tick);
+      px(ctx, 26, 36, 16, 27, '#1e293b');
+      px(ctx, 48, 28, 20, 35, '#0f172a');
+      px(ctx, 76, 40, 24, 23, '#334155');
+      px(ctx, 65, 17, 2, 46, '#475569');
+
+      px(ctx, 134, 16, 86, 42, '#64748b');
+      px(ctx, 136, 18, 82, 38, '#f8fafc');
+      px(ctx, 144, 44, 8, 8, '#3b82f6');
+      px(ctx, 156, 36, 8, 16, '#10b981');
+      px(ctx, 168, 28, 8, 24, '#f59e0b');
+      px(ctx, 182, 25, 28, 3, '#ef4444');
+      px(ctx, 182, 32, 22, 2, '#64748b');
+
+      px(ctx, 42, 76, 156, 8, '#a16207');
+      px(ctx, 46, 84, 6, 20, '#713f12');
+      px(ctx, 188, 84, 6, 20, '#713f12');
+      px(ctx, 148, 54, 30, 20, '#0f172a');
+      px(ctx, 150, 56, 26, 14, '#38bdf8');
+      px(ctx, 152, 58, 18, 2, '#ffffff');
+      px(ctx, 152, 62, 12, 2, '#fde047');
+      px(ctx, 160, 74, 6, 2, '#475569');
+      px(ctx, 64, 69, 6, 7, '#f8fafc');
+      px(ctx, 65, 70, 4, 2, '#78350f');
+    }
+
+    _drawDelivery(ctx) {
+      drawSky(ctx, 0, 0, WIDTH, 74, this.timeOfDay, this.tick);
+      drawSkyline(ctx, this.timeOfDay);
+
+      px(ctx, 0, 74, WIDTH, 14, '#94a3b8');
+      px(ctx, 0, 88, WIDTH, 47, '#1e293b');
+      const dashShift = (this.tick * 4) % 32;
+      for (let x = -dashShift; x < WIDTH; x += 32) {
+        px(ctx, x, 110, 16, 3, '#ffd166');
+      }
+
+      px(ctx, 204, 28, 3, 50, '#334155');
+      px(ctx, 200, 16, 11, 22, '#0f172a');
+      const greenLight = Math.floor(this.tick / 20) % 2 === 0;
+      px(ctx, 203, 19, 5, 5, greenLight ? '#450a0a' : '#ef4444');
+      px(ctx, 203, 29, 5, 5, greenLight ? '#22c55e' : '#052e16');
+
+      const sx = 94;
+      const sy = 88 + (this.tick % 2);
+      px(ctx, sx - 2, sy - 4, 14, 12, '#10b981');
+      px(ctx, sx, sy - 2, 10, 3, '#ffffff');
+      px(ctx, sx + 4, sy + 8, 28, 7, '#0f766e');
+      px(ctx, sx + 26, sy - 2, 5, 12, '#334155');
+      px(ctx, sx + 30, sy, 3, 3, '#fde047');
+      px(ctx, sx + 3, sy + 13, 8, 8, '#09090b');
+      px(ctx, sx + 25, sy + 13, 8, 8, '#09090b');
+    }
+
+    _drawMart(ctx) {
+      px(ctx, 0, 0, WIDTH, 92, '#f1f5f9');
+      px(ctx, 0, 0, WIDTH, 14, '#16a34a');
+      px(ctx, 0, 14, WIDTH, 4, '#f97316');
+
+      px(ctx, 18, 22, 34, 16, '#0f172a');
+      ctx.fillStyle = '#4ade80';
+      ctx.font = 'bold 9px monospace';
+      ctx.fillText('24H', 26, 33);
+
+      px(ctx, 152, 22, 74, 58, '#cbd5e1');
+      px(ctx, 156, 26, 30, 50, '#0284c7');
+      px(ctx, 192, 26, 30, 50, '#0369a1');
+      for (let row = 32; row <= 64; row += 12) {
+        for (let col = 159; col < 183; col += 6) {
+          px(ctx, col, row, 4, 7, col % 12 === 3 ? '#f43f5e' : '#facc15');
+        }
+        for (let col = 195; col < 219; col += 6) {
+          px(ctx, col, row, 4, 7, col % 12 === 3 ? '#4ade80' : '#fb923c');
+        }
+      }
+
+      px(ctx, 14, 46, 56, 40, '#64748b');
+      for (let sy = 50; sy <= 76; sy += 12) {
+        px(ctx, 16, sy + 7, 52, 2, '#334155');
+        for (let sx = 18; sx < 64; sx += 9) {
+          px(ctx, sx, sy, 6, 6, (sx + sy) % 2 === 0 ? '#ef4444' : '#a855f7');
+        }
+      }
+
+      px(ctx, 0, 92, WIDTH, 43, '#e2e8f0');
+      for (let x = 0; x < WIDTH; x += 16) {
+        px(ctx, x, 92, 1, 43, '#cbd5e1');
+      }
+
+      px(ctx, 68, 76, 86, 26, '#e2e8f0');
+      px(ctx, 66, 74, 90, 4, '#16a34a');
+      px(ctx, 126, 60, 18, 14, '#334155');
+      px(ctx, 129, 63, 12, 5, '#4ade80');
+    }
+
+    _drawCafe(ctx) {
+      px(ctx, 0, 0, WIDTH, 90, '#4a3525');
+      px(ctx, 0, 90, WIDTH, 45, '#d4a373');
+      for (let y = 90; y < HEIGHT; y += 10) {
+        for (let x = (y % 20 === 0 ? 0 : 10); x < WIDTH; x += 20) {
+          px(ctx, x, y, 10, 10, '#bc8a5f');
+        }
+      }
+
+      px(ctx, 74, 14, 92, 34, '#2b2d42');
+      px(ctx, 76, 16, 88, 30, '#1b4332');
+      px(ctx, 82, 22, 36, 3, '#fefae0');
+      px(ctx, 82, 29, 52, 2, '#ffd166');
+      px(ctx, 82, 35, 44, 2, '#ffd166');
+
+      [48, 192].forEach((lx) => {
+        px(ctx, lx, 0, 1, 20, '#1f2937');
+        px(ctx, lx - 5, 20, 11, 5, '#e76f51');
+        px(ctx, lx - 2, 25, 5, 3, '#ffe66d');
+      });
+
+      px(ctx, 152, 54, 34, 22, '#adb5bd');
+      px(ctx, 156, 58, 26, 8, '#495057');
+      const steamY = 46 - (Math.floor(this.tick / 5) % 6);
+      px(ctx, 164, steamY, 2, 3, '#f8f9fa');
+      px(ctx, 170, steamY - 2, 2, 3, '#f8f9fa');
+
+      px(ctx, 20, 76, 200, 26, '#7f5539');
+      px(ctx, 18, 74, 204, 4, '#b08968');
+    }
+
+    _drawStudio(ctx) {
+      px(ctx, 0, 0, WIDTH, 94, '#181826');
+      for (let y = 12; y < 86; y += 10) {
+        for (let x = 10; x < 70; x += 10) {
+          px(ctx, x, y, 8, 8, '#26263a');
+        }
+      }
+      px(ctx, 84, 16, 128, 48, '#0f172a');
+      px(ctx, 82, 14, 132, 2, '#475569');
+      px(ctx, 82, 64, 132, 2, '#475569');
+      for (let i = 0; i < 16; i++) {
+        const barH = 4 + ((Math.floor(this.tick / 2) + i * 3) % 16);
+        const col = barH > 14 ? '#ff4d6d' : barH > 9 ? '#ffd166' : '#06d6a0';
+        px(ctx, 96 + i * 6, 54 - barH, 4, barH, col);
+      }
+
+      px(ctx, 0, 94, WIDTH, 41, '#2b2d42');
+      px(ctx, 138, 60, 2, 42, '#adb5bd');
+      px(ctx, 132, 102, 14, 2, '#6c757d');
+      px(ctx, 135, 52, 8, 10, '#e9ecef');
+      px(ctx, 130, 54, 4, 8, '#111827');
+
+      px(ctx, 20, 82, 54, 20, '#334155');
+      px(ctx, 24, 78, 46, 5, '#1e293b');
+      for (let i = 0; i < 6; i++) {
+        px(ctx, 27 + i * 7, 79, 2, 2, i % 2 === 0 ? '#2ec4b6' : '#ff9f1c');
+      }
+    }
+
+    _drawConcertStage(ctx) {
+      px(ctx, 0, 0, WIDTH, 92, '#0b091a');
+      px(ctx, 44, 12, 152, 56, '#1a1033');
+      for (let i = 0; i < 18; i++) {
+        const h = 8 + ((Math.floor(this.tick / 2) + i * 5) % 28);
+        px(ctx, 50 + i * 8, 62 - h, 5, h, i % 2 === 0 ? '#ff006e' : '#3a86ff');
+      }
+
+      const sway = Math.floor(Math.sin(this.tick * 0.15) * 14);
+      ctx.fillStyle = 'rgba(255, 230, 109, 0.16)';
+      ctx.beginPath();
+      ctx.moveTo(40, 0);
+      ctx.lineTo(100 + sway, 95);
+      ctx.lineTo(135 + sway, 95);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(114, 239, 221, 0.14)';
+      ctx.beginPath();
+      ctx.moveTo(200, 0);
+      ctx.lineTo(110 - sway, 95);
+      ctx.lineTo(145 - sway, 95);
+      ctx.closePath();
+      ctx.fill();
+
+      px(ctx, 0, 92, WIDTH, 18, '#2b193d');
+      px(ctx, 0, 92, WIDTH, 2, '#ff006e');
+      px(ctx, 14, 62, 22, 30, '#18181b');
+      px(ctx, 18, 67, 14, 10, '#3f3f46');
+      px(ctx, 204, 62, 22, 30, '#18181b');
+      px(ctx, 208, 67, 14, 10, '#3f3f46');
+
+      px(ctx, 0, 110, WIDTH, 25, '#090910');
+      for (let x = 6; x < WIDTH; x += 14) {
+        const jump = (Math.floor(this.tick / 3) + x) % 3;
+        px(ctx, x, 114 - jump, 9, 10, '#1e1b4b');
+        const stickCol = x % 28 === 6 ? '#ff4d6d' : '#4cc9f0';
+        px(ctx, x + 7, 108 - jump, 2, 6, stickCol);
+      }
+    }
+
+    _drawCharacter(ctx) {
+      const app = APPEARANCES[this.appearanceKey] || APPEARANCES.rose;
+      const isSinging = this.pose === 'singing' || this.pose === 'practicing' || this.pose === 'celebrate';
+      const isSleeping = this.pose === 'resting' && this.scene === 'bedroom';
+      const isWorkout = this.scene === 'park' || this.scene === 'gym' || this.pose === 'exercise' || this.pose === 'boxing' || this.pose === 'yoga';
+
+      let shirt = app.shirt;
+      let shirtDark = app.shirtDark;
+      let pants = app.pants;
+
+      // Body shape reacts dynamically to character weight!
+      let matrix = CHAR_IDLE;
+      if (this.weight >= 76) matrix = CHAR_FAT;
+      else if (this.weight >= 67) matrix = CHAR_CHUBBY;
+      else if (this.weight < 53) matrix = CHAR_SLIM;
+
+      if (isSinging) matrix = CHAR_SING;
+
+      if (this.scene === 'parking' || this.pose === 'traffic') {
+        shirt = '#f97316';
+        shirtDark = '#c2410c';
+        matrix = CHAR_TRAFFIC;
+      } else if (this.scene === 'office' || this.pose === 'office') {
+        shirt = '#f8fafc';
+        shirtDark = '#cbd5e1';
+        matrix = CHAR_OFFICE;
+      } else if (this.scene === 'delivery' || this.pose === 'rider') {
+        shirt = '#10b981';
+        shirtDark = '#047857';
+        matrix = CHAR_RIDER;
+      } else if (isWorkout) {
+        shirt = '#ef4444';
+        shirtDark = '#b91c1c';
+        pants = '#1e293b';
+        if (this.weight < 67) matrix = CHAR_SPORT;
+      } else if (this.scene === 'mart') {
+        shirt = '#2563eb';
+        shirtDark = '#1d4ed8';
+      } else if (this.scene === 'cafe' || this.pose === 'working') {
+        shirt = '#2d6a4f';
+        shirtDark = '#1b4332';
+      } else if (this.upgrades.outfit) {
+        shirt = '#7209b7';
+        shirtDark = '#480ca8';
+      }
+
+      const palette = {
+        H: app.hair,
+        h: app.hairDark,
+        S: app.skin,
+        s: app.skinShade,
+        E: '#111827',
+        '0': '#c9184a',
+        B: shirt,
+        b: shirtDark,
+        P: pants,
+        F: '#111827',
+        M: this.scene === 'delivery' ? '#059669' : '#e9ecef',
+        G: '#0f172a',
+        V: '#fde047',
+        R: '#ef4444',
+        T: '#1e3a8a',
+      };
+
+      if (this.tick % 32 === 0) {
+        palette.E = app.skinShade;
+      }
+
+      if (isSleeping) {
+        drawSprite(ctx, CHAR_SLEEP, palette, 22, 54, 2, false);
+        const zOffset = Math.floor(this.tick / 6) % 6;
+        ctx.fillStyle = '#a0c4ff';
+        ctx.font = 'bold 8px monospace';
+        ctx.fillText('Z', 44, 58 - zOffset);
+        ctx.fillText('z', 50, 52 - zOffset);
+        return;
+      }
+
+      let baseX = 108;
+      let baseY = 68;
+      if (this.scene === 'bedroom') {
+        baseX = 108;
+        baseY = this.pose === 'yoga' ? 76 : 74;
+      } else if (this.scene === 'cafe' || this.scene === 'mart') {
+        baseX = 92;
+        baseY = 54;
+      } else if (this.scene === 'office') {
+        baseX = 102;
+        baseY = 56;
+      } else if (this.scene === 'parking') {
+        baseX = 108;
+        baseY = 66;
+      } else if (this.scene === 'delivery') {
+        baseX = 102;
+        baseY = 66;
+      } else if (this.scene === 'park') {
+        baseX = 90 + (Math.floor(this.tick / 3) % 44);
+        baseY = 74;
+      } else if (this.scene === 'gym') {
+        baseX = 108;
+        baseY = 66;
+      } else if (this.scene === 'street') {
+        baseX = 104;
+        baseY = 68;
+      }
+
+      const bob = Math.floor(this.tick / (isSinging || isWorkout ? 3 : 6)) % 2;
+      drawSprite(ctx, matrix, palette, baseX, baseY + bob, 2, false);
+
+      if (this.scene === 'parking') {
+        const wave = Math.floor(this.tick / 4) % 2;
+        px(ctx, baseX + 22, baseY + 11 - wave * 3, 3, 9, '#ff4d6d');
+        px(ctx, baseX + 22, baseY + 11 - wave * 3, 3, 3, '#fde047');
+      }
+
+      if (isWorkout && this.tick % 10 === 0) {
+        this.particles.push({
+          type: 'sweat',
+          x: baseX + 4 + Math.random() * 14,
+          y: baseY + 2,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: -0.35,
+          life: 24,
+          color: '#4cc9f0',
+        });
+      }
+
+      if (isSinging && this.tick % 9 === 0) {
+        this.particles.push({
+          type: 'note',
+          x: baseX + 20 + Math.random() * 8,
+          y: baseY + 6,
+          vx: 0.25,
+          vy: -0.45,
+          life: 32,
+          color: this.tick % 18 === 0 ? '#ffd166' : '#ff6b9d',
+        });
+      }
+    }
+
+    _drawParticles(ctx) {
+      for (let i = this.particles.length - 1; i >= 0; i--) {
+        const p = this.particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 1;
+
+        if (p.life <= 0) {
+          this.particles.splice(i, 1);
+          continue;
+        }
+
+        if (p.type === 'note') {
+          drawMusicNote(ctx, p.x, p.y, p.color);
+        } else if (p.type === 'heart') {
+          px(ctx, p.x, p.y, 2, 2, p.color);
+          px(ctx, p.x + 3, p.y, 2, 2, p.color);
+          px(ctx, p.x + 1, p.y + 2, 3, 2, p.color);
+        } else if (p.type === 'sweat') {
+          px(ctx, p.x, p.y, 2, 3, p.color);
+        } else {
+          px(ctx, p.x, p.y, 3, 3, p.color);
+        }
+      }
+    }
+  }
+
+  global.PixelArt = {
+    PixelStage,
+    APPEARANCES,
+  };
+})(window);
+
+
+// === story.js ===
+/**
+ * Game Story Data, Multi-Career Jobs, Food & Water, Weight & Fitness, Events, Endings & Achievements (Thai)
+ */
+(function (global) {
+  'use strict';
+
+  const MAX_DAYS = 20;
+
+  const TIME_SLOTS = [
+    { key: 'morning', label: 'ช่วงเช้า', icon: '🌅' },
+    { key: 'evening', label: 'ช่วงเย็น', icon: '🌇' },
+    { key: 'night', label: 'ช่วงค่ำ', icon: '🌙' },
+  ];
+
+  const CATEGORIES = [
+    { key: 'all', label: 'ทั้งหมด' },
+    { key: 'job', label: '💼 อาชีพทำเงิน' },
+    { key: 'music', label: '🎤 สายร้องเพลง' },
+    { key: 'fitness', label: '💪 ออกกำลังกาย' },
+    { key: 'life', label: '🏠 ฝึก & พักผ่อน' },
+  ];
+
+  function getBodyStatus(weight) {
+    if (weight < 48) {
+      return { key: 'underweight', label: 'ผอมมาก (ควรกินเพิ่ม!)', color: '#38bdf8', badge: '🦴 ผอมเกิน' };
+    }
+    if (weight < 53) {
+      return { key: 'slim', label: 'หุ่นผอมเพรียว', color: '#4cc9f0', badge: '🌿 ผอมเพรียว' };
+    }
+    if (weight < 67) {
+      return { key: 'fit', label: 'หุ่นสมส่วน (ฟิตกำลังดี)', color: '#2ec4b6', badge: '✨ สมส่วน' };
+    }
+    if (weight < 76) {
+      return { key: 'chubby', label: 'เริ่มท้วม (ระวังอ้วน)', color: '#ffd166', badge: '🍩 เริ่มท้วม' };
+    }
+    return { key: 'fat', label: 'อ้วน! (ต้องลดน้ำหนัก)', color: '#ff4d6d', badge: '🍔 อ้วนแล้ว' };
+  }
+
+  function masteryBonus(state, jobId) {
+    const count = (state.jobCounts && state.jobCounts[jobId]) || 0;
+    return 1 + Math.min(0.35, count * 0.05);
+  }
+
+  const FOOD_ITEMS = [
+    {
+      id: 'water_free',
+      type: 'drink',
+      tag: 'ฟรี • ช่วยเผาผลาญ',
+      name: 'ดื่มน้ำเปล่าสะอาด (ตู้กดน้ำ)',
+      desc: 'เติมน้ำดื่มให้ร่างกายสดชื่น ลดความเสี่ยงขาดน้ำ',
+      price: 0,
+      icon: '💧',
+      effectText: 'น้ำ +35 • น้ำหนัก -0.1 กก.',
+      delta: { water: 35, weight: -0.1 },
+    },
+    {
+      id: 'water_mineral',
+      type: 'drink',
+      tag: 'เครื่องดื่มสุขภาพ',
+      name: 'น้ำแร่เย็นแช่แข็ง',
+      desc: 'เติมน้ำเต็มที่ พร้อมฟื้นพลังและความสดชื่น',
+      price: 20,
+      icon: '🧊',
+      effectText: 'น้ำ +60 • พลัง +6 • ความสุข +4 • น้ำหนัก -0.2 กก.',
+      delta: { water: 60, energy: 6, happiness: 4, weight: -0.2 },
+    },
+    {
+      id: 'fruit_yogurt',
+      type: 'healthy',
+      tag: 'กินแล้วผอม!',
+      name: 'ผลไม้รวม & โยเกิร์ต 0%',
+      desc: 'ของว่างแคลอรีต่ำ ไฟเบอร์สูง กินแทนขนมหวานแล้วผอมลง',
+      price: 50,
+      icon: '🍎',
+      effectText: 'อาหาร +22 • น้ำ +12 • ความสุข +5 • น้ำหนัก -0.6 กก.',
+      delta: { food: 22, water: 12, happiness: 5, weight: -0.6 },
+    },
+    {
+      id: 'salad_clean',
+      type: 'healthy',
+      tag: 'กินแล้วผอม!',
+      name: 'สลัดอกไก่คลีน',
+      desc: 'โปรตีนแน่น ไขมันต่ำ อิ่มสบายท้องและช่วยลดน้ำหนักได้จริง',
+      price: 85,
+      icon: '🥗',
+      effectText: 'อาหาร +34 • พลัง +10 • ความสุข +4 • น้ำหนัก -0.9 กก.',
+      delta: { food: 34, energy: 10, happiness: 4, weight: -0.9 },
+    },
+    {
+      id: 'rice_kaprao',
+      type: 'normal',
+      tag: 'อาหารจานเดียว',
+      name: 'ข้าวผัดกะเพราไข่ดาว',
+      desc: 'อิ่มคุ้มราคา เพิ่มพลังงานดี แต่น้ำหนักขยับขึ้นเล็กน้อย',
+      price: 55,
+      icon: '🍳',
+      effectText: 'อาหาร +42 • พลัง +14 • ความสุข +5 • น้ำหนัก +0.6 กก.',
+      delta: { food: 42, energy: 14, happiness: 5, weight: 0.6 },
+    },
+    {
+      id: 'boba_tea',
+      type: 'fatty',
+      tag: 'ระวังอ้วน!',
+      name: 'ชานมไข่มุกหวาน 100%',
+      desc: 'หวานฉ่ำชื่นใจ แต่น้ำตาลสูงมาก กิน 4-5 แก้วน้ำหนักพุ่งไว!',
+      price: 55,
+      icon: '🧋',
+      effectText: 'อาหาร +16 • น้ำ +18 • ความสุข +12 • น้ำหนัก +1.5 กก.',
+      delta: { food: 16, water: 18, happiness: 12, weight: 1.5 },
+    },
+    {
+      id: 'burger_set',
+      type: 'fatty',
+      tag: 'แคลอรีสูง อ้วนไว!',
+      name: 'เบอร์เกอร์ชีส & เฟรนช์ฟรายส์',
+      desc: 'อร่อยฟินอิ่มจุก กินแค่ 3-4 มื้อติดกันก็เริ่มท้วมแล้ว!',
+      price: 115,
+      icon: '🍔',
+      effectText: 'อาหาร +48 • พลัง +16 • ความสุข +14 • น้ำหนัก +2.3 กก.',
+      delta: { food: 48, energy: 16, happiness: 14, weight: 2.3 },
+    },
+    {
+      id: 'mookata',
+      type: 'fatty',
+      tag: 'ตัวตึงสายอ้วน!',
+      name: 'หมูกระทะ & บุฟเฟต์จัดเต็ม',
+      desc: 'อิ่มแทบกลิ้ง! ฟื้นพลังและความสุขสูงมาก แต่น้ำหนักขึ้น +3.6 กก. ต่อมื้อ!',
+      price: 249,
+      icon: '🥓',
+      effectText: 'อาหาร +82 • พลัง +26 • ความสุข +24 • น้ำหนัก +3.6 กก.',
+      delta: { food: 82, energy: 26, happiness: 24, weight: 3.6 },
+    },
+  ];
+
+  const ACTIVITIES = [
+    {
+      id: 'job_parking',
+      category: 'job',
+      roleTitle: 'คนโบกรถข้างถนน',
+      title: 'เป็นคนโบกรถข้างถนน',
+      subtitle: 'เป่านกหวีด โบกกระบองไฟ ดูแลรถจอดหน้าร้านและตลาด',
+      costText: 'พลัง -18 • อาหาร -14 • น้ำ -18',
+      rewardText: 'เงิน +320~460฿ • น้ำหนัก -0.3 กก.',
+      icon: '🚗',
+      scene: 'parking',
+      pose: 'traffic',
+      minEnergy: 16,
+      run(state) {
+        const mult = masteryBonus(state, 'job_parking');
+        const tip = Math.random() < 0.45 ? 110 : 30;
+        const pay = Math.round((310 + tip) * mult);
+        const fameGain = Math.random() < 0.35 ? 2 : 1;
+        return {
+          scene: 'parking',
+          pose: 'traffic',
+          roleTitle: 'คนโบกรถข้างถนน',
+          burst: 'coin',
+          delta: { energy: -18, food: -14, water: -18, happiness: -2, money: pay, fame: fameGain, weight: -0.3 },
+          message:
+            tip > 50
+              ? `คุณเป่านกหวีดโบกรถเข้าซองกลางแดดอย่างคล่องแคล่ว เจ้าของรถหรูให้ทิปเพิ่ม! รับ +${pay} บาท (เดินเยอะน้ำหนักลด -0.3 กก.)`
+              : `คุณสวมเสื้อกั๊กสะท้อนแสงโบกรถริมถนนตลอดกะ รับเงิน +${pay} บาท (เสียเหงื่อและน้ำหนัก -0.3 กก.)`,
+        };
+      },
+    },
+    {
+      id: 'job_office',
+      category: 'job',
+      roleTitle: 'พนักงานบริษัท',
+      title: 'ทำงานบริษัท (ออฟฟิศ)',
+      subtitle: 'นั่งโต๊ะพิมพ์งาน ประชุมยาว (นั่งนานน้ำหนักขึ้นนิดหน่อย)',
+      costText: 'พลัง -28 • อาหาร -12 • น้ำ -12',
+      rewardText: 'เงิน +620~780฿ • น้ำหนัก +0.3 กก.',
+      icon: '🏢',
+      scene: 'office',
+      pose: 'office',
+      minEnergy: 25,
+      run(state) {
+        const mult = masteryBonus(state, 'job_office');
+        const bonus = state.jobCounts && (state.jobCounts.job_office || 0) >= 2 ? 120 : 0;
+        const pay = Math.round((620 + bonus) * mult);
+        return {
+          scene: 'office',
+          pose: 'office',
+          roleTitle: 'พนักงานบริษัท',
+          burst: 'coin',
+          delta: { energy: -28, food: -12, water: -12, happiness: -6, money: pay, fame: 1, weight: 0.3 },
+          message:
+            bonus > 0
+              ? `หัวหน้าชมว่างานเอกสารเป๊ะมากและให้เบี้ยขยันพิเศษ! รับ +${pay} บาท (นั่งออฟฟิศทั้งวันน้ำหนัก +0.3 กก.)`
+              : `คุณใส่เชิ้ตผูกไทลุยงานหน้าคอมจนเสร็จทันเวลา ได้ +${pay} บาท (นั่งทำงานนานน้ำหนักขยับ +0.3 กก.)`,
+        };
+      },
+    },
+    {
+      id: 'job_rider',
+      category: 'job',
+      roleTitle: 'ไรเดอร์ส่งอาหาร',
+      title: 'วิ่งไรเดอร์ส่งอาหาร',
+      subtitle: 'ขี่มอเตอร์ไซค์ฝ่าเมืองส่งออเดอร์ด่วนถึงมือลูกค้า',
+      costText: 'พลัง -24 • อาหาร -16 • น้ำ -20',
+      rewardText: 'เงิน +480~640฿ • น้ำหนัก -0.3 กก.',
+      icon: '🛵',
+      scene: 'delivery',
+      pose: 'rider',
+      minEnergy: 22,
+      run(state) {
+        const mult = masteryBonus(state, 'job_rider');
+        const rushBonus = Math.random() < 0.4 ? 140 : 40;
+        const pay = Math.round((470 + rushBonus) * mult);
+        return {
+          scene: 'delivery',
+          pose: 'rider',
+          roleTitle: 'ไรเดอร์ส่งอาหาร',
+          burst: 'coin',
+          delta: { energy: -24, food: -16, water: -20, happiness: -2, money: pay, fame: 1, weight: -0.3 },
+          message:
+            rushBonus > 100
+              ? `ช่วงเร่งด่วนออเดอร์เด้งรัวๆ คุณส่งไวจนลูกค้าให้ดาว 5 ดวงพร้อมทิป! รับ +${pay} บาท`
+              : `คุณสวมหมวกกันน็อกบิดสกู๊ตเตอร์ส่งอาหารครบทุกรอบ รับรายได้ +${pay} บาท`,
+        };
+      },
+    },
+    {
+      id: 'job_mart',
+      category: 'job',
+      roleTitle: 'พนักงานร้านสะดวกซื้อ',
+      title: 'ทำงานร้านสะดวกซื้อ 24 ชม.',
+      subtitle: 'คิดเงิน สแกนบาร์โค้ด จัดชั้นวางขนมและตู้แช่',
+      costText: 'พลัง -20 • อาหาร -12 • น้ำ -14',
+      rewardText: 'เงิน +410~510฿',
+      icon: '🏪',
+      scene: 'mart',
+      pose: 'working',
+      minEnergy: 18,
+      run(state) {
+        const mult = masteryBonus(state, 'job_mart');
+        const pay = Math.round(410 * mult);
+        return {
+          scene: 'mart',
+          pose: 'working',
+          roleTitle: 'พนักงานร้านสะดวกซื้อ',
+          burst: 'coin',
+          delta: { energy: -20, food: -12, water: -14, happiness: -3, money: pay, weight: -0.1 },
+          message: `เสียง "ติ๊ง!" เปิดประตูร้านดังไม่ขาดสาย คุณคิดเงินและเติมของคล่องมือ รับค่าแรง +${pay} บาท`,
+        };
+      },
+    },
+    {
+      id: 'work_cafe',
+      category: 'job',
+      roleTitle: 'บาริสต้าคาเฟ่',
+      title: 'เป็นบาริสต้าพาร์ทไทม์คาเฟ่',
+      subtitle: 'ชงกาแฟเสิร์ฟลูกค้าในร้านบรรยากาศอบอุ่น',
+      costText: 'พลัง -22 • อาหาร -12 • น้ำ -12',
+      rewardText: 'เงิน +440฿ (+ทิปแฟนเพลง)',
+      icon: '☕',
+      scene: 'cafe',
+      pose: 'working',
+      minEnergy: 20,
+      run(state) {
+        const mult = masteryBonus(state, 'work_cafe');
+        const tip = state.stats.fame >= 25 ? 120 : 40;
+        const total = Math.round((440 + tip) * mult);
+        return {
+          scene: 'cafe',
+          pose: 'working',
+          roleTitle: 'บาริสต้าคาเฟ่',
+          burst: 'coin',
+          delta: { energy: -22, food: -12, water: -12, happiness: -2, money: total, weight: -0.1 },
+          message:
+            state.stats.fame >= 25
+              ? `มีลูกค้าจำคุณได้จากงานร้องเพลงเลยให้ทิปพิเศษ! ได้รวม +${total} บาท`
+              : `คุณสตรีมฟองนมและชงกาแฟหอมกรุ่นตลอดกะ ได้ค่าแรง +${total} บาท`,
+        };
+      },
+    },
+    // FITNESS / EXERCISE CATEGORY
+    {
+      id: 'ex_yoga',
+      category: 'fitness',
+      roleTitle: 'สายโยคะฝึกปอด',
+      title: 'โยคะ & ฝึกคุมลมหายใจที่ห้อง',
+      subtitle: 'ยืดเหยียดลดไขมันเบาๆ เพิ่มความสุขและคุมเสียงร้อง!',
+      costText: 'พลัง -12 • อาหาร -8 • น้ำ -10 (ฟรี)',
+      rewardText: 'น้ำหนัก -0.7 กก. • ทักษะร้อง +5 • ความสุข +14',
+      icon: '🧘',
+      scene: 'bedroom',
+      pose: 'yoga',
+      minEnergy: 12,
+      run() {
+        return {
+          scene: 'bedroom',
+          pose: 'yoga',
+          roleTitle: 'สายโยคะฝึกปอด',
+          burst: 'heart',
+          delta: { energy: -12, food: -8, water: -10, weight: -0.7, happiness: 14, singing: 5 },
+          message: `คุณปูเสื่อโยคะฝึกหายใจเข้า-ออกอย่างสม่ำเสมอ ร่างกายยืดหยุ่นขึ้น (-0.7 กก.) และคุมลมหายใจร้องเพลงดีขึ้น +5 ทักษะ!`,
+        };
+      },
+    },
+    {
+      id: 'ex_jog',
+      category: 'fitness',
+      roleTitle: 'นักวิ่งสวนสาธารณะ',
+      title: 'วิ่งจ็อกกิ้งที่สวนสาธารณะ',
+      subtitle: 'วิ่งลดน้ำหนักฟรีกลางสวนสวย ปอดแข็งแรงขึ้นมาก',
+      costText: 'พลัง -22 • อาหาร -14 • น้ำ -24 (ฟรี)',
+      rewardText: 'น้ำหนัก -1.8 กก. • ความสุข +10 • ทักษะร้อง +2',
+      icon: '🏃',
+      scene: 'park',
+      pose: 'exercise',
+      minEnergy: 20,
+      run() {
+        return {
+          scene: 'park',
+          pose: 'exercise',
+          roleTitle: 'นักวิ่งสวนสาธารณะ',
+          burst: 'sweat',
+          delta: { energy: -22, food: -14, water: -24, weight: -1.8, happiness: 10, singing: 2 },
+          message: `คุณวิ่งรอบสระน้ำในสวนสาธารณะจนเหงื่อชุ่ม! เผาผลาญไปเต็มๆ น้ำหนักลด -1.8 กก. และปอดอึดขึ้น (+2 ทักษะ)!`,
+        };
+      },
+    },
+    {
+      id: 'ex_gym',
+      category: 'fitness',
+      roleTitle: 'สายเวทเทรนนิ่ง',
+      title: 'เล่นเวทเทรนนิ่งที่ฟิตเนส',
+      subtitle: 'สร้างกล้ามเนื้อ หุ่นเฟิร์มขึ้นกล้อง เพิ่มเสน่ห์และพลังเสียง',
+      costText: 'เงิน -80฿ • พลัง -26 • อาหาร -16 • น้ำ -22',
+      rewardText: 'น้ำหนัก -1.4 กก. • ชื่อเสียง +4 • ทักษะ +3 • ความสุข +8',
+      icon: '🏋️',
+      scene: 'gym',
+      pose: 'exercise',
+      minEnergy: 24,
+      minMoney: 80,
+      run() {
+        return {
+          scene: 'gym',
+          pose: 'exercise',
+          roleTitle: 'สายเวทเทรนนิ่ง',
+          burst: 'sweat',
+          delta: { money: -80, energy: -26, food: -16, water: -22, weight: -1.4, fame: 4, singing: 3, happiness: 8 },
+          message: `คุณยกดัมเบลและสควอทหน้ากระจกฟิตเนส! หุ่นกระชับดูดีขึ้นกล้องสุดๆ (-1.4 กก., +4 ชื่อเสียง, +3 ทักษะร้อง)!`,
+        };
+      },
+    },
+    {
+      id: 'ex_boxing',
+      category: 'fitness',
+      roleTitle: 'นักชกคาร์ดิโอ',
+      title: 'ต่อยมวยคาร์ดิโอ (เบิร์นไขมันขั้นสุด)',
+      subtitle: 'ระบายความเครียดกับกระสอบทราย ลดน้ำหนักเร็วที่สุด!',
+      costText: 'เงิน -120฿ • พลัง -32 • อาหาร -20 • น้ำ -30',
+      rewardText: 'น้ำหนัก -2.6 กก. • ความสุข +12 • ชื่อเสียง +3',
+      icon: '🥊',
+      scene: 'gym',
+      pose: 'boxing',
+      minEnergy: 28,
+      minMoney: 120,
+      run() {
+        return {
+          scene: 'gym',
+          pose: 'boxing',
+          roleTitle: 'นักชกคาร์ดิโอ',
+          burst: 'sweat',
+          delta: { money: -120, energy: -32, food: -20, water: -30, weight: -2.6, happiness: 12, fame: 3 },
+          message: `คุณรัวหมัดใส่กระสอบทรายจนเหงื่อท่วมตัว! เผาผลาญไขมันขั้นสุด น้ำหนักลงฮวบ -2.6 กก. และหายเครียดเป็นปลิดทิ้ง!`,
+        };
+      },
+    },
+    // MUSIC CATEGORY
+    {
+      id: 'busk_street',
+      category: 'music',
+      roleTitle: 'นักร้องข้างถนน',
+      title: 'เป็นนักร้องข้างถนน (เปิดหมวก)',
+      subtitle: 'ตั้งไมค์ริมถนนคนเดิน + เล่นมินิเกมกดจังหวะร้องเพลง!',
+      costText: 'พลัง -24 • อาหาร -14 • น้ำ -18',
+      rewardText: 'เงินทิป + ชื่อเสียง + ทักษะ • น้ำหนัก -0.3 กก.',
+      icon: '🎸',
+      scene: 'street',
+      pose: 'singing',
+      minEnergy: 20,
+      isMinigame: true,
+      minigameTitle: 'นักร้องข้างถนน: โชว์ร้องเปิดหมวก!',
+      minigameVenue: 'street',
+    },
+    {
+      id: 'social_cover',
+      category: 'music',
+      roleTitle: 'สตรีมเมอร์สายเพลง',
+      title: 'อัดคลิป / ไลฟ์ร้องเพลงลงโซเชียล',
+      subtitle: 'เปิดไฟไลฟ์สดในห้อง ร้องโคฟเวอร์ลุ้นติดเทรนด์',
+      costText: 'พลัง -20 • อาหาร -10 • น้ำ -14',
+      rewardText: 'ชื่อเสียง +5~16 • เงินค่าวิว',
+      icon: '📱',
+      scene: 'bedroom',
+      pose: 'social',
+      minEnergy: 18,
+      run(state) {
+        const micBonus = state.upgrades.mic ? 15 : 0;
+        const outfitBonus = state.upgrades.outfit ? 1.35 : 1;
+        const fitBonus = state.stats.weight >= 53 && state.stats.weight < 67 ? 6 : 0;
+        const viralRoll = Math.random() * 100 + state.stats.singing * 0.6 + micBonus + fitBonus;
+        if (viralRoll >= 95) {
+          const fameGain = Math.round(15 * outfitBonus);
+          const cashGain = 480 + Math.floor(state.stats.fame * 4);
+          return {
+            scene: 'bedroom',
+            pose: 'celebrate',
+            roleTitle: 'สตรีมเมอร์สายเพลง',
+            burst: 'star',
+            delta: { energy: -20, food: -10, water: -14, fame: fameGain, money: cashGain, happiness: 8, singing: 2 },
+            message: `ไลฟ์ร้องเพลงของคุณติดเทรนด์! คอมเมนต์ชมเพียบ ได้ชื่อเสียง +${fameGain} และโดเนท +${cashGain} บาท!`,
+          };
+        }
+        const fameGain = Math.round((5 + Math.floor(state.stats.singing / 25)) * outfitBonus);
+        const cashGain = 140 + Math.floor(state.stats.fame * 2);
+        return {
+          scene: 'bedroom',
+          pose: 'social',
+          roleTitle: 'สตรีมเมอร์สายเพลง',
+          burst: 'note',
+          delta: { energy: -20, food: -10, water: -14, fame: fameGain, money: cashGain, happiness: 4, singing: 2 },
+          message: `คุณถ่ายคลิปโคฟเวอร์ลงโซเชียล มีคนกดหัวใจและแชร์ต่อ (+${fameGain} ชื่อเสียง, +${cashGain} บาท)`,
+        };
+      },
+    },
+    {
+      id: 'record_studio',
+      category: 'music',
+      roleTitle: 'ศิลปินห้องอัดเสียง',
+      title: 'เข้าห้องอัดทำซิงเกิลตัวเอง',
+      subtitle: 'ปลดล็อกเมื่อทักษะร้อง ≥ 35',
+      costText: 'เงิน -900฿ • พลัง -28 • อาหาร -14 • น้ำ -18',
+      rewardText: 'ชื่อเสียง +18 • ทักษะ +8 • ความสุข +10',
+      icon: '🎙️',
+      scene: 'studio',
+      pose: 'singing',
+      minEnergy: 24,
+      minMoney: 900,
+      minSinging: 35,
+      run(state) {
+        const fameGain = Math.round(18 * (state.upgrades.outfit ? 1.35 : 1));
+        return {
+          scene: 'studio',
+          pose: 'singing',
+          roleTitle: 'ศิลปินห้องอัดเสียง',
+          burst: 'star',
+          delta: { energy: -28, food: -14, water: -18, money: -900, singing: 8, fame: fameGain, happiness: 10 },
+          message: `ซิงเกิลออริจินัลของคุณเสร็จสมบูรณ์ในห้องอัด! เสียงใสคมชัดจนซาวด์เอนจิเนียร์ยังชม (+${fameGain} ชื่อเสียง)`,
+        };
+      },
+    },
+    {
+      id: 'concert_gig',
+      category: 'music',
+      roleTitle: 'ศิลปินเวทีคอนเสิร์ต',
+      title: 'ขึ้นโชว์เวทีเทศกาลดนตรี',
+      subtitle: 'ปลดล็อกเมื่อชื่อเสียง ≥ 40 (มินิเกม!)',
+      costText: 'พลัง -30 • อาหาร -16 • น้ำ -22',
+      rewardText: 'ค่าตัว 1,200~2,400฿ + ชื่อเสียงพุ่ง!',
+      icon: '🌟',
+      scene: 'stage',
+      pose: 'singing',
+      minEnergy: 26,
+      minFame: 40,
+      isMinigame: true,
+      minigameTitle: 'ศิลปินเวทีใหญ่: Festival Concert!',
+      minigameVenue: 'stage',
+    },
+    // PRACTICE & REST
+    {
+      id: 'practice_home',
+      category: 'life',
+      roleTitle: 'นักร้องฝึกหัด',
+      title: 'ฝึกร้องเพลงที่ห้องนอน',
+      subtitle: 'วอร์มเสียง ฝึกไล่สเกล และคุมจังหวะฟรีๆ',
+      costText: 'พลัง -18 • อาหาร -10 • น้ำ -14',
+      rewardText: 'ทักษะ +6~9 • ความสุข +3',
+      icon: '🎵',
+      scene: 'bedroom',
+      pose: 'practicing',
+      minEnergy: 15,
+      run(state) {
+        const micBonus = state.upgrades.mic ? 3 : 0;
+        const skillGain = 6 + micBonus + (Math.random() < 0.3 ? 1 : 0);
+        return {
+          scene: 'bedroom',
+          pose: 'practicing',
+          roleTitle: 'นักร้องฝึกหัด',
+          burst: 'note',
+          delta: { energy: -18, food: -10, water: -14, singing: skillGain, happiness: 3 },
+          message: state.upgrades.mic
+            ? `คุณอัดเสียงตัวเองผ่านไมค์คอนเดนเซอร์แล้วปรับแก้จุดบกพร่อง ทักษะร้องเพลงเพิ่มขึ้น +${skillGain}!`
+            : `คุณเปิดแบ็กกิ้งแทร็กฝึกร้องเพลงในห้องนอน เสียงเริ่มนิ่งและมีพลังขึ้น (+${skillGain} ทักษะ)`,
+        };
+      },
+    },
+    {
+      id: 'vocal_class',
+      category: 'life',
+      roleTitle: 'นักเรียนสายขับร้อง',
+      title: 'ลงคอร์สเรียนร้องเพลงกับครู',
+      subtitle: 'ปูพื้นฐานเทคนิคการร้องแบบมืออาชีพ',
+      costText: 'เงิน -500฿ • พลัง -22 • อาหาร -10 • น้ำ -14',
+      rewardText: 'ทักษะ +14 • ชื่อเสียง +3',
+      icon: '🏫',
+      scene: 'studio',
+      pose: 'practicing',
+      minEnergy: 20,
+      minMoney: 500,
+      run(state) {
+        const fameGain = state.upgrades.outfit ? 4 : 3;
+        return {
+          scene: 'studio',
+          pose: 'practicing',
+          roleTitle: 'นักเรียนสายขับร้อง',
+          burst: 'note',
+          delta: { energy: -22, food: -10, water: -14, money: -500, singing: 14, fame: fameGain, happiness: 5 },
+          message: `ครูสอนเทคนิคการใช้ช่องเสียงและอินเนอร์แบบละเอียด ทำให้คุณพัฒนาแบบก้าวกระโดด (+14 ทักษะ)!`,
+        };
+      },
+    },
+    {
+      id: 'rest_chill',
+      category: 'life',
+      roleTitle: 'กำลังพักผ่อน',
+      title: 'พักผ่อนชาร์จพลังในห้อง',
+      subtitle: 'นอนงีบ เติมพลังงาน (ควรมีอาหารและน้ำติดท้องก่อนนอน)',
+      costText: 'อาหาร -10 • น้ำ -10',
+      rewardText: 'พลังงาน +38~46 • ความสุข +12',
+      icon: '🛌',
+      scene: 'bedroom',
+      pose: 'resting',
+      minEnergy: 0,
+      run(state) {
+        const isNight = state.timeIndex === 2;
+        const energyGain = isNight ? 46 : 38;
+        return {
+          scene: 'bedroom',
+          pose: 'resting',
+          roleTitle: 'กำลังพักผ่อน',
+          burst: 'heart',
+          delta: { energy: energyGain, happiness: 12, food: -10, water: -10 },
+          message: isNight
+            ? `คุณหลับสนิทตลอดคืน ตื่นมาเสียงใสและร่างกายสดชื่นเต็มเปี่ยม (+${energyGain} พลังงาน, +12 ความสุข)`
+            : `คุณพักงีบและยืดเส้นยืดสายคลายเครียด รู้สึกมีแรงสู้ต่อ (+${energyGain} พลังงาน, +12 ความสุข)`,
+        };
+      },
+    },
+  ];
+
+  const SHOP_ITEMS = [
+    {
+      id: 'mic',
+      name: 'ไมค์คอนเดนเซอร์ Pro',
+      desc: 'อุปกรณ์ถาวร: ซ้อมและอัดคลิปเก่งขึ้น +50%',
+      price: 950,
+      consumable: false,
+      icon: '🎤',
+      effectText: 'โบนัสซ้อม & อัดคลิปถาวร',
+    },
+    {
+      id: 'guitar',
+      name: 'กีตาร์โปร่งไม้แท้',
+      desc: 'อุปกรณ์ถาวร: ร้องข้างถนนได้เงินทิปเพิ่ม +45%',
+      price: 1400,
+      consumable: false,
+      icon: '🎸',
+      effectText: 'โบนัสเปิดหมวกถาวร',
+    },
+    {
+      id: 'outfit',
+      name: 'ชุดขึ้นเวทีดีไซน์พิเศษ',
+      desc: 'อุปกรณ์ถาวร: ทุกกิจกรรมได้ชื่อเสียง +35% & เปลี่ยนชุดตัวละคร!',
+      price: 1800,
+      consumable: false,
+      icon: '✨',
+      effectText: 'โบนัสชื่อเสียง +35% & สกินใหม่',
+    },
+  ];
+
+  const EVENTS = [
+    {
+      id: 'street_food_tempt',
+      title: 'เดินผ่านตลาดนัดของกินหอมฟุ้ง!',
+      scene: 'street',
+      pose: 'idle',
+      text: 'กลิ่นไก่ทอดชีสและขนมโตเกียวเนยกรอบลอยมาเตะจมูกระหว่างทางกลับบ้าน คุณจะทำยังไงดี?',
+      choices: [
+        {
+          label: 'จัดเต็มชุดใหญ่! นานๆ กินทีฟินๆ',
+          hint: 'อาหาร +45, ความสุข +16 แต่น้ำหนัก +2.0 กก.',
+          resolve() {
+            return {
+              delta: { money: -120, food: 45, happiness: 16, weight: 2.0 },
+              burst: 'heart',
+              pose: 'celebrate',
+              result: 'อร่อยจนน้ำตาจะไหล! อิ่มจุกและมีความสุขสุดๆ (แต่พุงเริ่มออก +2.0 กก.)',
+            };
+          },
+        },
+        {
+          label: 'หักห้ามใจ ซื้อผลไม้สดกับน้ำเปล่าแทน',
+          hint: 'คุมหุ่นเป๊ะ ลดน้ำหนัก -0.5 กก.',
+          resolve() {
+            return {
+              delta: { money: -35, food: 18, water: 20, happiness: 5, weight: -0.5 },
+              burst: 'note',
+              pose: 'idle',
+              result: 'ภูมิใจในวินัยตัวเองสุดๆ! อิ่มเบาๆ สบายท้องและน้ำหนักลด -0.5 กก.',
+            };
+          },
+        },
+      ],
+    },
+    {
+      id: 'gym_challenge',
+      title: 'โค้ชฟิตเนสชวนแข่งชาเลนจ์วิ่ง 5 กิโล!',
+      scene: 'park',
+      pose: 'exercise',
+      text: 'ระหว่างออกกำลังกาย มีชมรมวิ่งชวนคุณลงแข่งวิ่งมินิมาราธอนการกุศลรอบสวนสาธารณะ!',
+      choices: [
+        {
+          label: 'ลุยวิ่งให้สุดกำลัง!',
+          hint: 'เผาผลาญโหด -2.2 กก. + ชื่อเสียง +6',
+          resolve() {
+            return {
+              delta: { energy: -24, water: -22, food: -14, weight: -2.2, fame: 6, happiness: 12 },
+              burst: 'sweat',
+              pose: 'celebrate',
+              result: 'คุณวิ่งเข้าเส้นชัยพร้อมเสียงเชียร์! เผาผลาญไป -2.2 กก. และมีคนถ่ายคลิปลงเพจวิ่งด้วย!',
+            };
+          },
+        },
+        {
+          label: 'เดินเร็วชมวิวสบายๆ เอาแค่พอได้เหงื่อ',
+          hint: 'ลด -0.8 กก. แบบไม่เหนื่อย',
+          resolve() {
+            return {
+              delta: { energy: -8, water: -10, weight: -0.8, happiness: 10 },
+              burst: 'heart',
+              pose: 'exercise',
+              result: 'บรรยากาศสดชื่นมาก ได้ลดน้ำหนักเบาๆ -0.8 กก. แบบชิลล์ๆ',
+            };
+          },
+        },
+      ],
+    },
+    {
+      id: 'parking_vip',
+      title: 'รถหรูมาขอจอดหน้าร้านช่วงคนแน่น!',
+      scene: 'parking',
+      pose: 'traffic',
+      text: 'คุณกำลังโบกรถริมถนนอยู่ดีๆ มีรถสปอร์ตสีแดงเปิดกระจกถามหาที่จอดด่วนเพราะต้องรีบไปคุยธุระสำคัญ!',
+      choices: [
+        {
+          label: 'รีบจัดกรวยและโบกนำทางเข้าซองอย่างมืออาชีพ',
+          hint: 'ได้ทิปก้อนโตแน่นอน',
+          resolve() {
+            return {
+              delta: { money: 450, happiness: 8, fame: 3 },
+              burst: 'coin',
+              pose: 'traffic',
+              result: 'เจ้าของรถสปอร์ตยื่นแบงก์ให้เป็นทิปขอบคุณความมีน้ำใจ (+450 บาท)!',
+            };
+          },
+        },
+        {
+          label: 'โบกรถเข้าจอดพร้อมฮัมเพลงให้ฟังอย่างอารมณ์ดี',
+          hint: 'อาจเจอลูกค้าสายวงการบันเทิง!',
+          resolve() {
+            return {
+              delta: { money: 250, fame: 8, happiness: 10, singing: 2 },
+              burst: 'star',
+              pose: 'singing',
+              result: 'กลายเป็นว่าเขาเป็นคนจัดงานอีเวนต์! เขาชอบเสียงฮัมเพลงของคุณและขอคอนแท็กต์ไว้!',
+            };
+          },
+        },
+      ],
+    },
+    {
+      id: 'office_karaoke',
+      title: 'หัวหน้าและเพื่อนร่วมงานชวนไปสังสรรค์!',
+      scene: 'office',
+      pose: 'office',
+      text: 'หลังปั่นโปรเจกต์ที่บริษัทเสร็จ ทีมออฟฟิศชวนไปเลี้ยงฉลองที่ห้องคาราโอเกะ หรือจะอยู่ทำโอทีเก็บเงินเพิ่มดี?',
+      choices: [
+        {
+          label: 'ไปร้องคาราโอเกะโชว์พลังเสียงให้ทีมฟัง!',
+          hint: 'ปลดปล่อยความเครียด + เพิ่มชื่อเสียงในออฟฟิศ',
+          resolve() {
+            return {
+              delta: { happiness: 15, fame: 8, singing: 4, energy: -10, food: 15, weight: 0.5 },
+              burst: 'note',
+              pose: 'singing',
+              result: 'เพื่อนร่วมงานอึ้งกับเสียงร้องของคุณจนอัดคลิปลงสตอรี่กันทั้งแผนก!',
+            };
+          },
+        },
+        {
+          label: 'ขออยู่ทำโอทีเคลียร์งานเสริมรับค่าล่วงเวลา',
+          hint: 'เน้นเงินก้อนเข้ากระเป๋า',
+          resolve() {
+            return {
+              delta: { money: 550, energy: -14, happiness: -4 },
+              burst: 'coin',
+              pose: 'office',
+              result: 'งานเสร็จเรียบร้อยไร้ที่ติ รับค่าโอทีเพิ่มเต็มๆ +550 บาท!',
+            };
+          },
+        },
+      ],
+    },
+    {
+      id: 'rider_surprise',
+      title: 'ออเดอร์พิเศษส่งถึงสตูดิโอเพลง!',
+      scene: 'delivery',
+      pose: 'rider',
+      text: 'คุณขับไรเดอร์มาส่งกาแฟและอาหารที่สตูดิโอบันทึกเสียงแห่งหนึ่ง ระหว่างรอเซ็นรับของ คุณได้ยินเสียงดนตรีดังออกมา...',
+      choices: [
+        {
+          label: 'ลองส่งเสียงทักทายและแนะนำตัวว่าชอบร้องเพลง',
+          hint: 'ได้คอนเนกชันสายดนตรี',
+          resolve() {
+            return {
+              delta: { fame: 9, singing: 4, happiness: 8, money: 150 },
+              burst: 'note',
+              pose: 'rider',
+              result: 'ทีมงานในสตูดิโอน่ารักมาก ให้ทิป +150 บาท แถมชวนคุณส่งเดโมมาลองฟังอีกด้วย!',
+            };
+          },
+        },
+        {
+          label: 'รีบส่งให้ไวแล้วกดรับออเดอร์คูณสองต่อ',
+          hint: 'เน้นทำรอบโกยเงิน',
+          resolve() {
+            return {
+              delta: { money: 480, energy: -10, weight: -0.2 },
+              burst: 'coin',
+              pose: 'rider',
+              result: 'ทำเวลาได้ยอดเยี่ยม รับโบนัสออเดอร์ต่อเนื่อง +480 บาท!',
+            };
+          },
+        },
+      ],
+    },
+    {
+      id: 'scout_street',
+      title: 'แมวมองค่ายเพลงเดินผ่านมา!',
+      scene: 'street',
+      text: 'ชายใส่แว่นกันแดดยืนฟังคุณร้องเพลงอยู่นาน ก่อนเดินเข้ามาแนะนำตัวว่าเป็นแมวมองจากค่ายเพลงอินดี้ชื่อดัง!',
+      choices: [
+        {
+          label: 'ร้องเพลงที่แต่งเองสดๆ โชว์เอกลักษณ์',
+          hint: 'ใช้ทักษะ 30+ จะประทับใจมาก',
+          resolve(state) {
+            if (state.stats.singing >= 30) {
+              return {
+                delta: { fame: 15, happiness: 10, singing: 4 },
+                burst: 'star',
+                pose: 'celebrate',
+                result: 'แมวมองปรบมือให้รัวๆ! เขาชื่นชมว่าน้ำเสียงและทำนองของคุณมีเสน่ห์เฉพาะตัว พร้อมฝากนามบัตรไว้!',
+              };
+            }
+            return {
+              delta: { fame: 6, singing: 3, happiness: 3 },
+              burst: 'note',
+              pose: 'singing',
+              result: 'เขายิ้มรับและแนะนำให้ฝึกคุมลมหายใจอีกนิด แต่ก็ชมว่าคุณกล้าแสดงออกดีมาก!',
+            };
+          },
+        },
+        {
+          label: 'เลือกเพลงฮิตติดชาร์ตมาร้องโชว์พลังเสียง',
+          hint: 'ปลอดภัย ได้ใจคนมุง',
+          resolve() {
+            return {
+              delta: { fame: 9, money: 250, happiness: 6 },
+              burst: 'coin',
+              pose: 'singing',
+              result: 'คนแถวนั้นหยุดมุงดูจนแน่น แมวมองพยักหน้าพอใจและมีคนดูหย่อนทิปให้เพิ่ม +250 บาท!',
+            };
+          },
+        },
+      ],
+    },
+    {
+      id: 'fan_gift',
+      title: 'แฟนคลับคนแรกเอาของขวัญมาให้!',
+      scene: 'street',
+      text: 'มีน้องนักเรียนเดินถือพวงกุญแจรูปโน้ตดนตรีพิกเซลมายื่นให้คุณ พร้อมบอกว่า "หนูฟังเพลงพี่ทุกวันเลยค่ะ สู้ๆ นะคะ!"',
+      choices: [
+        {
+          label: 'ร้องเพลงพิเศษสดๆ มอบให้เป็นของขวัญตอบแทน',
+          hint: 'ความสุข & ชื่อเสียงพุ่ง',
+          resolve() {
+            return {
+              delta: { happiness: 16, fame: 10, singing: 2 },
+              burst: 'heart',
+              pose: 'singing',
+              result: 'น้องยิ้มแก้มปริและถ่ายคลิปไปอวดเพื่อนๆ หัวใจคุณพองโตสุดๆ!',
+            };
+          },
+        },
+        {
+          label: 'ถ่ายรูปคู่และขอบคุณลงโซเชียล',
+          hint: 'สร้างคอมมูนิตี้แฟนคลับ',
+          resolve() {
+            return {
+              delta: { fame: 12, happiness: 12 },
+              burst: 'star',
+              pose: 'celebrate',
+              result: 'โพสต์ของคุณเต็มไปด้วยพลังบวก แฟนคลับเริ่มตั้งชื่อด้อมให้คุณแล้ว!',
+            };
+          },
+        },
+      ],
+    },
+    {
+      id: 'mart_midnight_song',
+      title: 'ลูกค้ากะดึกเปิดเพลงของคุณในร้าน!',
+      scene: 'mart',
+      text: 'ระหว่างคุณกำลังจัดชั้นขนมอยู่ในร้านสะดวกซื้อ มีลูกค้าวัยรุ่นเดินเข้ามาพร้อมเปิดคลิปร้องเพลงของคุณฟังเสียงดังชัดเจน!',
+      choices: [
+        {
+          label: 'ยิ้มทักทายแล้วร้องต่อท่อนฮุคให้ฟังสดๆ หน้าเคาน์เตอร์!',
+          hint: 'สร้างโมเมนต์น่ารัก + แฟนคลับเพิ่ม',
+          resolve() {
+            return {
+              delta: { fame: 10, happiness: 12, singing: 2 },
+              burst: 'heart',
+              pose: 'singing',
+              result: 'ลูกค้าตาโตดีใจสุดๆ รีบขอถ่ายเซลฟี่แล้วแชร์ลงโซเชียลทันที!',
+            };
+          },
+        },
+        {
+          label: 'แถมน้ำดื่มเย็นชื่นใจให้ลูกค้าพร้อมขอบคุณอย่างอบอุ่น',
+          hint: 'บริการประทับใจ',
+          resolve() {
+            return {
+              delta: { happiness: 10, fame: 6, money: 150 },
+              burst: 'coin',
+              pose: 'working',
+              result: 'ผู้จัดการร้านเห็นความน่ารักเลยให้โบนัสพนักงานบริการดี +150 บาท!',
+            };
+          },
+        },
+      ],
+    },
+  ];
+
+  const ACHIEVEMENTS = [
+    { id: 'first_busk', title: 'เสียงแรกบนถนน', desc: 'เป็นนักร้องข้างถนนเปิดหมวกครั้งแรก' },
+    { id: 'grade_s', title: 'เพอร์เฟกต์โน้ต!', desc: 'ทำคะแนนมินิเกมได้ระดับ S' },
+    { id: 'multi_job', title: 'สายลุยร้อยอาชีพ', desc: 'ลองทำงานหลากหลายครบ 4 อาชีพขึ้นไป' },
+    { id: 'office_pro', title: 'มนุษย์เงินเดือนตัวจริง', desc: 'ทำงานบริษัทครบ 3 รอบ' },
+    { id: 'chubby_warn', title: 'สายกินตัวจริง!', desc: 'กินจนน้ำหนักทะลุ 67 กก. (เริ่มท้วม/อ้วน)' },
+    { id: 'fit_again', title: 'หุ่นฟิตกลับมาเป๊ะ!', desc: 'ลดน้ำหนักจาก 67+ กก. กลับมาสมส่วนได้สำเร็จ' },
+    { id: 'workout_3', title: 'สายรักสุขภาพ', desc: 'ออกกำลังกายครบ 3 ครั้งขึ้นไป' },
+    { id: 'rich_2500', title: 'กระเป๋าตุง', desc: 'มีเงินเก็บถึง 2,500 บาท' },
+    { id: 'skill_50', title: 'นักร้องเสียงทอง', desc: 'พัฒนาทักษะร้องเพลงถึง 50' },
+    { id: 'shop_all', title: 'จัดเต็มสายโปร', desc: 'ซื้ออุปกรณ์ถาวรครบทั้ง 3 ชิ้น' },
+  ];
+
+  const ENDINGS = {
+    superstar: {
+      id: 'superstar',
+      badge: '🌟 ฉากจบระดับตำนาน',
+      title: 'ซุปเปอร์สตาร์แห่งยุค',
+      scene: 'stage',
+      pose: 'celebrate',
+      desc: 'เสียงร้องของคุณก้องกังวานไปทั่วอารีนา แฟนคลับนับหมื่นโบกแท่งไฟพร้อมร้องเพลงของคุณตามทุกท่อน จากจุดเริ่มต้นเล็กๆ วันนี้คุณกลายเป็นศิลปินแถวหน้าของประเทศอย่างเต็มภาคภูมิ!',
+    },
+    fitness_idol: {
+      id: 'fitness_idol',
+      badge: '💪 ฉากจบสายสุขภาพ & เสียงดี',
+      title: 'ไอดอลหุ่นฟิตเสียงทรงพลัง',
+      scene: 'gym',
+      pose: 'exercise',
+      desc: 'คุณบาลานซ์อาหาร น้ำดื่ม และการออกกำลังกายจนรูปร่างสมส่วนแข็งแรงเต็มร้อย ปอดที่ฟิตเปรี๊ยะช่วยให้พลังเสียงของคุณกังวานและมีเสน่ห์บนทุกเวที!',
+    },
+    indie_legend: {
+      id: 'indie_legend',
+      badge: '🎙️ ฉากจบสายคุณภาพ',
+      title: 'ศิลปินอินดี้ขวัญใจมหาชน',
+      scene: 'studio',
+      pose: 'singing',
+      desc: 'คุณเลือกเดินในเส้นทางดนตรีที่เป็นตัวของตัวเองอย่างแท้จริง ทุกซิงเกิลเต็มไปด้วยจิตวิญญาณและมีแฟนเพลงที่รักผลงานคุณจากใจจริง',
+    },
+    viral_creator: {
+      id: 'viral_creator',
+      badge: '📱 ฉากจบยุคดิจิทัล',
+      title: 'ครีเอเตอร์สายเพลงสุดไวรัล',
+      scene: 'bedroom',
+      pose: 'celebrate',
+      desc: 'ยอดวิวหลักล้านและแบรนด์สปอนเซอร์ต่อคิวเข้าหา! คุณพิสูจน์แล้วว่าแค่มีไมค์ดีๆ ความคิดสร้างสรรค์ และความสม่ำเสมอ ห้องนอนเล็กๆ ก็กลายเป็นเวทีระดับโลกได้',
+    },
+    corporate_ace: {
+      id: 'corporate_ace',
+      badge: '🏢 ฉากจบสายมืออาชีพ',
+      title: 'ดาวรุ่งออฟฟิศผู้มั่งคั่ง',
+      scene: 'office',
+      pose: 'office',
+      desc: 'ความขยันและวินัยในการทำงานบริษัททำให้คุณก้าวหน้าอย่างรวดเร็ว มีเงินเก็บก้อนใหญ่และอนาคตที่มั่นคง โดยยังมีเสียงเพลงเป็นงานอดิเรกสุดโปรดทุกวันหยุด',
+    },
+    hustle_king: {
+      id: 'hustle_king',
+      badge: '💼 ฉากจบสายสู้ชีวิต',
+      title: 'จอมขยันร้อยอาชีพขวัญใจเมือง',
+      scene: 'delivery',
+      pose: 'rider',
+      desc: 'ไม่ว่าจะเป็นคนโบกรถข้างถนน ไรเดอร์ พนักงานร้านสะดวกซื้อ หรือนักร้องเปิดหมวก คุณผ่านมาแล้วทุกบทบาท! ประสบการณ์ชีวิตอันโชกโชนทำให้คุณแกร่งและปรับตัวได้ทุกสถานการณ์',
+    },
+    happy_busker: {
+      id: 'happy_busker',
+      badge: '🎸 ฉากจบแสนอบอุ่น',
+      title: 'นักร้องข้างถนนผู้เปี่ยมสุข',
+      scene: 'street',
+      pose: 'singing',
+      desc: 'เสียงเพลงของคุณยังคงมอบรอยยิ้มให้ผู้คนริมถนนคนเดินในทุกเย็น ความสุขจากการได้ร้องเพลงอย่างอิสระคือรางวัลชีวิตที่ดีที่สุด',
+    },
+    steady_barista: {
+      id: 'steady_barista',
+      badge: '☕ ฉากจบชีวิตมั่นคง',
+      title: 'เจ้าของชีวิตเรียบง่ายและมั่นคง',
+      scene: 'cafe',
+      pose: 'working',
+      desc: 'คุณเก็บหอมรอมริบจนมีเงินทุนก้อนโต วางแผนชีวิตอย่างรอบคอบ และยังคงฮัมเพลงโปรดคลอไปกับกลิ่นกาแฟหอมกรุ่นในทุกเช้า',
+    },
+    burnout: {
+      id: 'burnout',
+      badge: '😵 ฉากจบลับ/เตือนใจ',
+      title: 'หมดไฟกลางทาง (Burnout)',
+      scene: 'bedroom',
+      pose: 'resting',
+      desc: 'คุณโหมงานหนักและลุยไม่หยุดโดยลืมดูแลการกิน น้ำดื่ม และการพักผ่อน วันนี้คงถึงเวลาพักหายใจลึกๆ เติมพลังแล้วค่อยกลับมาเริ่มต้นใหม่นะ!',
+    },
+    dreamer: {
+      id: 'dreamer',
+      badge: '🌱 ฉากจบเริ่มต้น',
+      title: 'ก้าวแรกของนักฝัน',
+      scene: 'bedroom',
+      pose: 'idle',
+      desc: 'ตลอด 20 วันที่ผ่านมา คุณได้ใช้ชีวิตครบทั้งการทำงาน กิน ดื่ม ดูแลสุขภาพ และฝึกซ้อมดนตรี แม้เส้นทางความฝันยังอีกยาวไกล แต่ก้าวแรกได้เริ่มต้นขึ้นแล้ว!',
+    },
+  };
+
+  function evaluateEnding(state, forcedBurnout = false) {
+    if (forcedBurnout) return ENDINGS.burnout;
+    const { singing, fame, happiness, money, weight } = state.stats;
+    const jobs = state.jobCounts || {};
+    const distinctJobs = Object.keys(jobs).filter((k) => jobs[k] > 0).length;
+    const workouts = state.workoutCount || 0;
+
+    if (fame >= 75 && singing >= 65 && happiness >= 35) return ENDINGS.superstar;
+    if (workouts >= 4 && weight >= 53 && weight < 67 && (fame >= 30 || singing >= 40)) {
+      return ENDINGS.fitness_idol;
+    }
+    if (singing >= 65 && happiness >= 55) return ENDINGS.indie_legend;
+    if (fame >= 60 && money >= 1200) return ENDINGS.viral_creator;
+    if ((jobs.job_office || 0) >= 4 && money >= 2800) return ENDINGS.corporate_ace;
+    if (distinctJobs >= 4 && money >= 2000) return ENDINGS.hustle_king;
+    if (happiness >= 65 && singing >= 35) return ENDINGS.happy_busker;
+    if (money >= 2600) return ENDINGS.steady_barista;
+    if (happiness <= 15) return ENDINGS.burnout;
+    return ENDINGS.dreamer;
+  }
+
+  global.GameStory = {
+    MAX_DAYS,
+    TIME_SLOTS,
+    CATEGORIES,
+    FOOD_ITEMS,
+    ACTIVITIES,
+    SHOP_ITEMS,
+    EVENTS,
+    ACHIEVEMENTS,
+    ENDINGS,
+    getBodyStatus,
+    evaluateEnding,
+  };
+})(window);
+
+
+// === minigame.js ===
+/**
+ * Pixel Rhythm Singing Minigame
+ * 4-lane retro rhythm challenge (Keys: D, F, J, K or click/tap buttons).
+ */
+(function (global) {
+  'use strict';
+
+  const LANES = [
+    { key: 'd', label: 'D', color: '#ff4d6d', noteLabel: '♪' },
+    { key: 'f', label: 'F', color: '#4cc9f0', noteLabel: '♫' },
+    { key: 'j', label: 'J', color: '#ffd166', noteLabel: '♪' },
+    { key: 'k', label: 'K', color: '#2ec4b6', noteLabel: '★' },
+  ];
+
+  class RhythmMinigame {
+    constructor(canvas, hudEls, onComplete) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext('2d');
+      this.hudEls = hudEls;
+      this.onComplete = onComplete;
+
+      this.running = false;
+      this.autoPlay = false;
+      this.rafId = null;
+      this.notes = [];
+      this.score = 0;
+      this.combo = 0;
+      this.maxCombo = 0;
+      this.perfects = 0;
+      this.goods = 0;
+      this.misses = 0;
+      this.feedbackText = '';
+      this.feedbackColor = '#ffffff';
+      this.feedbackTimer = 0;
+      this.laneFlash = [0, 0, 0, 0];
+
+      this.startTime = 0;
+      this.durationMs = 15500;
+      this.travelTimeMs = 1450; // time from top to hit line
+      this.hitY = 232;
+
+      this._onKeyDown = this._handleKeyDown.bind(this);
+    }
+
+    start(venue = 'street', autoPlay = false) {
+      this.venue = venue;
+      this.autoPlay = autoPlay;
+      this.running = true;
+      this.score = 0;
+      this.combo = 0;
+      this.maxCombo = 0;
+      this.perfects = 0;
+      this.goods = 0;
+      this.misses = 0;
+      this.feedbackText = autoPlay ? 'AUTO SING!' : 'พร้อมแล้ว ร้องเลย!';
+      this.feedbackColor = '#ffd166';
+      this.feedbackTimer = 45;
+      this.laneFlash = [0, 0, 0, 0];
+
+      this.notes = this._generateChart();
+      this.startTime = performance.now();
+
+      global.addEventListener('keydown', this._onKeyDown);
+      this._updateHud();
+      this._loop();
+    }
+
+    stop(cancelled = false) {
+      this.running = false;
+      if (this.rafId) {
+        cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+      }
+      global.removeEventListener('keydown', this._onKeyDown);
+      if (cancelled) return;
+
+      const total = this.notes.length;
+      const maxPossible = total * 100;
+      const ratio = maxPossible > 0 ? this.score / maxPossible : 0;
+      let grade = 'C';
+      if (ratio >= 0.85) grade = 'S';
+      else if (ratio >= 0.68) grade = 'A';
+      else if (ratio >= 0.45) grade = 'B';
+
+      this.onComplete({
+        score: this.score,
+        maxCombo: this.maxCombo,
+        perfects: this.perfects,
+        goods: this.goods,
+        misses: this.misses,
+        grade,
+        venue: this.venue,
+      });
+    }
+
+    toggleAutoPlay() {
+      this.autoPlay = !this.autoPlay;
+      this.feedbackText = this.autoPlay ? 'เปิดโหมดร้องอัตโนมัติ' : 'กลับมาคุมจังหวะเอง!';
+      this.feedbackColor = '#72efdd';
+      this.feedbackTimer = 40;
+      return this.autoPlay;
+    }
+
+    _generateChart() {
+      // 18 catchy rhythmic notes over ~14 seconds
+      const pattern = [
+        [1200, 0], [1800, 1], [2400, 2], [3000, 3],
+        [3700, 2], [4300, 1], [4900, 0], [5500, 2],
+        [6200, 1], [6700, 1], [7200, 3], [7800, 2],
+        [8500, 0], [9000, 2], [9500, 3], [10100, 1],
+        [10700, 2], [11300, 3], [11900, 1], [12500, 0],
+        [13100, 2], [13700, 3],
+      ];
+      return pattern.map(([hitTime, lane], idx) => ({
+        id: idx,
+        hitTime,
+        lane,
+        judged: false,
+      }));
+    }
+
+    _handleKeyDown(e) {
+      if (!this.running) return;
+      const key = e.key.toLowerCase();
+      const laneIdx = LANES.findIndex((l) => l.key === key);
+      if (laneIdx !== -1) {
+        e.preventDefault();
+        this.triggerLane(laneIdx);
+      }
+    }
+
+    triggerLane(laneIdx) {
+      if (!this.running) return;
+      this.laneFlash[laneIdx] = 8;
+      const elapsed = performance.now() - this.startTime;
+
+      // Find closest unjudged note in this lane
+      let bestNote = null;
+      let bestDiff = Infinity;
+      for (const note of this.notes) {
+        if (note.judged || note.lane !== laneIdx) continue;
+        const diff = Math.abs(note.hitTime - elapsed);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          bestNote = note;
+        }
+      }
+
+      if (!bestNote || bestDiff > 260) {
+        return;
+      }
+
+      bestNote.judged = true;
+      if (bestDiff <= 105) {
+        this.score += 100 + Math.min(30, this.combo * 2);
+        this.combo += 1;
+        this.perfects += 1;
+        this.feedbackText = 'PERFECT!';
+        this.feedbackColor = '#ffd166';
+        global.RetroAudio.singNote(laneIdx, 'perfect');
+      } else {
+        this.score += 65;
+        this.combo += 1;
+        this.goods += 1;
+        this.feedbackText = 'GOOD!';
+        this.feedbackColor = '#4cc9f0';
+        global.RetroAudio.singNote(laneIdx, 'good');
+      }
+      if (this.combo > this.maxCombo) this.maxCombo = this.combo;
+      this.feedbackTimer = 28;
+      this._updateHud();
+    }
+
+    _updateHud() {
+      if (this.hudEls.score) this.hudEls.score.textContent = String(this.score);
+      if (this.hudEls.combo) this.hudEls.combo.textContent = `x${this.combo}`;
+    }
+
+    _loop() {
+      if (!this.running) return;
+      const now = performance.now();
+      const elapsed = now - this.startTime;
+
+      // Auto-sing support + miss detection
+      for (const note of this.notes) {
+        if (note.judged) continue;
+        if (this.autoPlay && elapsed >= note.hitTime - 15) {
+          note.judged = true;
+          this.laneFlash[note.lane] = 7;
+          this.score += 95;
+          this.combo += 1;
+          this.perfects += 1;
+          if (this.combo > this.maxCombo) this.maxCombo = this.combo;
+          this.feedbackText = 'AUTO ♪';
+          this.feedbackColor = '#72efdd';
+          this.feedbackTimer = 20;
+          global.RetroAudio.singNote(note.lane, 'perfect');
+          this._updateHud();
+        } else if (elapsed - note.hitTime > 230) {
+          note.judged = true;
+          this.combo = 0;
+          this.misses += 1;
+          this.feedbackText = 'MISS...';
+          this.feedbackColor = '#ff4d6d';
+          this.feedbackTimer = 25;
+          global.RetroAudio.missNote();
+          this._updateHud();
+        }
+      }
+
+      this._draw(elapsed);
+
+      if (elapsed >= this.durationMs) {
+        this.stop(false);
+        return;
+      }
+
+      this.rafId = requestAnimationFrame(() => this._loop());
+    }
+
+    _draw(elapsed) {
+      const ctx = this.ctx;
+      const W = this.canvas.width;
+      const H = this.canvas.height;
+      const laneW = W / 4;
+
+      // Background
+      ctx.fillStyle = this.venue === 'stage' ? '#120b24' : '#161b2e';
+      ctx.fillRect(0, 0, W, H);
+
+      // Lane dividers & hit flash
+      for (let i = 0; i < 4; i++) {
+        const lx = i * laneW;
+        if (this.laneFlash[i] > 0) {
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+          ctx.fillRect(lx, 0, laneW, H);
+          this.laneFlash[i] -= 1;
+        }
+        if (i > 0) {
+          ctx.fillStyle = '#2d3554';
+          ctx.fillRect(lx, 0, 2, H);
+        }
+      }
+
+      // Target Hit Zone Bar
+      ctx.fillStyle = '#252d4a';
+      ctx.fillRect(0, this.hitY - 12, W, 24);
+      ctx.fillStyle = '#ffd166';
+      ctx.fillRect(0, this.hitY - 2, W, 4);
+
+      // Receptor boxes
+      for (let i = 0; i < 4; i++) {
+        const cx = i * laneW + laneW / 2;
+        ctx.strokeStyle = LANES[i].color;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(cx - 22, this.hitY - 12, 44, 24);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'bold 13px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(LANES[i].label, cx, this.hitY + 5);
+      }
+
+      // Falling Pixel Notes
+      for (const note of this.notes) {
+        if (note.judged) continue;
+        const timeLeft = note.hitTime - elapsed;
+        if (timeLeft > this.travelTimeMs || timeLeft < -250) continue;
+
+        const progress = 1 - timeLeft / this.travelTimeMs;
+        const ny = progress * this.hitY;
+        const nx = note.lane * laneW + laneW / 2 - 20;
+        const color = LANES[note.lane].color;
+
+        // Crisp pixel block note
+        ctx.fillStyle = '#0b0f19';
+        ctx.fillRect(nx - 2, ny - 11, 44, 22);
+        ctx.fillStyle = color;
+        ctx.fillRect(nx, ny - 9, 40, 18);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(nx + 4, ny - 7, 32, 3);
+        ctx.fillStyle = '#0b0f19';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(LANES[note.lane].noteLabel, nx + 20, ny + 5);
+      }
+
+      // Judgment feedback popup
+      if (this.feedbackTimer > 0) {
+        this.feedbackTimer -= 1;
+        ctx.fillStyle = this.feedbackColor;
+        ctx.font = 'bold 18px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(this.feedbackText, W / 2, 118);
+      }
+
+      // Progress bar at very top
+      const pct = Math.min(1, elapsed / this.durationMs);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(0, 0, W, 6);
+      ctx.fillStyle = '#2ec4b6';
+      ctx.fillRect(0, 0, Math.floor(W * pct), 6);
+    }
+  }
+
+  global.RhythmMinigame = RhythmMinigame;
+  global.RHYTHM_LANES = LANES;
+})(window);
+
+
+// === game.js ===
+/**
+ * Main Game Controller: Multi-Career, Food & Water, Weight & Fitness, Save/Load, Events & Minigame
+ */
+(function (global) {
+  'use strict';
+
+  const SAVE_KEY = 'pixel_life_singer_save_v1';
+  const META_KEY = 'pixel_life_singer_meta_v1';
+
+  const SCENE_NAMES = {
+    bedroom: '📍 ห้องนอนความฝัน',
+    street: '📍 ถนนคนเดิน (จุดร้องเปิดหมวก)',
+    parking: '📍 ริมถนนจุดโบกรถจอด',
+    office: '📍 ออฟฟิศบริษัท',
+    delivery: '📍 ถนนในเมือง (เส้นทางไรเดอร์)',
+    mart: '📍 ร้านสะดวกซื้อ 24 ชม.',
+    cafe: '📍 ร้านคาเฟ่พาร์ทไทม์',
+    studio: '📍 ห้องอัดเสียง',
+    stage: '📍 เวทีคอนเสิร์ตใหญ่',
+    park: '📍 สวนสาธารณะ (ลู่วิ่งออกกำลังกาย)',
+    gym: '📍 ฟิตเนสยิม & เวทีมวย',
+  };
+
+  function clamp(val, min, max) {
+    return Math.max(min, Math.min(max, val));
+  }
+
+  function round1(num) {
+    return Math.round(num * 10) / 10;
+  }
+
+  class PixelLifeGame {
+    constructor() {
+      this.state = null;
+      this.meta = this._loadMeta();
+      this.selectedLook = 'rose';
+      this.pendingMinigameActivity = null;
+      this.activeEvent = null;
+      this.currentTab = 'activities';
+      this.activeCategory = 'all';
+
+      this._cacheDom();
+      this._initEngines();
+      this._bindEvents();
+      this._renderTitleScreen();
+    }
+
+    _cacheDom() {
+      this.titleScreen = document.getElementById('title-screen');
+      this.gameScreen = document.getElementById('game-screen');
+
+      this.nameInput = document.getElementById('player-name-input');
+      this.appearancePicker = document.getElementById('appearance-picker');
+      this.btnNewGame = document.getElementById('btn-new-game');
+      this.btnContinue = document.getElementById('btn-continue-game');
+      this.btnOpenGallery = document.getElementById('btn-open-gallery');
+
+      this.hudName = document.getElementById('hud-player-name');
+      this.hudDayTime = document.getElementById('hud-day-time');
+      this.hudRole = document.getElementById('hud-current-role');
+      this.hudGearBadges = document.getElementById('hud-gear-badges');
+
+      this.btnSfx = document.getElementById('btn-toggle-sfx');
+      this.btnBgm = document.getElementById('btn-toggle-bgm');
+      this.btnGameGallery = document.getElementById('btn-game-gallery');
+      this.btnBackTitle = document.getElementById('btn-back-title');
+
+      this.valEnergy = document.getElementById('val-energy');
+      this.valFood = document.getElementById('val-food');
+      this.valWater = document.getElementById('val-water');
+      this.valHappiness = document.getElementById('val-happiness');
+      this.valSinging = document.getElementById('val-singing');
+      this.valFame = document.getElementById('val-fame');
+      this.valWeight = document.getElementById('val-weight');
+      this.bodyStatusBadge = document.getElementById('body-status-badge');
+      this.valMoney = document.getElementById('val-money');
+
+      this.barEnergy = document.getElementById('bar-energy');
+      this.barFood = document.getElementById('bar-food');
+      this.barWater = document.getElementById('bar-water');
+      this.barHappiness = document.getElementById('bar-happiness');
+      this.barSinging = document.getElementById('bar-singing');
+      this.barFame = document.getElementById('bar-fame');
+
+      this.sceneLabel = document.getElementById('scene-location-label');
+      this.deltaContainer = document.getElementById('delta-float-container');
+      this.dialogSpeaker = document.getElementById('dialog-speaker');
+      this.dialogText = document.getElementById('dialog-text');
+      this.toastBanner = document.getElementById('toast-banner');
+
+      this.normalTabs = document.getElementById('normal-tabs');
+      this.tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+      this.tabActivities = document.getElementById('tab-activities');
+      this.tabFood = document.getElementById('tab-food');
+      this.tabShop = document.getElementById('tab-shop');
+      this.tabLog = document.getElementById('tab-log');
+
+      this.activityFilters = document.getElementById('activity-filters');
+      this.activitiesList = document.getElementById('activities-list');
+      this.foodList = document.getElementById('food-list');
+      this.shopList = document.getElementById('shop-list');
+      this.logList = document.getElementById('life-log-list');
+
+      this.eventPanel = document.getElementById('event-panel');
+      this.eventTitle = document.getElementById('event-title');
+      this.eventDesc = document.getElementById('event-desc');
+      this.eventChoices = document.getElementById('event-choices');
+
+      this.mgModal = document.getElementById('minigame-modal');
+      this.mgTitle = document.getElementById('minigame-title');
+      this.mgScore = document.getElementById('mg-score');
+      this.mgCombo = document.getElementById('mg-combo');
+      this.btnMgAuto = document.getElementById('btn-mg-auto');
+      this.btnMgFinish = document.getElementById('btn-mg-finish');
+
+      this.endingModal = document.getElementById('ending-modal');
+      this.endingBadge = document.getElementById('ending-badge');
+      this.endingTitle = document.getElementById('ending-title');
+      this.endingDesc = document.getElementById('ending-desc');
+      this.endingSummary = document.getElementById('ending-summary');
+      this.btnEndingGallery = document.getElementById('btn-ending-gallery');
+      this.btnEndingRestart = document.getElementById('btn-ending-restart');
+
+      this.galleryModal = document.getElementById('gallery-modal');
+      this.btnCloseGallery = document.getElementById('btn-close-gallery');
+      this.galleryEndings = document.getElementById('gallery-endings');
+      this.galleryAchievements = document.getElementById('gallery-achievements');
+      this.unlockedEndingsCount = document.getElementById('unlocked-endings-count');
+      this.totalEndingsCount = document.getElementById('total-endings-count');
+      this.unlockedAchCount = document.getElementById('unlocked-ach-count');
+      this.totalAchCount = document.getElementById('total-ach-count');
+    }
+
+    _initEngines() {
+      const stageCanvas = document.getElementById('pixel-stage-canvas');
+      this.pixelStage = new global.PixelArt.PixelStage(stageCanvas);
+
+      const rhythmCanvas = document.getElementById('rhythm-canvas');
+      this.minigame = new global.RhythmMinigame(
+        rhythmCanvas,
+        { score: this.mgScore, combo: this.mgCombo },
+        (result) => this._onMinigameComplete(result)
+      );
+    }
+
+    _bindEvents() {
+      this.btnNewGame.addEventListener('click', () => {
+        global.RetroAudio.confirm();
+        this._startNewGame();
+      });
+
+      this.btnContinue.addEventListener('click', () => {
+        global.RetroAudio.confirm();
+        this._loadSavedGame();
+      });
+
+      this.btnOpenGallery.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this._openGallery();
+      });
+
+      this.btnGameGallery.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this._openGallery();
+      });
+
+      this.btnCloseGallery.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this.galleryModal.classList.add('hidden');
+      });
+
+      this.btnBackTitle.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this._saveGame();
+        this.pixelStage.stop();
+        global.RetroAudio.stopBgm(false);
+        this.gameScreen.classList.remove('active');
+        this.titleScreen.classList.add('active');
+        this._renderTitleScreen();
+      });
+
+      this.btnSfx.addEventListener('click', () => {
+        const on = global.RetroAudio.toggleSfx();
+        this._updateAudioButtons();
+        if (on) global.RetroAudio.click();
+      });
+
+      this.btnBgm.addEventListener('click', () => {
+        global.RetroAudio.toggleBgm();
+        this._updateAudioButtons();
+      });
+
+      this.tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          global.RetroAudio.click();
+          this._switchTab(btn.dataset.tab);
+        });
+      });
+
+      document.querySelectorAll('.lane-pad').forEach((pad) => {
+        pad.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          const lane = Number(pad.dataset.lane);
+          this.minigame.triggerLane(lane);
+        });
+      });
+
+      this.btnMgAuto.addEventListener('click', () => {
+        global.RetroAudio.click();
+        const isAuto = this.minigame.toggleAutoPlay();
+        this.btnMgAuto.textContent = `🤖 โหมดร้องอัตโนมัติ: ${isAuto ? 'เปิด' : 'ปิด'}`;
+      });
+
+      this.btnMgFinish.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this.minigame.stop(false);
+      });
+
+      this.btnEndingGallery.addEventListener('click', () => {
+        global.RetroAudio.click();
+        this._openGallery();
+      });
+
+      this.btnEndingRestart.addEventListener('click', () => {
+        global.RetroAudio.confirm();
+        this.endingModal.classList.add('hidden');
+        this.pixelStage.stop();
+        global.RetroAudio.stopBgm(false);
+        this.gameScreen.classList.remove('active');
+        this.titleScreen.classList.add('active');
+        this._renderTitleScreen();
+      });
+    }
+
+    _loadMeta() {
+      try {
+        const raw = localStorage.getItem(META_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            endings: Array.isArray(parsed.endings) ? parsed.endings : [],
+            achievements: Array.isArray(parsed.achievements) ? parsed.achievements : [],
+          };
+        }
+      } catch (_) {
+        // ignore
+      }
+      return { endings: [], achievements: [] };
+    }
+
+    _saveMeta() {
+      try {
+        localStorage.setItem(META_KEY, JSON.stringify(this.meta));
+      } catch (_) {
+        // ignore
+      }
+    }
+
+    _saveGame() {
+      if (!this.state || this.state.ended) return;
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(this.state));
+      } catch (_) {
+        // ignore
+      }
+    }
+
+    _clearSave() {
+      try {
+        localStorage.removeItem(SAVE_KEY);
+      } catch (_) {
+        // ignore
+      }
+    }
+
+    _renderTitleScreen() {
+      this.appearancePicker.innerHTML = '';
+      Object.entries(global.PixelArt.APPEARANCES).forEach(([key, app]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `look-option ${this.selectedLook === key ? 'selected' : ''}`;
+        btn.innerHTML = `
+          <span class="look-swatch" style="background: linear-gradient(135deg, ${app.hair} 50%, ${app.shirt} 50%);"></span>
+          <span>${app.label}</span>
+        `;
+        btn.addEventListener('click', () => {
+          global.RetroAudio.click();
+          this.selectedLook = key;
+          this._renderTitleScreen();
+        });
+        this.appearancePicker.appendChild(btn);
+      });
+
+      let hasSave = false;
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && !parsed.ended) hasSave = true;
+        }
+      } catch (_) {
+        hasSave = false;
+      }
+      this.btnContinue.classList.toggle('hidden', !hasSave);
+    }
+
+    _startNewGame() {
+      const playerName = (this.nameInput.value || '').trim() || 'น้องเมโลดี้';
+      this.state = {
+        playerName,
+        appearanceKey: this.selectedLook,
+        day: 1,
+        timeIndex: 0,
+        turnsTaken: 0,
+        lowEnergyStrikes: 0,
+        ended: false,
+        currentRole: 'เริ่มต้นชีวิตอิสระ',
+        jobCounts: {},
+        workoutCount: 0,
+        wasHeavy: false,
+        stats: {
+          energy: 100,
+          food: 65,
+          water: 65,
+          happiness: 75,
+          singing: 12,
+          fame: 5,
+          weight: 60.0,
+          money: 550,
+        },
+        upgrades: {
+          mic: false,
+          guitar: false,
+          outfit: false,
+        },
+        usedEvents: [],
+        log: [
+          {
+            time: 'วันที่ 1 • ช่วงเช้า',
+            text: `${playerName} เริ่มต้นใช้ชีวิต! ดูแลทั้งอาหาร น้ำดื่ม น้ำหนักตัว ออกกำลังกาย ทำงานหลากหลายอาชีพ และตามฝันร้องเพลงได้เลย`,
+          },
+        ],
+        lastMessage: `เช้าวันแรกของ ${playerName}! อย่าลืมเช็กหลอดอาหาร น้ำดื่ม และน้ำหนักตัวด้วยนะ กินของมันบ่อยเกินระวังอ้วน ต้องไปวิ่งหรือเข้าฟิตเนสล่ะ!`,
+        lastSpeaker: '💬 เรื่องราวชีวิต',
+        scene: 'bedroom',
+        pose: 'idle',
+      };
+      this.activeEvent = null;
+      this.activeCategory = 'all';
+      this._enterGameScreen();
+    }
+
+    _loadSavedGame() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return;
+        this.state = JSON.parse(raw);
+        if (!this.state.jobCounts) this.state.jobCounts = {};
+        if (!this.state.currentRole) this.state.currentRole = 'ชีวิตอิสระ';
+        if (typeof this.state.workoutCount !== 'number') this.state.workoutCount = 0;
+        if (typeof this.state.stats.food !== 'number') this.state.stats.food = 80;
+        if (typeof this.state.stats.water !== 'number') this.state.stats.water = 80;
+        if (typeof this.state.stats.weight !== 'number') this.state.stats.weight = 60.0;
+        this.activeEvent = null;
+        this._enterGameScreen();
+      } catch (_) {
+        this._startNewGame();
+      }
+    }
+
+    _enterGameScreen() {
+      this.titleScreen.classList.remove('active');
+      this.gameScreen.classList.add('active');
+      this._updateAudioButtons();
+      if (global.RetroAudio.bgmEnabled && !global.RetroAudio.sfxMuted) {
+        global.RetroAudio.startBgm();
+      }
+      this.pixelStage.start();
+      this._switchTab('activities');
+      this._renderAll();
+      this._saveGame();
+    }
+
+    _updateAudioButtons() {
+      this.btnSfx.textContent = global.RetroAudio.sfxMuted ? '🔇 SFX: ปิด' : '🔊 SFX: เปิด';
+      this.btnBgm.textContent = global.RetroAudio.bgmEnabled ? '🎵 BGM: เปิด' : '🎵 BGM: ปิด';
+    }
+
+    _switchTab(tabName) {
+      this.currentTab = tabName;
+      this.tabBtns.forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === tabName);
+      });
+      this.tabActivities.classList.toggle('active', tabName === 'activities');
+      this.tabFood.classList.toggle('active', tabName === 'food');
+      this.tabShop.classList.toggle('active', tabName === 'shop');
+      this.tabLog.classList.toggle('active', tabName === 'log');
+    }
+
+    _renderAll() {
+      const s = this.state;
+      const slot = global.GameStory.TIME_SLOTS[s.timeIndex];
+      const body = global.GameStory.getBodyStatus(s.stats.weight);
+
+      this.hudName.textContent = s.playerName;
+      this.hudDayTime.textContent = `วันที่ ${s.day}/${global.GameStory.MAX_DAYS} • ${slot.icon} ${slot.label}`;
+      this.hudRole.textContent = `🎭 บทบาท: ${s.currentRole || 'ชีวิตอิสระ'}`;
+
+      this.hudGearBadges.innerHTML = '';
+      if (s.upgrades.mic) this.hudGearBadges.innerHTML += '<span class="gear-pill">🎤 ไมค์ Pro</span>';
+      if (s.upgrades.guitar) this.hudGearBadges.innerHTML += '<span class="gear-pill">🎸 กีตาร์</span>';
+      if (s.upgrades.outfit) this.hudGearBadges.innerHTML += '<span class="gear-pill">✨ ชุดเวที</span>';
+
+      this.valEnergy.textContent = `${s.stats.energy}/100`;
+      this.valFood.textContent = `${s.stats.food}/100`;
+      this.valWater.textContent = `${s.stats.water}/100`;
+      this.valHappiness.textContent = `${s.stats.happiness}/100`;
+      this.valSinging.textContent = `${s.stats.singing}/100`;
+      this.valFame.textContent = `${s.stats.fame}/100`;
+
+      this.valWeight.textContent = `${s.stats.weight.toFixed(1)} กก.`;
+      this.bodyStatusBadge.textContent = body.badge;
+      this.bodyStatusBadge.style.color = body.color;
+      this.valMoney.textContent = `${s.stats.money.toLocaleString()} ฿`;
+
+      this.barEnergy.style.width = `${s.stats.energy}%`;
+      this.barFood.style.width = `${s.stats.food}%`;
+      this.barWater.style.width = `${s.stats.water}%`;
+      this.barHappiness.style.width = `${s.stats.happiness}%`;
+      this.barSinging.style.width = `${s.stats.singing}%`;
+      this.barFame.style.width = `${s.stats.fame}%`;
+
+      this.sceneLabel.textContent = SCENE_NAMES[s.scene] || SCENE_NAMES.bedroom;
+      this.dialogSpeaker.textContent = s.lastSpeaker;
+      this.dialogText.textContent = s.lastMessage;
+
+      this.pixelStage.setState({
+        scene: s.scene,
+        pose: s.pose,
+        timeOfDay: slot.key,
+        appearanceKey: s.appearanceKey,
+        upgrades: s.upgrades,
+        fame: s.stats.fame,
+        weight: s.stats.weight,
+      });
+
+      this._renderFilters();
+      this._renderActivities();
+      this._renderFood();
+      this._renderShop();
+      this._renderLog();
+      this._renderEventMode();
+    }
+
+    _renderFilters() {
+      this.activityFilters.innerHTML = '';
+      global.GameStory.CATEGORIES.forEach((cat) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `filter-pill ${this.activeCategory === cat.key ? 'active' : ''}`;
+        btn.textContent = cat.label;
+        btn.addEventListener('click', () => {
+          global.RetroAudio.click();
+          this.activeCategory = cat.key;
+          this._renderFilters();
+          this._renderActivities();
+        });
+        this.activityFilters.appendChild(btn);
+      });
+    }
+
+    _renderActivities() {
+      const s = this.state;
+      this.activitiesList.innerHTML = '';
+
+      const list = global.GameStory.ACTIVITIES.filter(
+        (act) => this.activeCategory === 'all' || act.category === this.activeCategory
+      );
+
+      list.forEach((act) => {
+        const lackEnergy = act.minEnergy && s.stats.energy < act.minEnergy;
+        const lackMoney = act.minMoney && s.stats.money < act.minMoney;
+        const lackSkill = act.minSinging && s.stats.singing < act.minSinging;
+        const lackFame = act.minFame && s.stats.fame < act.minFame;
+        const disabled = lackEnergy || lackMoney || lackSkill || lackFame;
+
+        let lockReason = '';
+        if (lackSkill) lockReason = `ต้องมีทักษะ ≥ ${act.minSinging}`;
+        else if (lackFame) lockReason = `ต้องมีชื่อเสียง ≥ ${act.minFame}`;
+        else if (lackMoney) lockReason = `เงินไม่พอ (${act.minMoney}฿)`;
+        else if (lackEnergy) lockReason = `พลังงานไม่พอ`;
+
+        const doneCount = (s.jobCounts && s.jobCounts[act.id]) || 0;
+        const bonusPct = act.category === 'job' && doneCount > 0 ? Math.min(35, doneCount * 5) : 0;
+
+        const card = document.createElement('div');
+        card.className = `action-card ${disabled ? 'locked' : ''}`;
+        card.innerHTML = `
+          <div class="action-info">
+            <h3>${act.icon} ${act.title}</h3>
+            <p>${act.subtitle}</p>
+            <div class="action-tags">
+              <span class="tag-cost">${act.costText}</span>
+              <span class="tag-reward">${act.rewardText}</span>
+              ${bonusPct > 0 ? `<span class="mastery-tag">⭐ ชำนาญ +${bonusPct}%</span>` : ''}
+            </div>
+          </div>
+          <button class="pixel-btn small ${act.isMinigame ? 'primary' : 'accent'}" ${disabled ? 'disabled' : ''}>
+            ${disabled ? lockReason : act.isMinigame ? 'ร้องเลย!' : 'ทำเลย'}
+          </button>
+        `;
+
+        card.querySelector('button').addEventListener('click', () => this._handleActivityClick(act));
+        this.activitiesList.appendChild(card);
+      });
+    }
+
+    _renderFood() {
+      const s = this.state;
+      this.foodList.innerHTML = '';
+
+      global.GameStory.FOOD_ITEMS.forEach((item) => {
+        const canAfford = s.stats.money >= item.price;
+        const isDrinkOnly = item.type === 'drink';
+        const isFull = isDrinkOnly ? s.stats.water >= 100 : s.stats.food >= 100;
+        const disabled = !canAfford || isFull;
+
+        let btnText = item.price === 0 ? 'ดื่มฟรี' : 'ซื้อกินเลย';
+        if (!canAfford) btnText = 'เงินไม่พอ';
+        else if (isFull) btnText = isDrinkOnly ? 'น้ำเต็มแล้ว' : 'อิ่มเต็มที่';
+
+        const card = document.createElement('div');
+        card.className = `action-card ${disabled ? 'locked' : ''}`;
+        card.innerHTML = `
+          <div class="action-info">
+            <h3>${item.icon} ${item.name} <span class="food-badge ${item.type}">${item.tag}</span></h3>
+            <p>${item.desc}</p>
+            <div class="action-tags">
+              <span class="tag-cost">${item.price === 0 ? 'ฟรี (0 ฿)' : `ราคา ${item.price} ฿`}</span>
+              <span class="tag-reward">${item.effectText}</span>
+            </div>
+          </div>
+          <button class="pixel-btn small ${item.type === 'healthy' || isDrinkOnly ? 'accent' : 'primary'}" ${disabled ? 'disabled' : ''}>
+            ${btnText}
+          </button>
+        `;
+
+        card.querySelector('button').addEventListener('click', () => this._consumeFood(item));
+        this.foodList.appendChild(card);
+      });
+    }
+
+    _renderShop() {
+      const s = this.state;
+      this.shopList.innerHTML = '';
+
+      global.GameStory.SHOP_ITEMS.forEach((item) => {
+        const owned = !item.consumable && Boolean(s.upgrades[item.id]);
+        const canAfford = s.stats.money >= item.price;
+
+        const card = document.createElement('div');
+        card.className = `action-card ${owned || !canAfford ? 'locked' : ''}`;
+        card.innerHTML = `
+          <div class="action-info">
+            <h3>${item.icon} ${item.name}</h3>
+            <p>${item.desc}</p>
+            <div class="action-tags">
+              <span class="tag-cost">ราคา ${item.price.toLocaleString()} ฿</span>
+              <span class="tag-reward">${item.effectText}</span>
+            </div>
+          </div>
+          <button class="pixel-btn small ${owned ? 'secondary' : 'primary'}" ${owned || !canAfford ? 'disabled' : ''}>
+            ${owned ? 'มีแล้ว ✓' : canAfford ? 'ซื้อเลย' : 'เงินไม่พอ'}
+          </button>
+        `;
+
+        card.querySelector('button').addEventListener('click', () => this._buyItem(item));
+        this.shopList.appendChild(card);
+      });
+    }
+
+    _renderLog() {
+      this.logList.innerHTML = '';
+      const entries = [...this.state.log].reverse();
+      entries.forEach((entry) => {
+        const div = document.createElement('div');
+        div.className = 'log-entry';
+        div.innerHTML = `
+          <div class="log-time">${entry.time}</div>
+          <div>${entry.text}</div>
+        `;
+        this.logList.appendChild(div);
+      });
+    }
+
+    _renderEventMode() {
+      if (!this.activeEvent) {
+        this.eventPanel.classList.add('hidden');
+        this.normalTabs.classList.remove('hidden');
+        this._switchTab(this.currentTab || 'activities');
+        return;
+      }
+
+      this.normalTabs.classList.add('hidden');
+      this.tabActivities.classList.remove('active');
+      this.tabFood.classList.remove('active');
+      this.tabShop.classList.remove('active');
+      this.tabLog.classList.remove('active');
+      this.eventPanel.classList.remove('hidden');
+
+      this.eventTitle.textContent = this.activeEvent.title;
+      this.eventDesc.textContent = this.activeEvent.text;
+      this.eventChoices.innerHTML = '';
+
+      this.activeEvent.choices.forEach((choice) => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.innerHTML = `<strong>▶ ${choice.label}</strong><span>${choice.hint}</span>`;
+        btn.addEventListener('click', () => this._resolveEventChoice(choice));
+        this.eventChoices.appendChild(btn);
+      });
+    }
+
+    _consumeFood(item) {
+      const s = this.state;
+      if (s.stats.money < item.price) return;
+
+      const delta = Object.assign({}, item.delta);
+      if (item.price > 0) delta.money = -item.price;
+
+      if (item.type === 'drink') {
+        global.RetroAudio.playDrinkSfx();
+      } else {
+        global.RetroAudio.playEatSfx(item.type === 'healthy');
+      }
+
+      this._applyDelta(delta);
+      this._checkBodyAchievements();
+
+      const body = global.GameStory.getBodyStatus(s.stats.weight);
+      s.lastSpeaker = `${item.icon} ${item.name}`;
+      s.lastMessage =
+        item.delta.weight > 1.0 && s.stats.weight >= 67
+          ? `คุณกิน ${item.name} เอร็ดอร่อย! ตอนนี้น้ำหนัก ${s.stats.weight.toFixed(1)} กก. (${body.label}) อย่าลืมไปวิ่งหรือเข้าฟิตเนสด้วยนะ!`
+          : `คุณรับประทาน ${item.name} เรียบร้อย! น้ำหนักปัจจุบัน ${s.stats.weight.toFixed(1)} กก. (${body.label})`;
+
+      this._showToast(`${item.name}: น้ำหนักตอนนี้ ${s.stats.weight.toFixed(1)} กก.`);
+      this._renderAll();
+      this._saveGame();
+    }
+
+    _handleActivityClick(act) {
+      if (this.activeEvent || this.state.ended) return;
+
+      if (act.isMinigame) {
+        global.RetroAudio.confirm();
+        global.RetroAudio.stopBgm(false);
+        this.pendingMinigameActivity = act;
+        this.state.scene = act.scene;
+        this.state.pose = 'singing';
+        this.state.currentRole = act.roleTitle;
+        this._renderAll();
+
+        this.mgTitle.textContent = act.minigameTitle;
+        this.btnMgAuto.textContent = '🤖 โหมดร้องอัตโนมัติ: ปิด';
+        this.mgModal.classList.remove('hidden');
+        this.minigame.start(act.minigameVenue, false);
+        return;
+      }
+
+      global.RetroAudio.playJobSfx(act.id);
+      const outcome = act.run(this.state);
+
+      // Heavy body penalty on physical activities
+      if (
+        this.state.stats.weight >= 76 &&
+        (act.category === 'fitness' || act.id === 'job_parking' || act.id === 'job_rider')
+      ) {
+        outcome.delta.energy = (outcome.delta.energy || 0) - 5;
+        this._showToast('น้ำหนักตัวเกิน 76 กก. ทำให้เคลื่อนไหวเหนื่อยง่ายขึ้น (พลัง -5)');
+      }
+
+      if (!this.state.jobCounts) this.state.jobCounts = {};
+      if (act.category === 'job') {
+        this.state.jobCounts[act.id] = (this.state.jobCounts[act.id] || 0) + 1;
+      }
+      if (act.category === 'fitness') {
+        this.state.workoutCount = (this.state.workoutCount || 0) + 1;
+      }
+      if (outcome.roleTitle || act.roleTitle) {
+        this.state.currentRole = outcome.roleTitle || act.roleTitle;
+      }
+
+      this._applyOutcome(outcome, `${act.icon} ${act.title}`);
+      this._checkJobAchievements();
+      this._checkBodyAchievements();
+      this._advanceTurn();
+    }
+
+    _onMinigameComplete(result) {
+      this.mgModal.classList.add('hidden');
+      if (global.RetroAudio.bgmEnabled && !global.RetroAudio.sfxMuted) {
+        global.RetroAudio.startBgm();
+      }
+      const act = this.pendingMinigameActivity;
+      this.pendingMinigameActivity = null;
+      if (!act) return;
+
+      const s = this.state;
+      const guitarMult = s.upgrades.guitar ? 1.45 : 1;
+      const outfitMult = s.upgrades.outfit ? 1.35 : 1;
+      const gradeMult = { S: 1.5, A: 1.25, B: 1.0, C: 0.75 }[result.grade] || 1;
+
+      global.RetroAudio.applause();
+
+      if (act.id === 'busk_street') {
+        const money = Math.round((220 + s.stats.singing * 4.5 + s.stats.fame * 2) * gradeMult * guitarMult);
+        const fame = Math.round((6 + Math.floor(result.score / 380)) * gradeMult * outfitMult);
+        const singing = result.grade === 'S' ? 6 : result.grade === 'A' ? 5 : 3;
+        const happiness = result.grade === 'C' ? 4 : 9;
+
+        this._unlockAchievement('first_busk');
+        if (result.grade === 'S') this._unlockAchievement('grade_s');
+
+        this._applyOutcome(
+          {
+            scene: 'street',
+            pose: result.grade === 'S' || result.grade === 'A' ? 'celebrate' : 'singing',
+            burst: 'coin',
+            delta: { energy: -24, food: -14, water: -18, weight: -0.3, money, fame, singing, happiness },
+            message: `โชว์นักร้องข้างถนนจบลงด้วยเกรด ${result.grade}! (คะแนน ${result.score}, คอมโบสูงสุด ${result.maxCombo}) คนดูปรบมือและให้ทิปรวม +${money} บาท!`,
+          },
+          '🎸 ผลการร้องข้างถนน'
+        );
+      } else {
+        const money = Math.round((1100 + s.stats.fame * 7) * gradeMult);
+        const fame = Math.round(16 * gradeMult * outfitMult);
+        const singing = 7;
+        const happiness = 14;
+        if (result.grade === 'S') this._unlockAchievement('grade_s');
+
+        this._applyOutcome(
+          {
+            scene: 'stage',
+            pose: 'celebrate',
+            burst: 'star',
+            delta: { energy: -30, food: -16, water: -22, weight: -0.5, money, fame, singing, happiness },
+            message: `คอนเสิร์ตสุดมันส์จบลงด้วยเกรด ${result.grade}! เสียงกรี๊ดกระหึ่มทั้งเวที รับค่าตัว +${money.toLocaleString()} บาท และชื่อเสียง +${fame}!`,
+          },
+          '🌟 ผลโชว์เวทีเทศกาลดนตรี'
+        );
+      }
+
+      this._checkBodyAchievements();
+      this._advanceTurn();
+    }
+
+    _buyItem(item) {
+      const s = this.state;
+      if (s.stats.money < item.price) return;
+      if (!item.consumable && s.upgrades[item.id]) return;
+
+      global.RetroAudio.coin();
+      this._applyDelta({ money: -item.price });
+      s.upgrades[item.id] = true;
+      this._showToast(`ติดตั้งอุปกรณ์ถาวร: ${item.name}!`);
+      if (s.upgrades.mic && s.upgrades.guitar && s.upgrades.outfit) {
+        this._unlockAchievement('shop_all');
+      }
+
+      this._checkStatAchievements();
+      this._renderAll();
+      this._saveGame();
+    }
+
+    _applyOutcome(outcome, speakerLabel) {
+      const s = this.state;
+      const slot = global.GameStory.TIME_SLOTS[s.timeIndex];
+
+      if (outcome.scene) s.scene = outcome.scene;
+      if (outcome.pose) s.pose = outcome.pose;
+      s.lastMessage = outcome.message || outcome.result;
+      s.lastSpeaker = speakerLabel;
+
+      if (outcome.delta) {
+        this._applyDelta(outcome.delta);
+        if ((outcome.delta.money || 0) > 0) global.RetroAudio.coin();
+        else if ((outcome.delta.singing || 0) > 0 || (outcome.delta.fame || 0) > 0) global.RetroAudio.statUp();
+      }
+
+      if (outcome.burst) {
+        this.pixelStage.spawnBurst(outcome.burst);
+      }
+
+      s.log.push({
+        time: `วันที่ ${s.day} • ${slot.label}`,
+        text: s.lastMessage,
+      });
+      if (s.log.length > 50) s.log.shift();
+
+      this._checkStatAchievements();
+    }
+
+    _applyDelta(delta) {
+      const st = this.state.stats;
+      const labels = {
+        energy: '⚡ พลังงาน',
+        food: '🍚 อาหาร',
+        water: '💧 น้ำดื่ม',
+        happiness: '😊 ความสุข',
+        singing: '🎤 ทักษะ',
+        fame: '⭐ ชื่อเสียง',
+        weight: '⚖️ น้ำหนัก',
+        money: '💰 เงิน',
+      };
+
+      Object.entries(delta).forEach(([key, val]) => {
+        if (!val) return;
+        if (key === 'money') {
+          st.money = Math.max(0, st.money + val);
+          this._spawnDeltaFloat(`${labels[key]} ${val > 0 ? '+' : ''}${val}฿`, val < 0);
+        } else if (key === 'weight') {
+          st.weight = clamp(round1(st.weight + val), 42.0, 115.0);
+          this._spawnDeltaFloat(
+            `${labels[key]} ${val > 0 ? '+' : ''}${val.toFixed(1)} กก.`,
+            val > 0 && st.weight >= 67
+          );
+        } else if (typeof st[key] === 'number') {
+          st[key] = clamp(Math.round(st[key] + val), 0, 100);
+          this._spawnDeltaFloat(`${labels[key]} ${val > 0 ? '+' : ''}${val}`, val < 0);
+        }
+      });
+    }
+
+    _spawnDeltaFloat(text, isNeg) {
+      const el = document.createElement('div');
+      el.className = `delta-pill ${isNeg ? 'neg' : ''}`;
+      el.textContent = text;
+      this.deltaContainer.appendChild(el);
+      setTimeout(() => el.remove(), 2200);
+    }
+
+    _showToast(msg) {
+      this.toastBanner.textContent = `✨ ${msg}`;
+      this.toastBanner.classList.remove('hidden');
+      clearTimeout(this._toastTimer);
+      this._toastTimer = setTimeout(() => {
+        this.toastBanner.classList.add('hidden');
+      }, 3600);
+    }
+
+    _advanceTurn() {
+      const s = this.state;
+      s.turnsTaken += 1;
+
+      // Hunger & thirst penalties if neglected
+      if (s.stats.food <= 0) {
+        s.stats.energy = clamp(s.stats.energy - 8, 0, 100);
+        s.stats.happiness = clamp(s.stats.happiness - 6, 0, 100);
+        s.stats.weight = clamp(round1(s.stats.weight - 0.4), 42.0, 115.0);
+        this._showToast('หิวจัด! หลอดอาหารหมด รีบไปกินข้าวในแท็บ "🥗 อาหาร & น้ำ" ด่วน!');
+      } else if (s.stats.water <= 0) {
+        s.stats.energy = clamp(s.stats.energy - 8, 0, 100);
+        s.stats.happiness = clamp(s.stats.happiness - 6, 0, 100);
+        this._showToast('กระหายน้ำจัด! รีบดื่มน้ำในแท็บ "🥗 อาหาร & น้ำ" ด่วน!');
+      }
+
+      if (s.stats.energy <= 0 && s.stats.happiness <= 10) {
+        s.lowEnergyStrikes += 1;
+        if (s.lowEnergyStrikes >= 2) {
+          this._triggerEnding(true);
+          return;
+        }
+        this._showToast('คำเตือน: คุณเหนื่อยล้าและเครียดสะสมมาก รีบพักผ่อนด่วน!');
+      } else {
+        s.lowEnergyStrikes = 0;
+      }
+
+      s.timeIndex += 1;
+      if (s.timeIndex >= global.GameStory.TIME_SLOTS.length) {
+        s.timeIndex = 0;
+        s.day += 1;
+      }
+
+      if (s.day > global.GameStory.MAX_DAYS) {
+        this._triggerEnding(false);
+        return;
+      }
+
+      if (s.turnsTaken >= 2 && Math.random() < 0.3) {
+        const pool = global.GameStory.EVENTS.filter((ev) => !s.usedEvents.includes(ev.id));
+        const candidates = pool.length > 0 ? pool : global.GameStory.EVENTS;
+        const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+        if (pool.length > 0) s.usedEvents.push(chosen.id);
+
+        this.activeEvent = chosen;
+        s.scene = chosen.scene || s.scene;
+        s.pose = chosen.pose || 'idle';
+        global.RetroAudio.eventAlert();
+      }
+
+      this._renderAll();
+      this._saveGame();
+    }
+
+    _resolveEventChoice(choice) {
+      if (!this.activeEvent) return;
+      global.RetroAudio.confirm();
+
+      const outcome = choice.resolve(this.state);
+      this._applyOutcome(
+        {
+          scene: this.activeEvent.scene,
+          pose: outcome.pose || 'idle',
+          burst: outcome.burst,
+          delta: outcome.delta,
+          message: outcome.result,
+        },
+        `⚡ ${this.activeEvent.title}`
+      );
+
+      this.activeEvent = null;
+      this._checkBodyAchievements();
+      this._renderAll();
+      this._saveGame();
+    }
+
+    _checkStatAchievements() {
+      const st = this.state.stats;
+      if (st.money >= 2500) this._unlockAchievement('rich_2500');
+      if (st.singing >= 50) this._unlockAchievement('skill_50');
+    }
+
+    _checkJobAchievements() {
+      const jobs = this.state.jobCounts || {};
+      const distinct = Object.keys(jobs).filter((k) => jobs[k] > 0).length;
+      if (distinct >= 4) this._unlockAchievement('multi_job');
+      if ((jobs.job_office || 0) >= 3) this._unlockAchievement('office_pro');
+    }
+
+    _checkBodyAchievements() {
+      const s = this.state;
+      if (s.stats.weight >= 67) {
+        s.wasHeavy = true;
+        this._unlockAchievement('chubby_warn');
+      }
+      if (s.wasHeavy && s.stats.weight >= 53 && s.stats.weight < 67) {
+        this._unlockAchievement('fit_again');
+      }
+      if ((s.workoutCount || 0) >= 3) {
+        this._unlockAchievement('workout_3');
+      }
+    }
+
+    _unlockAchievement(id) {
+      if (this.meta.achievements.includes(id)) return;
+      this.meta.achievements.push(id);
+      this._saveMeta();
+      const ach = global.GameStory.ACHIEVEMENTS.find((a) => a.id === id);
+      if (ach) {
+        global.RetroAudio.fanfare();
+        this._showToast(`ปลดล็อกความสำเร็จ: ${ach.title}!`);
+      }
+    }
+
+    _triggerEnding(forcedBurnout) {
+      const s = this.state;
+      s.ended = true;
+      s.day = Math.min(s.day, global.GameStory.MAX_DAYS);
+      this._clearSave();
+
+      const ending = global.GameStory.evaluateEnding(s, forcedBurnout);
+      s.scene = ending.scene;
+      s.pose = ending.pose;
+
+      if (!this.meta.endings.includes(ending.id)) {
+        this.meta.endings.push(ending.id);
+        this._saveMeta();
+      }
+
+      global.RetroAudio.fanfare();
+      this._renderAll();
+
+      const body = global.GameStory.getBodyStatus(s.stats.weight);
+      this.endingBadge.textContent = ending.badge;
+      this.endingTitle.textContent = ending.title;
+      this.endingDesc.textContent = ending.desc;
+      this.endingSummary.innerHTML = `
+        <div class="summary-pill">🎤 ทักษะร้องเพลง: <strong>${s.stats.singing}/100</strong></div>
+        <div class="summary-pill">⭐ ชื่อเสียง: <strong>${s.stats.fame}/100</strong></div>
+        <div class="summary-pill">⚖️ น้ำหนัก: <strong>${s.stats.weight.toFixed(1)} กก. (${body.badge})</strong></div>
+        <div class="summary-pill">💰 เงินคงเหลือ: <strong>${s.stats.money.toLocaleString()} ฿</strong></div>
+      `;
+      this.endingModal.classList.remove('hidden');
+    }
+
+    _openGallery() {
+      const allEndings = Object.values(global.GameStory.ENDINGS);
+      this.unlockedEndingsCount.textContent = String(this.meta.endings.length);
+      this.totalEndingsCount.textContent = String(allEndings.length);
+      this.galleryEndings.innerHTML = '';
+
+      allEndings.forEach((end) => {
+        const unlocked = this.meta.endings.includes(end.id);
+        const div = document.createElement('div');
+        div.className = `gallery-item ${unlocked ? '' : 'locked'}`;
+        div.innerHTML = unlocked
+          ? `<h4>${end.title}</h4><p>${end.badge}</p>`
+          : `<h4>🔒 ??? (ยังไม่ปลดล็อก)</h4><p>ลองเล่นเส้นทางใหม่เพื่อค้นหาฉากจบนี้</p>`;
+        this.galleryEndings.appendChild(div);
+      });
+
+      this.unlockedAchCount.textContent = String(this.meta.achievements.length);
+      this.totalAchCount.textContent = String(global.GameStory.ACHIEVEMENTS.length);
+      this.galleryAchievements.innerHTML = '';
+
+      global.GameStory.ACHIEVEMENTS.forEach((ach) => {
+        const unlocked = this.meta.achievements.includes(ach.id);
+        const div = document.createElement('div');
+        div.className = `gallery-item ${unlocked ? '' : 'locked'}`;
+        div.innerHTML = unlocked
+          ? `<h4>🏅 ${ach.title}</h4><p>${ach.desc}</p>`
+          : `<h4>🔒 ${ach.title}</h4><p>${ach.desc}</p>`;
+        this.galleryAchievements.appendChild(div);
+      });
+
+      this.galleryModal.classList.remove('hidden');
+    }
+  }
+
+  global.addEventListener('DOMContentLoaded', () => {
+    global.game = new PixelLifeGame();
+  });
+})(window);
+
+  </script>
 </body>
 </html>
