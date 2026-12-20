@@ -324,6 +324,22 @@ body {
   background: #dc2626;
 }
 
+.mini-sleep-btn {
+  background: #1d4ed8;
+  color: #fff;
+  border: 1px solid #93c5fd;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 0 5px;
+  cursor: pointer;
+  margin-left: 3px;
+}
+
+.mini-sleep-btn:hover {
+  background: #2563eb;
+}
+
 .stat-label {
   display: flex;
   justify-content: space-between;
@@ -1515,7 +1531,10 @@ body {
           <div class="pixel-progress"><div id="bar-hp" class="fill hp"></div></div>
         </div>
         <div class="stat-item">
-          <div class="stat-label"><span>⚡ พลังงาน</span><span id="val-energy">100/100</span></div>
+          <div class="stat-label">
+            <span>⚡ พลังงาน <button id="btn-quick-sleep" type="button" class="mini-sleep-btn" title="กลับบ้านไปนอนเพิ่มพลังงาน">🛌 นอน</button></span>
+            <span id="val-energy">100/100</span>
+          </div>
           <div class="pixel-progress"><div id="bar-energy" class="fill energy"></div></div>
         </div>
         <div class="stat-item">
@@ -4608,27 +4627,27 @@ body {
     {
       id: 'rest_chill',
       category: 'life',
-      roleTitle: 'กำลังพักผ่อน',
-      title: 'พักผ่อนชาร์จพลังในห้อง',
-      subtitle: 'นอนงีบ เติมพลังงาน (ควรมีอาหารและน้ำติดท้องก่อนนอน)',
-      costText: 'อาหาร -10 • น้ำ -10',
-      rewardText: 'พลังงาน +38~46 • ความสุข +12',
+      roleTitle: 'นอนหลับอยู่บ้าน',
+      title: 'นอนหลับพักผ่อนอยู่บ้าน',
+      subtitle: 'กลับมานอนบนเตียงในห้อง เพิ่มพลังงานและฮีลร่างกายเล็กน้อย',
+      costText: 'อาหาร -8 • น้ำ -8',
+      rewardText: '⚡ พลัง +40~50 • ❤️ HP +6 • 😊 ความสุข +12',
       icon: '🛌',
       scene: 'bedroom',
       pose: 'resting',
       minEnergy: 0,
       run(state) {
         const isNight = state.timeIndex === 2;
-        const energyGain = isNight ? 46 : 38;
+        const energyGain = isNight ? 50 : 40;
         return {
           scene: 'bedroom',
           pose: 'resting',
-          roleTitle: 'กำลังพักผ่อน',
+          roleTitle: 'นอนหลับอยู่บ้าน',
           burst: 'heart',
-          delta: { energy: energyGain, happiness: 12, food: -10, water: -10 },
+          delta: { energy: energyGain, hp: 6, happiness: 12, food: -8, water: -8 },
           message: isNight
-            ? `คุณหลับสนิทตลอดคืน ตื่นมาเสียงใสและร่างกายสดชื่นเต็มเปี่ยม (+${energyGain} พลังงาน, +12 ความสุข)`
-            : `คุณพักงีบและยืดเส้นยืดสายคลายเครียด รู้สึกมีแรงสู้ต่อ (+${energyGain} พลังงาน, +12 ความสุข)`,
+            ? `คุณเข้านอนหลับปุ๋ยบนเตียงตลอดคืน ตื่นมาสดชื่นมีแรงเต็มเปี่ยม (+${energyGain} พลังงาน, +6 HP, +12 ความสุข)`
+            : `คุณกลับมางีบหลับพักผ่อนอยู่บ้าน เพิ่มพลังงานให้ร่างกายพร้อมลุยต่อ (+${energyGain} พลังงาน, +6 HP, +12 ความสุข)`,
         };
       },
     },
@@ -6419,6 +6438,7 @@ body {
       this.valHp = document.getElementById('val-hp');
       this.barHp = document.getElementById('bar-hp');
       this.btnQuickHospital = document.getElementById('btn-quick-hospital');
+      this.btnQuickSleep = document.getElementById('btn-quick-sleep');
       this.valEnergy = document.getElementById('val-energy');
       this.valFood = document.getElementById('val-food');
       this.valWater = document.getElementById('val-water');
@@ -6852,6 +6872,14 @@ body {
         this.activeCategory = 'hospital';
         this._switchTab('activities');
         this._renderAll();
+      });
+
+      this.btnQuickSleep.addEventListener('click', () => {
+        if (!this.state || this.state.ended || this.activeEvent) return;
+        const sleepAct = global.GameStory.ACTIVITIES.find((a) => a.id === 'rest_chill');
+        if (sleepAct) {
+          this._handleActivityClick(sleepAct);
+        }
       });
 
       this.btnEndingLoad.addEventListener('click', () => {
